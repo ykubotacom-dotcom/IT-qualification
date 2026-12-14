@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>資格クエスト — 医療情報技師→登録セキスペ</title>
+<meta name="claude:search" content="医療情報技師から情報処理安全確保支援士(登録セキスペ)までを段階的に学ぶ、ゲーム感覚の資格学習アプリ。4択の過去問形式ドリルを間隔反復(SRS)で出題し、XP・レベル・連続学習日数・バッジで継続を後押しする。各問に丁寧な解説。弱点分析、合格判定模試、成長記録、問題のJSON追加に対応。情報セキュリティマネジメント・応用情報の分野も橋渡しとして含む。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%232bb6b0'/><stop offset='1' stop-color='%230d6e8c'/></linearGradient></defs><rect x='6' y='6' width='52' height='52' rx='14' fill='%230e1419'/><path d='M32 11l16 6v12c0 10-6.5 18-16 21-9.5-3-16-11-16-21V17z' fill='url(%23g)'/><path d='M28.5 19h7v6.5H42v7h-6.5V39h-7v-6.5H22v-7h6.5z' fill='%23fff'/><circle cx='32' cy='27' r='2.4' fill='%230d6e8c'/></svg>">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--sub:#5b6b7b;--line:#e3e8ee;--brand:#0f8a8d;--brand2:#0d6e8c;--accent:#f0a030;--good:#1f9d55;--bad:#e2543b;--chip:#eef3f5;--shadow:0 2px 10px rgba(20,40,60,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1419;--card:#172028;--ink:#e8eef3;--sub:#9fb0bd;--line:#26333d;--brand:#2bb6b0;--brand2:#3aa0c4;--chip:#1f2a33;--shadow:0 2px 12px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.6;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px}
+header.top .ttl{font-weight:800;font-size:16px;letter-spacing:.02em}
+header.top .spacer{flex:1}
+header.top .stat{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px;background:rgba(255,255,255,.18);padding:4px 9px;border-radius:999px}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+h2.sec{font-size:15px;margin:2px 0 10px;letter-spacing:.02em}
+.muted{color:var(--sub);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;width:100%;font-family:inherit}
+.btn.sec{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.row{display:flex;gap:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;background:none;border:none;color:var(--sub);font-family:inherit;font-size:10.5px;font-weight:700;padding:9px 2px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button .ic{font-size:19px;line-height:1}
+.nav button.on{color:var(--brand)}
+.view{display:none}.view.on{display:block}
+.ring{--p:0;width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;margin:0 auto}
+.ring>div{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.ring b{font-size:24px;display:block}.ring span{font-size:11px;color:var(--sub)}
+.pbar{height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.pbar>i{display:block;height:100%;background:var(--brand);border-radius:999px;transition:width .5s}
+.lvrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.lvrow:last-child{border-bottom:none}
+.lvbadge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:12px;flex:none}
+.lvrow .nm{font-weight:700;font-size:14px}
+.lvrow .mp{font-size:12px;color:var(--sub)}
+.lvrow .chev{color:var(--sub);font-size:18px}
+.lock{opacity:.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--chip);border-radius:14px;padding:14px;text-align:center}
+.tile b{font-size:22px;display:block}.tile span{font-size:11.5px;color:var(--sub)}
+.choice{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin:8px 0;font-size:14.5px;font-family:inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.choice:active{transform:scale(.99)}
+.choice.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.choice.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.choice.dim{opacity:.55}
+.exp{background:var(--chip);border-radius:12px;padding:14px;font-size:13.5px;margin-top:6px;border-left:4px solid var(--brand);line-height:1.75}
+.exp .eh{font-weight:800;font-size:14px}
+.exp .pt{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--sub);font-size:12.5px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--sub);margin-right:6px}
+.tag.basic{background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand)}
+.tag.applied{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+.combo{text-align:center;font-weight:800;color:var(--accent);height:20px;font-size:13px}
+.qprog{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.qprog>i{flex:1;min-width:6px;height:5px;border-radius:999px;background:var(--line)}
+.qprog>i.done{background:var(--brand)}
+.badge{display:flex;gap:10px;align-items:center;padding:8px 0}
+.badge .em{font-size:24px;width:34px;text-align:center}
+.badge.off{opacity:.38;filter:grayscale(1)}
+.badge .bt{font-weight:700;font-size:13.5px}.badge .bd{font-size:11.5px;color:var(--sub)}
+.catbar{margin:11px 0}
+.catbar .lab{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
+.hbar{display:flex;align-items:flex-end;gap:5px;height:90px;margin-top:8px}
+.hbar>div{flex:1;background:var(--brand);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.hbar>div span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:9px;color:var(--sub)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:monospace;font-size:12px;background:var(--bg);color:var(--ink)}
+input[type=number]{width:72px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.fx i{position:absolute;width:9px;height:14px;top:-20px;animation:fall 1.2s linear forwards}
+@keyframes fall{to{transform:translateY(102vh) rotate(540deg);opacity:.2}}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:700;font-size:13px;z-index:95;box-shadow:var(--shadow);opacity:0;transition:.3s}
+.toast.show{opacity:1}
+.big{font-size:19px;font-weight:800;margin:0 0 4px}
+.pill{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;display:inline-block}
+a.link{color:var(--brand);font-weight:700}
+</style>
+
+<header class="top">
+  <div class="ttl">📘 資格クエスト</div>
+  <div class="spacer"></div>
+  <div class="stat" id="hStreak">🔥 0</div>
+  <div class="stat" id="hLv">Lv.1</div>
+</header>
+
+<div class="wrap">
+  <section class="view on" id="v-home">
+    <div class="card" id="scNotice" style="display:none;border-left:4px solid var(--accent)">
+      <b style="font-size:14px">🎓 登録セキスペ（最難関）に到達！</b>
+      <div class="muted" style="margin:6px 0 10px">最新の問題・SC対策が追加されている場合があります。アプリを再読み込み（最新URLを開く）して<b>更新</b>し、SCの演習量を増やしてから挑むのがおすすめです。手強い分、万全の状態で。</div>
+      <button class="btn sec" id="scNoticeClose" style="width:auto">了解して進む</button>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="ring" id="homeRing"><div><b id="homeMastery">0%</b><span>全体マスター率</span></div></div>
+      <div class="muted" style="margin-top:8px" id="homeSub">医療情報技師 → 登録セキスペ への道</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <b style="font-size:14px">今日の学習</b>
+        <span class="muted" id="todayCount">0 / 10 問</span>
+      </div>
+      <div class="pbar" style="margin-bottom:12px"><i id="todayBar"></i></div>
+      <button class="btn" id="startToday">▶ 今日の学習を始める</button>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sec" id="startReview">🔁 復習</button>
+        <button class="btn sec" id="startWeak">🎯 苦手特訓</button>
+      </div>
+      <div class="muted" style="margin-top:8px;text-align:center" id="dueNote"></div>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div class="tile"><b id="tStreak">0</b><span>連続学習日数</span></div>
+        <div class="tile"><b id="tXp">0</b><span>合計XP</span></div>
+        <div class="tile"><b id="tAns">0</b><span>総回答数</span></div>
+        <div class="tile"><b id="tAcc">—</b><span>通算正答率</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="pbar"><i id="xpBar"></i></div>
+      <div class="muted" style="margin-top:6px" id="xpNote">Lv.1 まであと —</div>
+    </div>
+  </section>
+
+  <section class="view" id="v-study">
+    <div class="card">
+      <h2 class="sec">ステージ（資格レベル）</h2>
+      <div class="muted" style="margin-bottom:6px">下の資格ほど難関。前段を<b>90%マスター</b>すると次が解放されます（一つ一つ確実に）。</div>
+      <div id="levelList"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">分野別ドリル</h2>
+      <div id="catList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-quiz">
+    <div class="card">
+      <div class="qprog" id="qprog"></div>
+      <div class="combo" id="combo"></div>
+      <div style="margin:4px 0 10px"><span id="qTags"></span></div>
+      <div style="font-size:15.5px;font-weight:600;margin-bottom:12px" id="qText"></div>
+      <div id="qChoices"></div>
+      <div id="qExp"></div>
+      <button class="btn" id="qNext" style="display:none;margin-top:12px">次へ →</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-result">
+    <div class="card" style="text-align:center">
+      <div id="resIcon" style="font-size:46px">🎉</div>
+      <p class="big" id="resTitle">おつかれさま！</p>
+      <div id="resBody"></div>
+      <button class="btn" id="resDone" style="margin-top:14px">ホームへ戻る</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-exam">
+    <div class="card">
+      <h2 class="sec">合格判定模試</h2>
+      <div class="muted">各資格レベルの範囲からランダム出題。本番同様に<b>60%</b>が合格ラインの目安です（SG/SC準拠）。</div>
+      <div id="examList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-analyze">
+    <div class="card">
+      <h2 class="sec">弱点分析</h2>
+      <div class="muted" style="margin-bottom:8px">正答率の低い分野ほど上に表示されます。まずここから。</div>
+      <div id="weakList"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">成長記録（直近14日）</h2>
+      <div class="hbar" id="histBars"></div>
+      <div class="muted" style="margin-top:24px">棒の高さ＝その日の回答数</div>
+    </div>
+    <div class="card">
+      <h2 class="sec">バッジ（称号）</h2>
+      <div id="badgeList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-settings">
+    <div class="card">
+      <h2 class="sec">1日の目標</h2>
+      <div class="row" style="align-items:center">
+        <input type="number" id="goalInput" min="3" max="100" step="1">
+        <span class="muted">問 / 日</span>
+        <div style="flex:1"></div>
+        <button class="btn sec" id="goalSave" style="width:auto">保存</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="sec">ステージの解放</h2>
+      <label style="display:flex;align-items:center;gap:10px;font-size:14px">
+        <input type="checkbox" id="unlockAll" style="width:20px;height:20px">
+        全ステージを最初から解放する
+      </label>
+    </div>
+    <div class="card">
+      <h2 class="sec">問題を追加（JSON）</h2>
+      <div class="muted" style="margin-bottom:8px">下の形式の配列を貼り付けて追加できます。無制限に増やせます。</div>
+      <textarea id="importBox" placeholder='[{"lv":"sc","cat":"Webセキュリティ","diff":"basic","q":"問題文","choices":["A","B","C","D"],"a":0,"exp":"解説"}]'></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sec" id="importBtn">追加する</button>
+        <button class="btn sec" id="exportBtn">現在の問題を書き出す</button>
+      </div>
+      <div class="muted" id="importMsg" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">バックアップ</h2>
+      <div class="row">
+        <button class="btn sec" id="backupBtn">学習データを書き出す</button>
+        <button class="btn sec" id="restoreBtn">復元する</button>
+      </div>
+      <textarea id="backupBox" style="margin-top:10px;display:none"></textarea>
+    </div>
+    <div class="card">
+      <button class="btn sec" id="resetBtn" style="color:var(--bad)">学習データをリセット</button>
+      <div class="muted" style="margin-top:10px">lv: iryo(医療情報技師) / sg(情報セキュリティマネジメント) / ap(応用情報) / sc(登録セキスペ)。diff: basic(基礎・対策) / applied(応用)。</div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav" id="nav">
+  <button data-v="home" class="on"><span class="ic">🏠</span>ホーム</button>
+  <button data-v="study"><span class="ic">📚</span>学習</button>
+  <button data-v="exam"><span class="ic">📝</span>模試</button>
+  <button data-v="analyze"><span class="ic">📊</span>分析</button>
+  <button data-v="settings"><span class="ic">⚙️</span>設定</button>
+</nav>
+
+<div class="fx" id="fx"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 問題バンク（オリジナル：IPA過去問の出題テーマ・形式に準拠／解説つき） ===== */
+const BANK=[
+/* ========== 医療情報技師 iryo ========== */
+{id:"iryo01",lv:"iryo",cat:"医学・医療",diff:"basic",q:"ICD-10 が分類しているものはどれか。",choices:["医薬品の成分分類","疾病及び関連保健問題（病名・死因）","医療機器の安全規格","診療報酬の点数"],a:1,exp:"ICD-10 は WHO が定める『疾病及び関連保健問題の国際統計分類』で、病名や死因を世界共通のコードで表す。｜医薬品はHOT/YJコード、機器はJMDNなど別の体系が担うので混同しない。｜POINT: 統計・疫学・レセプト病名の基盤。日本ではICD-10対応標準病名マスタが使われる。"},
+{id:"iryo02",lv:"iryo",cat:"医学・医療",diff:"basic",q:"DPC が表すものはどれか。",choices:["電子カルテの通信規格","診断群分類に基づく入院医療費の包括評価","医用画像の保存形式","看護必要度の評価指標"],a:1,exp:"DPC は診断群分類。急性期入院を『1日あたり定額（包括評価）＋出来高』で算定する仕組み。｜通信規格はHL7、画像はDICOMで、DPCは“お金の計算方式”である点が区別のカギ。｜POINT: 病名・処置の分類精度が収益に直結するため、コーディングの質管理が病院事務の重要業務。"},
+{id:"iryo03",lv:"iryo",cat:"医学・医療",diff:"basic",q:"診療記録の SOAP で「A」が表すものはどれか。",choices:["主観的情報","客観的情報","評価（アセスメント）","計画"],a:2,exp:"SOAP は S=主観(Subjective)、O=客観(Objective)、A=評価(Assessment)、P=計画(Plan)の順で記録する問題志向型の記載法。｜Aは、SとOを突き合わせて医療者が下す“判断”の部分。計画(P)と混同しやすいので注意。｜POINT: 電子カルテのテンプレート設計や記載監査の基礎知識。"},
+{id:"iryo04",lv:"iryo",cat:"医学・医療",diff:"applied",q:"HbA1c が主に示す指標はどれか。",choices:["採血直前の血糖値","過去1〜2か月の平均血糖状態","肝機能の状態","腎機能の状態"],a:1,exp:"HbA1c は糖化ヘモグロビンの割合で、赤血球の寿命を反映して過去1〜2か月の平均血糖を表す。｜その場の血糖値（空腹時血糖）とは別物で、食事直後でも大きく動かないのが特徴。｜POINT: 糖尿病の管理指標。検査データの意味を押さえると電子カルテ・検査システムの設計理解が深まる。"},
+{id:"iryo05",lv:"iryo",cat:"医学・医療",diff:"basic",q:"バイタルサインに通常含まれないものはどれか。",choices:["体温","脈拍","血圧","身長"],a:3,exp:"バイタルサイン（生命徴候）は体温・脈拍・呼吸・血圧が基本で、SpO2を加えることも多い。｜身長は体格の計測値であり、刻々と変化する“生命の状態”ではないため含まれない。｜POINT: 経過表（熱型表）やモニタ連携データの項目設計に直結する基礎。"},
+{id:"iryo06",lv:"iryo",cat:"医学・医療",diff:"applied",q:"クリニカルパスの説明として最も適切なものはどれか。",choices:["個々の医師が自由に決める指示","疾患ごとの標準的な診療計画を時間軸で示したもの","診療報酬の請求書","患者の同意書"],a:1,exp:"クリニカルパスは入院から退院までの標準的な検査・処置・ケアを時間軸（横軸）で整理した診療計画表。｜医療の標準化・在院日数の適正化・チーム医療の共有に役立つ。自由裁量の対極にある。｜POINT: 計画からの逸脱（バリアンス）を記録・分析することが質改善につながる。"},
+{id:"iryo07",lv:"iryo",cat:"医学・医療",diff:"basic",q:"インフォームドコンセントの意味はどれか。",choices:["医師同士の情報共有","十分な説明に基づく患者の同意","看護師への申し送り","退院時の会計説明"],a:1,exp:"インフォームドコンセントは、医療者が十分に説明し、患者が理解・納得したうえで同意すること。｜単なる“署名をもらう”行為ではなく、理解と自己決定の支援が本質。｜POINT: 電子カルテの説明同意文書（麻酔・検査の説明等）の記録・保存管理に関わる。"},
+{id:"iryo08",lv:"iryo",cat:"医学・医療",diff:"applied",q:"標準予防策（スタンダードプリコーション）の考え方はどれか。",choices:["感染症と確定した患者だけ防護する","すべての患者の血液・体液等を感染の可能性があるものとして扱う","手洗いだけ行えばよい","職員は対象外"],a:1,exp:"標準予防策は、診断の有無にかかわらず全患者の血液・体液・分泌物等を感染性があるものとみなして対応する考え方。｜“確定患者だけ”という発想は見逃しを生むため誤り。｜POINT: 医療安全・感染対策の土台。院内システムの感染症サーベイランス機能とも関連。"},
+{id:"iryo09",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"電子保存の三原則に含まれないものはどれか。",choices:["真正性","見読性","保存性","速報性"],a:3,exp:"電子保存の三原則は真正性（改ざんされず作成責任が明確）・見読性（必要時に読める）・保存性（期間中、復元可能に保つ）。｜速報性は含まれない、ひっかけの定番。｜POINT: 3省2ガイドラインの中核概念で、電子カルテ運用管理規程の設計根拠になる。"},
+{id:"iryo10",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"HL7 FHIR の説明として適切なものはどれか。",choices:["医用画像の通信規格","Web技術(REST)をベースにした医療情報交換の標準規格","看護計画の立案手法","医療機器の電源規格"],a:1,exp:"FHIR は HL7 が策定した、データを“リソース”単位でREST APIでやり取りする新しい医療情報交換標準。｜画像はDICOM、従来のメッセージはHL7 v2が担い、FHIRはWeb/アプリ連携に強い点が新しい。｜POINT: PHRやアプリ連携、電子カルテ情報共有サービスの基盤技術として近年必須。"},
+{id:"iryo11",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"DICOM が標準化している対象はどれか。",choices:["処方オーダ","医用画像の保存形式と通信","会計データ","病名コード"],a:1,exp:"DICOM は CT・MRI・内視鏡などの医用画像の保存形式と、機器・サーバ間の通信プロトコルの標準。｜画像に撮影条件や患者情報を一体で持てるのが特徴。処方や会計は別系統。｜POINT: PACSやモダリティ連携の基礎で、画像の施設間連携でも中心になる。"},
+{id:"iryo12",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"PACS の役割はどれか。",choices:["処方の電子伝達","医用画像を保存・管理・閲覧するシステム","勤怠の管理","会計の計算"],a:1,exp:"PACS は医用画像の保存・管理・配信・閲覧を担うシステムで、フィルムレス運用を実現する。｜画像そのものの規格がDICOM、それを扱う“箱”がPACSという関係。｜POINT: モダリティ→PACS→ビューアの流れと、バックアップ・可用性設計が実務の要点。"},
+{id:"iryo13",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"オーダリングシステムの主目的はどれか。",choices:["画像を自動診断する","医師の指示（オーダ）を各部門へ電子的に伝達する","給与を計算する","病床を自動清掃する"],a:1,exp:"オーダリングは、検査・処方・注射などの指示を発生源で入力し、薬剤部・検査部・会計へ電子的に伝達する仕組み。｜転記ミスや待ち時間を減らし、記録の一貫性を高める。診断そのものは行わない。｜POINT: 電子カルテの“指示の流れ”の中核。部門システム連携設計の基礎。"},
+{id:"iryo14",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"SS-MIX2 の役割として最も適切なものはどれか。",choices:["画像診断を自動化する","診療データを標準形式で蓄積・交換する標準化ストレージ","職員の勤怠を管理する","手術室を予約する"],a:1,exp:"SS-MIX2 は、処方・検査・病名などをHL7等の標準形式で蓄積する“標準化ストレージ”。｜施設間連携・災害時のデータ可搬・二次利用の基盤になる。画像診断や勤怠とは無関係。｜POINT: ベンダに依存しないデータ保全という発想が、地域連携やBCPで効いてくる。"},
+{id:"iryo15",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"レセプトとは何か。",choices:["診療報酬明細書","患者の同意書","看護記録","退院証明書"],a:0,exp:"レセプトは保険者へ請求するための診療報酬明細書。月単位で作成し、審査支払機関を通じて請求する。｜電子レセプト（レセ電）としてオンライン請求が原則。同意書や記録類とは目的が異なる。｜POINT: 医事会計システムの出力の中心で、病名とオーダの整合（病名漏れ等）が査定に影響する。"},
+{id:"iryo16",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"地域医療連携ネットワーク（地域EHR）の主目的はどれか。",choices:["院内の勤怠共有","複数の医療機関で診療情報を共有し連携する","院内放送の自動化","駐車場の管理"],a:1,exp:"地域医療連携ネットワークは、病院・診療所・薬局などが患者の診療情報を安全に共有し、切れ目ない医療を実現する仕組み。｜紹介・逆紹介や重複検査の削減に寄与する。院内限定の用途とは規模が違う。｜POINT: 共有には本人同意とアクセス制御、通信の暗号化など安全管理が前提になる。"},
+{id:"iryo17",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"医薬品を識別する標準コードはどれか。",choices:["ICD-10","HOTコード","JLAC10","JMDN"],a:1,exp:"HOTコードは医薬品を一意に識別する標準コード（レセプト電算コードやYJコードと対応づく）。｜ICD-10は病名、JLAC10は臨床検査、JMDNは医療機器の分類で、対象が異なる。｜POINT: マスタ連携の要。標準コードで持つと施設間・システム間のデータ突合が容易になる。"},
+{id:"iryo18",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"RAID1 の方式はどれか。",choices:["ストライピング（分散書込で高速化）","ミラーリング（同一データを2台に複製）","パリティ分散","データ圧縮"],a:1,exp:"RAID1はミラーリング。同じデータを2台に書き込み、片方が故障しても運用を継続できる（可用性向上）。｜RAID0は高速化だが冗長性なし、RAID5はパリティで容量効率と冗長性を両立、と区別する。｜POINT: 電子カルテ等“止められない”システムの可用性設計の基礎。バックアップの代わりにはならない点も重要。"},
+{id:"iryo19",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"院内LANでVLANを分ける主な狙いはどれか。",choices:["通信速度を物理的に上げる","ネットワークを論理的に分割し通信や障害・侵害の影響範囲を限定する","IPアドレスを不要にする","電気代を下げる"],a:1,exp:"VLANは1台のスイッチを論理的に複数ネットワークへ分割し、部門や用途ごとにセグメントを分ける技術。｜不要なブロードキャストやマルウェアの横展開（ラテラルムーブメント）の範囲を限定できる。配線を増やさず実現するのが利点。｜POINT: 医療機器ネットと事務ネットの分離など、医療機関のセキュリティ設計で多用される。"},
+{id:"iryo20",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"バックアップの3-2-1ルールの「1」が指すものはどれか。",choices:["1日1回取得する","1つは遠隔地（オフサイト）に保管する","1人だけで管理する","1種類の媒体に統一する"],a:1,exp:"3-2-1は『3つの複製・2種類の媒体・1つは別拠点』。火災や水害、ランサムで本番と一緒に失わないための原則。｜“1種類に統一”は逆に危険で誤り。近年はこれにオフライン保管や改変不可(イミュータブル)を加える。｜POINT: 医療機関のランサム被害では復旧源の生存が成否を分ける。"},
+{id:"iryo21",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"個人情報保護法上の「要配慮個人情報」に該当するものはどれか。",choices:["氏名","電話番号","病歴","メールアドレス"],a:2,exp:"要配慮個人情報は、病歴・障害・犯罪歴・人種・信条など、取扱いに特に配慮を要する情報。取得には原則本人同意が必要。｜氏名や連絡先は通常の個人情報で、要配慮には当たらない。｜POINT: 医療機関はまさに要配慮情報の塊。漏えい時の影響が大きく、安全管理措置の水準も高く求められる。"},
+{id:"iryo22",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"「医療情報システムの安全管理に関するガイドライン」等を所管する3省の組合せはどれか。",choices:["厚労省・経産省・総務省","厚労省・財務省・法務省","総務省・文科省・警察庁","経産省・環境省・農水省"],a:0,exp:"いわゆる3省2ガイドライン。厚労省が医療機関向け、経産省・総務省が事業者（クラウド等）向けの指針を示す。｜医療機関とベンダの“責任分界”を整理するのが狙い。｜POINT: 外部保存・クラウド利用・リモート保守の判断根拠になるため、担当者は版（改定）も含め把握が必要。"},
+{id:"iryo23",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"停電時にサーバを短時間守り、安全に停止させるための機器はどれか。",choices:["UPS（無停電電源装置）","ルータ","スイッチングハブ","プリンタ"],a:0,exp:"UPSは内蔵バッテリで一時的に電力を供給し、瞬断対策や安全なシャットダウンの時間を確保する。｜ルータやハブは通信機器で電源保護はしない。長時間はUPSでなく自家発電が担う。｜POINT: 可用性設計の初歩。電子カルテやサーバ室の停電対策として必須で、バッテリ寿命の管理も運用課題。"},
+{id:"iryo24",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"無線LANの暗号方式として現在最も推奨されるものはどれか。",choices:["WEP","WPA","WPA2/WPA3","暗号化なし(オープン)"],a:2,exp:"現在はWPA2、可能ならより新しいWPA3が推奨。WEPは脆弱性が知られ解読が容易で使ってはいけない。｜“オープン”は誰でも盗聴可能で論外。｜POINT: 医療機関では医療機器やタブレットが無線接続されるため、強固な暗号・認証(例:EAP)とSSID分離が重要。"},
+
+/* ========== 情報セキュリティマネジメント sg ========== */
+{id:"sg01",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"情報セキュリティのCIAのうち「I」が表すものはどれか。",choices:["機密性","完全性","可用性","真正性"],a:1,exp:"CIAは C=機密性(Confidentiality)、I=完全性(Integrity)、A=可用性(Availability)。Iは情報が改ざん・破壊されず正確な状態であること。｜“許可された人だけ”は機密性、“いつでも使える”は可用性と区別する。｜POINT: 改ざん検知にはハッシュやデジタル署名を用いる、という対策と結びつけて覚える。"},
+{id:"sg02",lv:"sg",cat:"セキュリティ全般",diff:"applied",q:"「真正性(Authenticity)」の説明として適切なものはどれか。",choices:["許可された者だけが情報を見られる","利用者や情報が本物であること（なりすましでない）を保証する","いつでも利用できる","操作の記録が残る"],a:1,exp:"真正性は、相手や情報が“主張どおり本物”であることを確実にする性質。なりすまし対策が中心。｜操作の記録が残るのは責任追跡性、閲覧制限は機密性で別概念。｜POINT: 多要素認証やデジタル署名で確保する。CIAを補う“真正性・責任追跡性・否認防止・信頼性”もまとめて押さえる。"},
+{id:"sg03",lv:"sg",cat:"セキュリティ全般",diff:"applied",q:"「責任追跡性(Accountability)」の説明はどれか。",choices:["誰がいつ何をしたかを後から追跡・特定できる","データを暗号化する","通信を高速化する","バックアップを自動化する"],a:0,exp:"責任追跡性は、行為を個人やエンティティにひも付けて追跡できる性質で、ログ（監査証跡）がその基盤。｜暗号化は機密性、速度や複製は別の話。｜POINT: アクセスログ・操作ログの取得と保全がこれを支える。電子カルテの閲覧ログ監査はまさに責任追跡性の実践。"},
+{id:"sg04",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"ゼロデイ攻撃の説明として適切なものはどれか。",choices:["深夜に行われる攻撃","修正パッチが提供される前の脆弱性を突く攻撃","費用ゼロで行える攻撃","1日で終わる攻撃"],a:1,exp:"ゼロデイは、脆弱性が公表・修正される前（＝対策日数が0日）に突かれる攻撃。既知パッチが無いため防ぎにくい。｜“深夜”“無料”という語感のひっかけに注意。｜POINT: 多層防御・挙動検知(EDR)・迅速なパッチ運用で被害を抑える。既知脆弱性の放置はゼロデイ以前の問題。"},
+{id:"sg05",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"標的型攻撃メールの典型的な特徴はどれか。",choices:["不特定多数に大量送信される","特定組織・担当者を狙い、業務連絡を装う","必ず文字化けしている","添付ファイルが一切ない"],a:1,exp:"標的型は特定の組織・人物を狙い、取引先・人事・経営層を装って不正な添付やリンクを開かせる。｜近年は自然な日本語で巧妙化し“文字化け”は当てにならない。｜POINT: 技術対策に加え、不審メール訓練と報告しやすい文化づくりが要。病院は取引業者を装われやすい。"},
+{id:"sg06",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"ランサムウェアの主な被害はどれか。",choices:["画面が明るくなる","データを暗号化し身代金を要求する","通信が速くなる","電源が自動で切れる"],a:1,exp:"ランサムはファイルを暗号化し、復号と引き換えに金銭を要求する。近年は窃取データの暴露を加える“二重脅迫”が主流。｜身代金を払っても復旧する保証はない。｜POINT: 医療機関の診療停止に直結する深刻な脅威。オフライン/改変不可バックアップと侵入経路（VPN等）対策が核心。"},
+{id:"sg07",lv:"sg",cat:"セキュリティ全般",diff:"applied",q:"ビジネスメール詐欺(BEC)の説明はどれか。",choices:["経営者や取引先になりすまし偽の送金を指示する詐欺","Webサイトを改ざんする攻撃","無線を盗聴する攻撃","ハードディスクを暗号化する攻撃"],a:0,exp:"BECは、CEOや取引先を装ったメールで経理担当者に偽の振込先へ送金させる金銭目的の詐欺。｜マルウェアを使わず“人”をだます点が特徴で、技術対策だけでは防ぎにくい。｜POINT: 送金手続きのダブルチェックや、振込先変更時の電話確認など業務プロセスでの統制が有効。"},
+{id:"sg08",lv:"sg",cat:"セキュリティ全般",diff:"applied",q:"共通鍵暗号方式の特徴として適切なものはどれか。",choices:["暗号化と復号で同じ鍵を使う","公開鍵と秘密鍵の対で使う","鍵が不要である","鍵を全員に公開する"],a:0,exp:"共通鍵（対称）暗号は同じ鍵で暗号化・復号し、処理が高速で大量データ向き（例:AES）。｜弱点は“鍵の安全な配送”で、ここを公開鍵暗号が補う。｜POINT: 実務では公開鍵で鍵を安全に渡し、本文は共通鍵で暗号化する“ハイブリッド方式”が使われる（TLSもこれ）。"},
+{id:"sg09",lv:"sg",cat:"セキュリティ全般",diff:"applied",q:"ハッシュ関数の性質として適切なものはどれか。",choices:["値から元データに復元できる","同じ入力なら同じ値を返し、値から元に戻せない(一方向性)","毎回異なる値を返す","必ず入力より長い値になる"],a:1,exp:"ハッシュは任意長の入力を固定長の値へ変換し、一方向性（復元不可）と衝突困難性を持つ。｜同じ入力なら必ず同じ値になるため、改ざん検知に使える。復元できる＝暗号で別物。｜POINT: パスワードはソルト＋ストレッチングを併用して保存。ファイルの完全性検証にも利用。"},
+{id:"sg10",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"ショルダーハッキングとは何か。",choices:["肩越しに画面やキー入力を盗み見る行為","肩の高さに機器を置く設計","通信の暗号を解く技術","サーバを物理破壊する攻撃"],a:0,exp:"ショルダーハッキングは、背後から画面やパスワード入力を“のぞき見”して情報を得る行為。ソーシャルエンジニアリングの一種。｜高度な技術は不要で、物理的な場所の問題。｜POINT: のぞき見防止フィルタ、離席時の画面ロック（クリアスクリーン）が対策。受付・ナースステーションで要注意。"},
+{id:"sg11",lv:"sg",cat:"セキュリティ全般",diff:"applied",q:"パスワードリスト攻撃の説明はどれか。",choices:["辞書の単語を順に試す","どこかで漏えいしたID・パスワードの組を他サイトで使い回す","総当たりで全文字を試す","管理者に電話して聞き出す"],a:1,exp:"パスワードリスト攻撃は、流出済みの認証情報を“使い回し”を狙って別サービスで試す攻撃。｜辞書攻撃や総当たり（ブルートフォース）とは別で、人のパスワード再利用につけ込む。｜POINT: サービスごとに異なる強いパスワード＋多要素認証が有効。使い回しの危険を周知する。"},
+{id:"sg12",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"DoS／DDoS攻撃の目的はどれか。",choices:["情報を盗む","大量の負荷を与えサービスを停止させる","パスワードを解読する","メールを改ざんする"],a:1,exp:"DoSは過剰な負荷でサービスを使えなくする攻撃。多数の機器から一斉に行うのがDDoS。｜情報窃取や改ざんが目的ではなく“可用性”を狙う点が特徴。｜POINT: CDNやWAF、上流での遮断、過負荷検知で緩和する。公開予約システム等の停止リスクとして想定しておく。"},
+{id:"sg13",lv:"sg",cat:"情報セキュリティ管理",diff:"basic",q:"ISMS の認証規格はどれか。",choices:["ISO 9001","ISO/IEC 27001","ISO 14001","ISO 22000"],a:1,exp:"ISMSの要求事項を定めるのはISO/IEC 27001。具体的な管理策の実践規範が27002。｜9001は品質、14001は環境、22000は食品安全で対象が異なる。｜POINT: リスクアセスメントに基づき管理策を選び、PDCAで継続的に改善するのがISMSの骨格。"},
+{id:"sg14",lv:"sg",cat:"情報セキュリティ管理",diff:"basic",q:"PDCAサイクルの「C」が表すものはどれか。",choices:["計画","実行","点検（評価）","改善"],a:2,exp:"Plan-Do-Check-Actの『C』は点検・評価。運用の結果を監査・レビューして計画とのズレを把握する段階。｜改善はA(Act)で、C→Aの順で回る。｜POINT: ISMSや医療安全管理でも共通の考え方。ログ監査や内部監査がCの具体例。"},
+{id:"sg15",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"リスク対応のうち「移転」の例として適切なものはどれか。",choices:["対策を講じて発生確率を下げる","サイバー保険に加入して損害を補償させる","あえて何も対策しない","事業自体を取りやめる"],a:1,exp:"移転はリスクを第三者に移すことで、保険加入や外部委託が代表例。｜対策で下げるのは低減、受け入れるのは保有、やめるのは回避。4分類を例とセットで覚える。｜POINT: 移転しても説明責任(アカウンタビリティ)は残る。保険は“最後の受け皿”で予防策の代わりにはならない。"},
+{id:"sg16",lv:"sg",cat:"情報セキュリティ管理",diff:"basic",q:"情報資産台帳を作成する主目的はどれか。",choices:["守るべき資産を洗い出し重要度を分類する","従業員を評価する","通信速度を測る","予算を削減する"],a:0,exp:"情報資産台帳は、何を・どこに・どれだけ持ち、どれが重要かを把握するための一覧。リスクアセスメントの出発点。｜“守る対象”が分からなければ対策の優先順位もつけられない。｜POINT: 医療機関では患者データや医療機器を含め、機密性・完全性・可用性の重要度で評価する。"},
+{id:"sg17",lv:"sg",cat:"情報セキュリティ管理",diff:"basic",q:"CSIRT の役割として適切なものはどれか。",choices:["営業目標を管理する","セキュリティインシデントの対応を担う専門チーム","給与を計算する","広告を出稿する"],a:1,exp:"CSIRTはインシデントの検知・分析・対応・再発防止を担う組織。平時の備えと有事の司令塔を兼ねる。｜日常業務の部署とは役割が異なる。｜POINT: 医療機関では小規模でも“連絡・判断の体制”を決めておくことが重要。外部の専門家や相談窓口との連携も含む。"},
+{id:"sg18",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"「残留リスク」の説明として適切なものはどれか。",choices:["対策前の全リスク","対策を実施してもなお残るリスク","絶対に発生しないリスク","他社が負うリスク"],a:1,exp:"残留リスクは、対策を講じた後にそれでも残るリスク。ゼロにはできないため、受容するかを経営層が判断する。｜対策前の総量とは別物で、“残り”を指すのがポイント。｜POINT: 残留リスクを明文化し、経営層の承認を得ることがISMS運用の要になる。"},
+{id:"sg19",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"情報セキュリティポリシーの文書階層で最上位はどれか。",choices:["対策基準","実施手順","基本方針","作業マニュアル"],a:2,exp:"一般に基本方針→対策基準→実施手順の3層構成で、最上位の基本方針は組織の姿勢・目的を宣言する。｜手順やマニュアルは最下層の具体策。上位ほど抽象的で変わりにくい。｜POINT: 上位方針を根拠に下位の規程・手順を整合させる。改定時は階層のどこを直すかを意識する。"},
+{id:"sg20",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"リスクアセスメントの一般的な手順として正しい順序はどれか。",choices:["リスク特定→リスク分析→リスク評価","リスク評価→リスク特定→リスク分析","リスク分析→リスク評価→リスク特定","順序は問わない"],a:0,exp:"まずリスクを洗い出し(特定)、起こりやすさと影響を見積もり(分析)、基準と照らして優先度を決める(評価)。｜この結果をもとにリスク対応(低減等)へ進む。順序が入れ替わると評価の根拠が崩れる。｜POINT: 評価基準(受容水準)を先に決めておくと判断がぶれない。"},
+{id:"sg21",lv:"sg",cat:"情報セキュリティ管理",diff:"basic",q:"BCP（事業継続計画）の目的はどれか。",choices:["日常の売上を増やす","災害や障害時にも重要業務を継続・早期復旧する","従業員を評価する","広告効果を測る"],a:1,exp:"BCPは、災害・事故・サイバー攻撃などの非常時でも重要業務を止めない／早く戻すための計画。｜平常時の効率化(売上増)とは目的が異なる。｜POINT: 医療ではサイバー被害で電子カルテ停止→紙運用への切替手順やRTO/RPOの設定が核心になる。"},
+{id:"sg22",lv:"sg",cat:"セキュリティ対策",diff:"applied",q:"多要素認証として適切な組合せはどれか。",choices:["パスワードと秘密の質問","ICカードと指紋認証","パスワードを2回入力","長いパスワード1つ"],a:1,exp:"多要素認証は『知識・所持・生体』など異なる要素を2つ以上組み合わせる。ICカード(所持)＋指紋(生体)が該当。｜パスワードと秘密の質問はどちらも“知識”で同一要素のため多要素にならない。｜POINT: パスワード漏えい時の最後の砦。医療の外部アクセスやVPNで特に有効。"},
+{id:"sg23",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"最小権限の原則の説明として適切なものはどれか。",choices:["全員に管理者権限を与える","業務に必要な最小限の権限だけを付与する","権限を毎日変更する","誰にも権限を与えない"],a:1,exp:"最小権限は、各人に業務上必要な最小限の権限だけを与える考え方。｜不正や誤操作、アカウント乗っ取り時の被害範囲を抑えられる。全員管理者は最悪の設計。｜POINT: 退職・異動時の権限見直しとセットで運用する。電子カルテの職種別アクセス制御がまさにこれ。"},
+{id:"sg24",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"職員退職時のセキュリティ対応で最優先すべきものはどれか。",choices:["歓送会の準備","アカウントと権限の速やかな無効化","名刺の回収だけ","特に何もしない"],a:1,exp:"退職者アカウントの放置は不正アクセスの典型的な温床。退職と同時に無効化・権限剥奪するのが最優先。｜貸与端末やVPN、クラウドの権限も忘れず止める。｜POINT: 入退・異動のたびにアカウントを棚卸しする運用（アカウントライフサイクル管理）が重要。"},
+{id:"sg25",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"UTM の説明として適切なものはどれか。",choices:["無停電電源装置","複数のセキュリティ機能を1台に統合した機器","暗号化専用USBメモリ","クラウドの契約形態"],a:1,exp:"UTMはファイアウォール・IPS・アンチウイルス・Webフィルタなどを統合したオールインワン機器。｜中小規模で導入・運用しやすいのが利点。電源装置やUSBとは無関係。｜POINT: 便利だが単一障害点にもなり得る。ログ監視と定義ファイル更新を怠らないことが前提。"},
+{id:"sg26",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"クリアデスク・クリアスクリーンの考え方はどれか。",choices:["机上やPC画面に機密を放置しない","机を広く使う","画面を明るくする","書類を増やす"],a:0,exp:"離席時に書類をしまい(クリアデスク)、画面をロックする(クリアスクリーン)ことで、のぞき見・持ち去りを防ぐ。｜物理・運用面の基本対策で、技術だけでは埋まらない穴をふさぐ。｜POINT: 受付やスタッフステーションなど人の出入りが多い医療現場で特に効果が大きい。"},
+{id:"sg27",lv:"sg",cat:"セキュリティ対策",diff:"applied",q:"USBメモリ経由の情報漏えい・感染対策として適切でないものはどれか。",choices:["利用を許可制にし台帳管理する","保存データを暗号化する","私物USBの接続を制限する","全員が自由に持ち出せるようにする"],a:3,exp:"“全員が自由に持ち出し”は漏えいリスクを最大化する悪手。許可制・暗号化・私物制限・ウイルス確認が正攻法。｜USBは紛失や自動実行マルウェアの経路になりやすい。｜POINT: 技術制御(デバイス制御)と運用ルールの両輪で管理する。医療データの外部持ち出しは特に厳格に。"},
+{id:"sg28",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"アンチウイルスソフトを有効に保つために欠かせない運用はどれか。",choices:["定義ファイル(パターン)を最新に更新する","音量を上げる","画面を暗くする","アイコンを整理する"],a:0,exp:"既知のマルウェアを検知するには定義ファイルの最新化が不可欠。古いままでは新種を見逃す。｜近年は振る舞い検知(EDR)も併用するが、基本更新は前提。｜POINT: 自動更新と、更新状況の集中管理(未更新端末の把握)が実務の勘所。"},
+{id:"sg29",lv:"sg",cat:"関連法規",diff:"basic",q:"不正アクセス禁止法が禁じている行為はどれか。",choices:["自分のPCの初期化","他人のID・パスワードを使った不正ログイン","公開情報の閲覧","自作ソフトの配布"],a:1,exp:"同法は、他人の識別符号での不正ログインや脆弱性を突く不正アクセス、ID等の不正取得・保管・提供を禁じる。｜自分の機器操作や公開情報閲覧は該当しない。｜POINT: 助長行為（他人のIDを教える等）も禁止。院内での“ID貸し借り”が法的にも問題になり得ると周知する。"},
+{id:"sg30",lv:"sg",cat:"関連法規",diff:"basic",q:"個人情報を第三者へ提供する際の原則はどれか。",choices:["本人の同意が原則必要","自由に提供できる","匿名なら無条件で可","社内会議の承認だけで可"],a:0,exp:"第三者提供は原則として本人同意が必要（法令に基づく場合など例外あり）。｜“匿名加工”すれば一定の条件下で扱えるが、無条件ではない。｜POINT: 医療では地域連携や研究利用の場面で同意の範囲が問題になる。目的と範囲を明確にして運用する。"},
+{id:"sg31",lv:"sg",cat:"関連法規",diff:"applied",q:"マイナンバー（個人番号）の取扱いとして適切なものはどれか。",choices:["社員名簿に自由に載せる","特定個人情報として利用目的を限定し厳格に管理する","誰にでも口頭で伝える","暗号化は不要"],a:1,exp:"マイナンバーは特定個人情報として、利用できる事務が法で限定され、収集・保管・廃棄に厳格な安全管理措置が義務づけられる。｜一般の個人情報より扱いが厳しい点がポイント。｜POINT: 不要になったら速やかに廃棄、アクセスは担当者に限定、という運用を徹底する。"},
+{id:"sg32",lv:"sg",cat:"関連法規",diff:"applied",q:"個人データの漏えい等が発生した場合、個人情報取扱事業者に原則求められる対応はどれか。",choices:["何もしなくてよい","個人情報保護委員会への報告と本人への通知","SNSで公表するだけ","社内で口頭共有のみ"],a:1,exp:"一定の漏えい等では、個人情報保護委員会への報告と本人への通知が原則義務づけられている。｜“公表だけ”“社内共有だけ”では不十分。要配慮情報を含む医療は特に該当しやすい。｜POINT: 事故時の報告・通知の手順を平時にBCP/インシデント対応へ組み込んでおくことが重要。"},
+
+/* ========== 応用情報（橋渡し） ap ========== */
+{id:"ap01",lv:"ap",cat:"ネットワーク",diff:"basic",q:"TCP と UDP の違いとして適切なものはどれか。",choices:["TCPは信頼性重視(再送・順序制御)、UDPは高速・非信頼","UDPの方が確実に届く","両方ともコネクション型である","両者に違いはない"],a:0,exp:"TCPは接続確立と再送・順序制御で信頼性を確保し、UDPはそれらを省いて軽量・高速。｜音声・動画やDNSなど速度優先・多少の欠落が許容される用途はUDPが向く。｜POINT: 信頼性と速度のトレードオフ。用途でどちらを選ぶかを問われやすい定番論点。"},
+{id:"ap02",lv:"ap",cat:"ネットワーク",diff:"applied",q:"サブネットマスク /24 のネットワーク部は何ビットか。",choices:["8ビット","16ビット","24ビット","32ビット"],a:2,exp:"/24は先頭24ビットがネットワーク部、残り8ビットがホスト部。ホストは最大254台(2^8-2)。｜“2”はネットワークアドレスとブロードキャストを除くため。｜POINT: セグメント設計やVLANの規模見積りに直結。CIDR表記はビット数で即答できるようにする。"},
+{id:"ap03",lv:"ap",cat:"ネットワーク",diff:"basic",q:"DNS の役割はどれか。",choices:["電力を供給する","ドメイン名とIPアドレスを対応付ける","ファイルを圧縮する","ウイルスを駆除する"],a:1,exp:"DNSは名前解決を行い、www.example.com のような名前を数値のIPアドレスへ変換する“電話帳”の役割。｜停止すると名前でアクセスできなくなる重要インフラ。｜POINT: DNSキャッシュポイズニング等の攻撃対象にもなるため、セキュリティ面でも頻出。"},
+{id:"ap04",lv:"ap",cat:"ネットワーク",diff:"applied",q:"プライベートIPアドレスを持つ内部端末が、1つのグローバルIPで外部と通信するために使う技術はどれか。",choices:["NAT（NAPT）","RAID","SSL","DNS"],a:0,exp:"NAT/NAPTは内部のプライベートアドレスを外部のグローバルアドレスへ変換する技術。アドレス節約と内部隠蔽に役立つ。｜RAIDは記憶装置、DNSは名前解決で役割が違う。｜POINT: 外から内部へ直接到達しにくくなる副次効果があるが、NATは本来の目的はアドレス変換であり“防御”そのものではない。"},
+{id:"ap05",lv:"ap",cat:"ネットワーク",diff:"basic",q:"HTTPS が通常使用するポート番号はどれか。",choices:["21","25","80","443"],a:3,exp:"HTTPSは443番、HTTP(暗号なし)は80番。21はFTP、25はSMTP(メール送信)。｜“暗号あり=443”をまず覚えると関連ポートも整理しやすい。｜POINT: ファイアウォールのルール設計で必須の知識。許可すべきポートを絞るのが基本。"},
+{id:"ap06",lv:"ap",cat:"データベース",diff:"applied",q:"第1正規形(1NF)にするための条件はどれか。",choices:["繰り返し項目をなくし各値を単一(原子)値にする","主キーを複数に増やす","外部キーを削除する","表を1つに統合する"],a:0,exp:"1NFは1セルに複数値や繰り返し項目を持たせず、各値を原子値にする段階。｜ここから部分関数従属を除いて2NF、推移的従属を除いて3NFへ進む。｜POINT: 正規化はデータの重複と不整合を減らすのが目的。性能とのバランスで非正規化する場合もある。"},
+{id:"ap07",lv:"ap",cat:"データベース",diff:"basic",q:"主キーの性質として適切なものはどれか。",choices:["重複やNULLを許す","各行を一意に識別し、NULLを許さない","文字列に限る","1つの表に複数設定できる"],a:1,exp:"主キーは行を一意に識別する列(の組)で、一意性とNULL不可(実体保全性)が条件。｜表につき主キーは1つ。複数の候補キーから選ぶ。｜POINT: 患者ID・オーダ番号など、識別子の設計はシステム全体の整合性を左右する。"},
+{id:"ap08",lv:"ap",cat:"データベース",diff:"applied",q:"トランザクションのACID特性で「D」が表すものはどれか。",choices:["一貫性","独立性","原子性","耐久性(永続性)"],a:3,exp:"A=原子性(全か無か)、C=一貫性、I=独立性(分離性)、D=耐久性。コミット済みの結果は障害後も失われない。｜“D=Durability”を軸に4つを整理する。｜POINT: 会計・オーダなど整合性が命のシステムで重要。ログとバックアップが耐久性を支える。"},
+{id:"ap09",lv:"ap",cat:"データベース",diff:"applied",q:"参照整合性を保つための仕組みはどれか。",choices:["外部キー制約","インデックス","ビュー","ストアドプロシージャ"],a:0,exp:"外部キー制約は、他表の主キーを参照する列が“存在する値”しか持てないようにして参照整合性を守る。｜インデックスは検索高速化、ビューは仮想表で目的が違う。｜POINT: 親レコード削除時の挙動(制限・連鎖)まで設計することが整合性維持のコツ。"},
+{id:"ap10",lv:"ap",cat:"データベース",diff:"basic",q:"インデックスを設ける主な目的はどれか。",choices:["検索(問合せ)を高速化する","データを暗号化する","容量を無限にする","バックアップを自動化する"],a:0,exp:"インデックスは索引を作って検索を高速化する仕組み。ただし更新時の負荷や容量増というコストもある。｜暗号化や容量とは無関係。｜POINT: 何でも付ければ速いわけではなく、検索条件に合う列へ適切に付けるのが実務のポイント。"},
+{id:"ap11",lv:"ap",cat:"システム",diff:"applied",q:"稼働率99.9%のとき、年間の停止時間はおよそどれくらいか。",choices:["約53分","約8.8時間","約3.7日","約1時間"],a:1,exp:"1年は約8760時間。その0.1%は約8.76時間。｜“9が増えるほど停止が1桁減る”感覚(99.99%なら約53分)で覚えると速い。｜POINT: SLAや冗長化投資の判断材料。医療の基幹系は高い可用性が求められる。"},
+{id:"ap12",lv:"ap",cat:"システム",diff:"basic",q:"ロードバランサ（負荷分散装置）の目的はどれか。",choices:["通信を暗号化する","複数サーバへ処理を振り分け可用性と性能を高める","データを削除する","電源を管理する"],a:1,exp:"ロードバランサは処理を複数サーバへ分散し、1台故障時も他で継続して可用性と性能を確保する。｜ヘルスチェックで故障機を自動的に外すのが典型。｜POINT: 単一障害点(SPOF)の回避策の定番。冗長化設計で頻出。"},
+{id:"ap13",lv:"ap",cat:"システム",diff:"applied",q:"RAID5 の特徴として適切なものはどれか。",choices:["ミラーで2台に複製する","パリティを分散し、1台故障まで復旧できる","冗長性がまったくない","3台以上で必ず2台故障まで耐える"],a:1,exp:"RAID5はパリティを各ディスクに分散して持ち、1台故障ならデータを再構成できる(容量効率が良い)。｜2台同時故障には耐えられない点が弱点でRAID6が補う。RAID1はミラー、RAID0は冗長性なし。｜POINT: 容量効率と冗長性のバランス型。再構成中の二重故障リスクも意識する。"},
+{id:"ap14",lv:"ap",cat:"システム",diff:"basic",q:"キャッシュメモリを設ける主目的はどれか。",choices:["容量を増やす","主記憶より高速なアクセスで処理を速くする","電力を増やす","データを暗号化する"],a:1,exp:"キャッシュはCPUと主記憶の速度差を埋める高速な記憶で、よく使うデータを保持しアクセス時間を短縮する。｜容量拡大や暗号化が目的ではない。｜POINT: 階層記憶(レジスタ→キャッシュ→主記憶→補助記憶)の考え方の一部として押さえる。"},
+{id:"ap15",lv:"ap",cat:"システム",diff:"applied",q:"システムの一部が故障しても機能を限定して稼働を続ける設計思想はどれか。",choices:["フェールソフト","フェールセーフ","フールプルーフ","フォールトトレラント(完全無停止)"],a:0,exp:"フェールソフトは故障時に性能や機能を落としてでも稼働を続ける考え方(縮退運転)。｜フェールセーフは安全側に停止、フールプルーフは誤操作防止、フォールトトレラントは冗長化で無停止を目指す。用語の区別が頻出。｜POINT: 医療機器やシステムの“止まり方”の設計に直結する重要概念。"},
+{id:"ap16",lv:"ap",cat:"技術要素",diff:"applied",q:"デジタル署名が同時に満たす性質の組合せはどれか。",choices:["機密性と可用性","完全性と否認防止(真正性)","可用性と速度","圧縮率と互換性"],a:1,exp:"デジタル署名は、改ざんされていないこと(完全性)と、作成者が本人で後から否認できないこと(否認防止)を保証する。｜本文を秘匿する機密性は別途暗号化が必要で、署名=暗号化ではない。｜POINT: 送信者の秘密鍵で署名し、受信者が送信者の公開鍵で検証する流れをセットで覚える。"},
+
+/* ========== 情報処理安全確保支援士 sc ========== */
+{id:"sc01",lv:"sc",cat:"暗号・認証",diff:"applied",q:"デジタル署名の検証に用いる鍵はどれか。",choices:["受信者の秘密鍵","送信者の公開鍵","共通鍵","受信者の公開鍵"],a:1,exp:"署名は送信者の秘密鍵で生成し、受信者は送信者の公開鍵で検証する。これで本人性と改ざん検知が成立する。｜“暗号化で機密を守る”場合は受信者の公開鍵で暗号化、と向きが逆になる点を区別する。｜POINT: 誰の・どちらの鍵を使うかを毎回整理する癖が、暗号問題を落とさないコツ。"},
+{id:"sc02",lv:"sc",cat:"暗号・認証",diff:"basic",q:"PKIにおける認証局(CA)の役割はどれか。",choices:["通信を暗号化する装置","公開鍵証明書を発行・管理する","パスワードを保存する","ログを分析する"],a:1,exp:"CAは申請者の公開鍵に電子証明書を発行し、“この公開鍵は確かに本人のもの”と保証する信頼の起点。｜証明書の失効管理(CRL/OCSP)も担う。暗号化やログ分析は別機能。｜POINT: サーバ証明書やクライアント証明書の信頼チェーンの根っこがCA。"},
+{id:"sc03",lv:"sc",cat:"暗号・認証",diff:"applied",q:"TLS通信でセッション鍵(共通鍵)を安全に共有する仕組みはどれか。",choices:["共通鍵を平文で送る","鍵交換(ECDHE等)や公開鍵暗号で安全に共有する","鍵を使わない","毎回電話で伝える"],a:1,exp:"TLSは公開鍵暗号や鍵交換アルゴリズムでセッション鍵を安全に合意し、以降は高速な共通鍵暗号で本文を保護する(ハイブリッド方式)。｜平文で鍵を送るのは論外。｜POINT: ECDHEは前方秘匿性(PFS)を持ち、鍵漏えい後も過去通信を守れる。TLSは“認証＋鍵共有＋暗号化”の総合技術。"},
+{id:"sc04",lv:"sc",cat:"暗号・認証",diff:"applied",q:"パスワードハッシュに「ソルト」を付与する目的はどれか。",choices:["通信を速くする","同一パスワードでも異なるハッシュにし、事前計算表(レインボーテーブル)攻撃を防ぐ","鍵を共有する","データを圧縮する"],a:1,exp:"利用者ごとに異なるランダム値(ソルト)を足してからハッシュ化すると、同じパスワードでも違う値になり、事前計算表が無効化される。｜速度向上や圧縮とは無関係。｜POINT: さらにストレッチング(繰り返しハッシュ)で総当たりを遅くするのが現代の定石。"},
+{id:"sc05",lv:"sc",cat:"暗号・認証",diff:"applied",q:"チャレンジレスポンス認証の利点はどれか。",choices:["パスワードを平文でネットワークに流さずに認証できる","鍵が不要になる","暗号化が不要になる","通信量がゼロになる"],a:0,exp:"サーバが毎回異なるチャレンジを送り、利用者は秘密情報を使った応答を返す。パスワードそのものは流れないため盗聴・リプレイに強い。｜鍵や暗号が不要になるわけではない。｜POINT: 固定パスワードをそのまま送る方式の弱点を補う考え方。ワンタイムパスワードも同系統の発想。"},
+{id:"sc06",lv:"sc",cat:"暗号・認証",diff:"applied",q:"受信者だけが読めるようにメール本文を暗号化する場合、どの鍵で暗号化するか。",choices:["送信者の秘密鍵","受信者の公開鍵","送信者の公開鍵","共通の合言葉"],a:1,exp:"機密性のための暗号化は“受信者の公開鍵”で行い、受信者が自分の秘密鍵で復号する。公開鍵は配っても安全。｜署名の向き(送信者の秘密鍵)と混同しやすい最重要ポイント。｜POINT: 暗号化=受信者の鍵、署名=送信者の鍵、と対で記憶する。"},
+{id:"sc07",lv:"sc",cat:"暗号・認証",diff:"applied",q:"電子証明書の失効状態を確認する仕組みはどれか。",choices:["CRL／OCSP","DHCP","NAT","RAID"],a:0,exp:"CRL(失効リスト)やOCSP(オンライン失効確認)で、証明書が有効か失効済みかを確認する。｜秘密鍵漏えいや誤発行の際に証明書を無効化できることが信頼の前提。｜POINT: 失効確認を怠ると、失効済み証明書を信じてしまう。TLSクライアントの検証処理の一部。"},
+{id:"sc08",lv:"sc",cat:"ネットワークセキュリティ",diff:"basic",q:"DMZ に設置するのに適したサーバはどれか。",choices:["内部の人事データベース","外部公開するWebサーバやメールサーバ","職員の業務PC","バックアップ専用機"],a:1,exp:"DMZは内部LANと外部の間の緩衝地帯。外部公開が必要なサーバを置き、内部ネットと直接つながないことで、侵害されても内部への被害を抑える。｜機微な内部DBをDMZに置くのは危険。｜POINT: 外部→DMZ→内部の多段防御。公開サービスと内部資産の分離が設計の肝。"},
+{id:"sc09",lv:"sc",cat:"ネットワークセキュリティ",diff:"basic",q:"IDS と IPS の違いとして適切なものはどれか。",choices:["IDSは通信の遮断まで行う","IPSは検知に加え不正通信の遮断も行う","両方とも検知のみ","両方とも暗号化装置"],a:1,exp:"IDSは検知・通知まで、IPSは検知して不正通信を能動的に遮断する。配置もIPSはインライン(経路上)が基本。｜“IPSはPrevention＝防ぐ”と語で覚える。｜POINT: 誤検知で正常通信を止めるリスクがあるため、チューニングと監視が運用の要。"},
+{id:"sc10",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"ゼロトラストの基本的な考え方はどれか。",choices:["社内ネットワークは安全とみなす","社内外を問わずアクセスのたびに検証し、暗黙の信頼を置かない","境界のFWだけで守る","認証は最初の1回だけ行う"],a:1,exp:"ゼロトラストは『決して信頼せず、常に検証』。ネットワークの内側でも、ID・デバイス・状況ごとに都度認可する。｜“社内は安全”という境界型の前提を捨てる点が本質。｜POINT: 多要素認証・デバイス管理・最小権限・ログ監視を組み合わせて実装する。リモートワークや医療の外部連携で重要度が増している。"},
+{id:"sc11",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"ステートフルインスペクション型ファイアウォールの特徴はどれか。",choices:["パケットを1つずつ独立に判断するだけ","通信の状態(セッション)を追跡して許可・遮断を判断する","暗号化専用である","DNS専用である"],a:1,exp:"コネクションの状態表を保持し、確立済み通信の戻りパケットなどを“文脈”で判断できるのが特徴。｜単純なパケットフィルタより柔軟で安全。暗号化やDNSは別機能。｜POINT: 多くの商用FW/UTMの基本方式。アプリ層まで見るのは次世代FW(NGFW)。"},
+{id:"sc12",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"IPsec が主に動作する層はどれか。",choices:["アプリケーション層","トランスポート層","ネットワーク層(L3)","データリンク層"],a:2,exp:"IPsecはIP(ネットワーク層)で認証・暗号化を行うVPN技術で、拠点間接続などに使われる。｜TLSはより上位で動作し、Webやアプリ単位の保護に向く。層の違いが出題ポイント。｜POINT: サイト間VPN=IPsec、ブラウザ通信=TLS、という典型用途で整理する。"},
+{id:"sc13",lv:"sc",cat:"ネットワークセキュリティ",diff:"basic",q:"攻撃者が行うポートスキャンの目的はどれか。",choices:["通信を高速化する","稼働中のサービスや開放ポートを調査する","ログを消去する","暗号を解読する"],a:1,exp:"ポートスキャンは攻撃前の“下見”で、どのポートが開き何のサービスが動くかを調べて侵入口を探す。｜暗号解読やログ消去とは段階が違う。｜POINT: 不要ポートの閉鎖、IPS/監視での検知が対策。公開範囲を最小化する発想につながる。"},
+{id:"sc14",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"中間者攻撃(MITM)の説明はどれか。",choices:["通信経路に割り込み盗聴・改ざんする攻撃","大量通信でサービスを止める攻撃","メールを大量送信する攻撃","画面をのぞき見る行為"],a:0,exp:"MITMは通信の“間”に入り込み、双方になりすまして盗聴・改ざんする攻撃。｜公衆Wi-Fiや偽AP、ARPスプーフィングなどが経路になる。DoSやのぞき見とは別。｜POINT: サーバ証明書の検証とTLSが基本防御。警告を無視して接続する運用が最大の穴になる。"},
+{id:"sc15",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"外部に公開したWebアプリへの攻撃を、アプリ層で検査・遮断する機器はどれか。",choices:["WAF","UPS","DHCPサーバ","スイッチングハブ"],a:0,exp:"WAF(Web Application Firewall)はHTTPの中身を見てSQLインジェクションやXSS等のアプリ層攻撃を検知・遮断する。｜通常のFWはポート/IP中心で、アプリ層の攻撃は見抜けない。｜POINT: 根本対策はセキュアコーディング。WAFは“保険”的な多層防御の一枚と位置づける。"},
+{id:"sc16",lv:"sc",cat:"Webセキュリティ",diff:"basic",q:"SQLインジェクションの基本対策はどれか。",choices:["入力欄の数を減らす","プレースホルダ(パラメータ化クエリ)を用いる","HTTPSにするだけ","Cookieを暗号化するだけ"],a:1,exp:"SQL文の構造と値を分離するバインド機構(プレースホルダ)が本質的対策。文字列連結でクエリを組み立てないのが鉄則。｜HTTPSやCookie暗号化は通信や保存の保護で、SQLi自体は防げない。｜POINT: 入力検証やエスケープは補助。最小権限のDBアカウントで被害を限定するのも有効。"},
+{id:"sc17",lv:"sc",cat:"Webセキュリティ",diff:"basic",q:"クロスサイトスクリプティング(XSS)の基本対策はどれか。",choices:["出力時に文脈に応じたエスケープ(サニタイズ)を行う","パスワードを長くする","ポートを閉じる","CPUを増やす"],a:0,exp:"XSSは利用者入力をそのままHTML/JavaScriptとして出力することで起こる。出力時のエスケープが基本対策。｜パスワード長やポートは無関係。｜POINT: CSP(コンテンツセキュリティポリシー)やCookieのHttpOnly属性も併用して多層で防ぐ。"},
+{id:"sc18",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"CSRF(クロスサイトリクエストフォージェリ)の対策として適切なものはどれか。",choices:["推測困難なトークンをリクエストに含めて検証する","画像を減らす","HTTPに戻す","すべてのCookieを無効化する"],a:0,exp:"正規画面でしか得られないCSRFトークンを発行し、サーバ側で照合することで、他サイト由来の偽リクエストを弾く。｜SameSite CookieやリファラチェックやPOSTでの重要処理も有効。HTTP化は逆効果。｜POINT: XSSとCSRFは混同しやすい。XSS=スクリプト注入、CSRF=なりすまし送信、と役割で区別する。"},
+{id:"sc19",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"セッションハイジャック対策として適切でないものはどれか。",choices:["セッションIDを推測困難にする","通信をHTTPS化しCookieにSecure/HttpOnly属性を付ける","セッションIDをURLに埋め込んで共有する","ログイン直後にセッションIDを再発行する"],a:2,exp:"セッションIDをURLに載せるとログや履歴、リファラから漏れやすく危険。これは“やってはいけない”対策。｜推測困難化・HTTPS・Secure/HttpOnly・ログイン後の再発行(セッション固定対策)が正攻法。｜POINT: Cookie属性の意味(Secure=暗号化通信のみ、HttpOnly=JSから読めない)を押さえる。"},
+{id:"sc20",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"ディレクトリトラバーサル攻撃の説明はどれか。",choices:["大量通信でサービスを止める","パス指定を細工して本来アクセス不可のファイルを読み取る","DNS応答を偽装する","CPUを占有する"],a:1,exp:"『../』などでパスを遡り、公開範囲外のファイル(設定ファイルやパスワードファイル等)へ不正アクセスする攻撃。｜DoSやDNS偽装とは別系統。｜POINT: 入力の正規化・許可リスト・適切なファイル権限で防ぐ。ファイル名をそのままパスに使わない設計が重要。"},
+{id:"sc21",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"HTTPレスポンスヘッダ HSTS の目的はどれか。",choices:["キャッシュを無効化する","以後の接続を常にHTTPSに強制する","画像を圧縮する","Cookieを削除する"],a:1,exp:"HSTSはブラウザに“次回以降このサイトは必ずHTTPS”と指示し、HTTPへのダウングレードや盗聴・MITMを防ぐ。｜キャッシュや圧縮とは無関係。｜POINT: 初回アクセスの保護にはプリロードリストも使う。HTTPS常時化とセットの実務知識。"},
+{id:"sc22",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"外部サイトに自サイトを透明に重ねてクリックを誘導する攻撃への対策はどれか。",choices:["X-Frame-Options / frame-ancestors でフレーム表示を制限する","パスワードを長くする","ポートスキャンを行う","RAIDを導入する"],a:0,exp:"これはクリックジャッキング。X-Frame-Optionsやframe-ancestorsで他サイトからのiframe埋め込みを禁止するのが対策。｜パスワードやRAIDは無関係。｜POINT: “見えない重ね合わせ”でユーザーの意図しない操作をさせる攻撃。表示制御のヘッダで防ぐ点を押さえる。"},
+{id:"sc23",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"OSコマンドインジェクションの対策として最も適切なものはどれか。",choices:["入力値をそのままシェルに渡す","外部入力をコマンドに連結せず、API/ライブラリ関数や引数分離を使う","画面の色を変える","ログを消す"],a:1,exp:"外部入力をシェルコマンドに連結すると任意コマンドを実行されうる。シェルを介さずAPIや関数で処理し、どうしても必要なら引数を分離・検証する。｜“そのまま渡す”は典型的な脆弱コード。｜POINT: 入力の許可リスト検証と最小権限実行で被害を限定するのも定石。"},
+{id:"sc24",lv:"sc",cat:"開発・運用",diff:"applied",q:"セキュアコーディングでの入力検証の基本方針はどれか。",choices:["拒否リスト(ブラックリスト)中心で危険文字だけ弾く","許可リスト(ホワイトリスト)で妥当な入力のみ通す","検証しない","出力だけ検証する"],a:1,exp:"想定される正当な形式だけを許可する方が、未知の攻撃パターンを取りこぼしにくく堅牢。｜拒否リストは“抜け”が生じやすく限界がある。｜POINT: 入力検証は防御の入口。加えて出力エスケープやパラメータ化など、各処理段階での対策を重ねる。"},
+{id:"sc25",lv:"sc",cat:"開発・運用",diff:"applied",q:"Webアプリ用のDBアカウントに与える権限として適切なものはどれか。",choices:["全データベースの管理者権限","業務に必要な最小限の権限","権限なし(接続不可)","OSのroot権限"],a:1,exp:"アプリ用アカウントは必要最小限の権限に絞る(最小権限)。SQLi等で乗っ取られても、できることを限定して被害を抑える。｜管理者権限やroot付与は被害を最大化する悪手。｜POINT: テーブル単位・操作単位で権限設計する。踏み台にされた時の“影響範囲”を小さくする発想。"},
+{id:"sc26",lv:"sc",cat:"開発・運用",diff:"applied",q:"ソースコードを実行せずに静的に解析して脆弱性を見つける手法はどれか。",choices:["SAST(静的アプリケーションセキュリティテスト)","DAST(動的テスト)","ペネトレーションテスト","ソーシャルエンジニアリング"],a:0,exp:"SASTはコードを実行せず解析して脆弱性(危険な関数、入力検証漏れ等)を検出する。｜DASTは動かして外部から診断、ペネトレは実際の侵入を試す手法で、段階と視点が異なる。｜POINT: 開発ライフサイクル(セキュアSDLC)に診断を組み込み、早期に欠陥を潰すのが効率的。"},
+{id:"sc27",lv:"sc",cat:"インシデント対応",diff:"basic",q:"インシデント対応の初動として最も重要なものはどれか。",choices:["原因究明を優先し稼働は継続する","封じ込め(被害拡大の防止)と事実の記録を行う","即座に全データを削除する","公表を最優先する"],a:1,exp:"初動はまず封じ込め(隔離・通信遮断)で被害拡大を止め、同時に時系列や証拠を記録する。｜原因究明・復旧・報告はその後の手順。安易なデータ削除は証拠を失い逆効果。｜POINT: 医療では診療継続との両立が必要。平時に対応フロー(誰が何を判断するか)を決めておく。"},
+{id:"sc28",lv:"sc",cat:"インシデント対応",diff:"applied",q:"デジタルフォレンジックで最優先される事項はどれか。",choices:["素早く再起動して復旧する","証拠の保全(完全性と保全の連鎖=chain of custody)を確保する","ログをすぐ整理して削除する","画面を撮影するだけで済ます"],a:1,exp:"フォレンジックでは、改ざんされていない状態で証拠を保全し、誰がいつ扱ったかを記録する“保全の連鎖”が最優先。｜安易な再起動は揮発情報(メモリ等)を失わせる。｜POINT: ハッシュ値で同一性を証明し、原本は保全・複製で解析する、という原則を押さえる。"},
+{id:"sc29",lv:"sc",cat:"開発・運用",diff:"applied",q:"SIEM の主な役割はどれか。",choices:["電源を管理する","各種機器のログを集約・相関分析して脅威を検知する","ファイルを圧縮する","通信を暗号化する"],a:1,exp:"SIEMは多数の機器・サーバのログを一元集約し、相関ルールで異常や攻撃の兆候を可視化・検知する。｜単なる保存庫ではなく“つなげて見る”のが価値。暗号化や圧縮とは別。｜POINT: ログの網羅性と時刻同期(NTP)が精度を左右する。アラートの運用体制までがセット。"},
+{id:"sc30",lv:"sc",cat:"開発・運用",diff:"applied",q:"CVSS が表すものはどれか。",choices:["暗号方式の種類","脆弱性の深刻度を評価する共通指標","通信速度","認証の強度"],a:1,exp:"CVSSは脆弱性の深刻度を0〜10でスコア化する国際的な共通基準。対応の優先順位付けに使う。｜暗号や速度の指標ではない。｜POINT: 高スコア＝即対応ではなく、自組織での悪用可能性や資産の重要度と合わせて判断するのが実務。"},
+{id:"sc31",lv:"sc",cat:"開発・運用",diff:"basic",q:"既知の脆弱性への最も基本的な対策はどれか。",choices:["放置して様子を見る","速やかにセキュリティパッチを適用する","パスワードを変える","画面を暗くする"],a:1,exp:"公開済み脆弱性は攻撃に悪用されやすく、パッチの迅速な適用が基本中の基本。｜パスワード変更は無関係な場面が多い。｜POINT: 適用前の検証環境、適用計画、適用できない機器の代替策(隔離・監視)まで含めたパッチ管理が実務の肝。医療機器は特に計画的に。"},
+{id:"sc32",lv:"sc",cat:"開発・運用",diff:"applied",q:"ログを証拠として有効に保つために重要なことはどれか。",choices:["誰でも編集できるようにする","改ざん防止と正確な時刻同期(NTP)を行う","定期的に消す","1か所にだけ平文で置く"],a:1,exp:"ログは改ざん防止(書込専用・集中管理・ハッシュ等)と時刻同期があって初めて証拠性を持つ。｜誰でも編集可や即削除は証拠価値を失わせる。｜POINT: 取得・保全・保存期間の方針を定め、責任追跡性を担保する。SIEMやフォレンジックの前提条件でもある。"},
+{id:"sc33",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"医療機関がランサムウェア対策として特に重視すべきバックアップはどれか。",choices:["常時オンラインの共有フォルダ","オフライン／改変不可(イミュータブル)なバックアップ","1世代のみ保持するバックアップ","暗号化しない単純コピー"],a:1,exp:"ネットワークから切り離す(オフライン)、または書換不可(イミュータブル)なバックアップなら、感染時も復旧源を守れる。｜常時オンラインの共有は一緒に暗号化される恐れが高い。｜POINT: 3-2-1に“オフライン/改変不可”を加えるのが現代の定石。復旧手順の訓練(リストアテスト)までやって初めて有効。"},
+{id:"sc34",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"医療情報システムのリモート保守回線で注意すべき点はどれか。",choices:["常時フルオープンにする","接続元・経路を限定し、認証を強化してログを取得する","認証を省いて手間を減らす","ログは残さない"],a:1,exp:"保守回線は近年の医療機関被害の典型的な侵入経路。接続元の限定、多要素認証、必要時のみ開通、アクセスログの保全が基本。｜“常時開放”“認証省略”は侵入を招く。｜POINT: ベンダとの責任分界(3省2ガイドライン)を契約・運用で明確化することも重要。"},
+{id:"sc35",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"事業継続計画(BCP)における RTO の意味はどれか。",choices:["許容できるデータ損失量","目標復旧時間(いつまでに復旧するか)","1日の来院者数","通信速度"],a:1,exp:"RTO(目標復旧時間)は“いつまでに復旧させるか”の目標。どこまで過去に戻ってよいか(データ損失の許容)はRPO。｜両者を取り違えないこと。｜POINT: 医療ではRTO/RPOを診療への影響度から設定し、バックアップ頻度や代替運用(紙カルテ)を逆算して決める。"},
+{id:"sc36",lv:"sc",cat:"医療セキュリティ",diff:"basic",q:"VPN機器の脆弱性を放置した場合の最大のリスクはどれか。",choices:["動作音が大きくなる","侵入の起点となりランサムウェア感染等につながる","電気代が上がる","画面が暗くなる"],a:1,exp:"境界に置くVPN機器の未更新は、実際に多くの医療機関で侵入口になっている深刻なリスク。｜物理的な動作とは無関係。｜POINT: 速やかなファームウェア更新、使っていない機能の無効化、アクセス監視が必須。多要素認証の併用も効果的。"},
+{id:"sc37",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"退院患者データの不正持ち出しを防ぐ対策として適切でないものはどれか。",choices:["可搬媒体(USB等)の利用を制限する","アクセス権限を最小化しログを監査する","DLP(情報漏えい対策)を導入する","全職員に管理者権限を付与する"],a:3,exp:"全員に管理者権限を与えるのは漏えいリスクを最大化する不適切策。｜媒体制限・最小権限・ログ監査・DLPを組み合わせて多層で防ぐのが正解。｜POINT: 要配慮情報の塊である医療データは、技術制御と運用ルール・教育の両輪で守る。"},
+{id:"sc38",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"院内ネットワークで医療機器系と事務系を分離する主な狙いはどれか。",choices:["通信速度を上げる","侵害や障害の影響範囲を限定(封じ込め)する","配線を減らす","電気代を下げる"],a:1,exp:"セグメント分離(VLAN等)で、一方が感染・障害になっても他方への波及(横展開)を抑えられる。｜速度や配線が主目的ではない。｜POINT: 更新しづらい医療機器を守る現実解。分離に加え、境界での通信制御と監視を併用する。"},
+{id:"sc39",lv:"sc",cat:"医療セキュリティ",diff:"basic",q:"電子カルテが使えなくなった場合に備えて平時に準備しておくべきものはどれか。",choices:["紙での代替運用手順と様式","新しい広告","駐車場の増設","SNSアカウント"],a:0,exp:"サイバー被害や障害で基幹システムが止まる前提で、紙運用の手順・様式・連絡体制を用意しておくのがBCPの実務。｜広告やSNSは診療継続と無関係。｜POINT: 復旧(RTO)までの“止まっている間どう診療を回すか”を具体化し、訓練しておくことが被害を最小化する。"},
+{id:"sc40",lv:"sc",cat:"開発・運用",diff:"applied",q:"権限昇格(特権昇格)攻撃の説明として適切なものはどれか。",choices:["一般権限から管理者など高い権限を不正に取得する","通信を暗号化する","バックアップを取る","画面を共有する"],a:0,exp:"権限昇格は、侵入後に脆弱性や設定不備を突いて一般ユーザーから管理者権限を奪い、被害を拡大する手口。｜暗号化やバックアップとは無関係。｜POINT: 最小権限・パッチ適用・不要なサービス停止・ログ監視で、昇格の“足場”を与えないことが重要。"},
+
+/* ===== 追加バッチ（暗号・認証 sc） ===== */
+{id:"sc41",lv:"sc",cat:"暗号・認証",diff:"basic",q:"AES はどの種類の暗号方式か。",choices:["共通鍵(対称)暗号","公開鍵(非対称)暗号","ハッシュ関数","電子署名"],a:0,exp:"AESは共通鍵(対称)暗号の代表で、同じ鍵で暗復号し高速。大量データの暗号化に向く。｜公開鍵暗号(RSA等)やハッシュとは別カテゴリ。｜POINT: TLSやディスク暗号化の本文暗号はAESが主流。鍵長はAES-128/256などで表す。"},
+{id:"sc42",lv:"sc",cat:"暗号・認証",diff:"basic",q:"RSA はどの種類の暗号方式か。",choices:["共通鍵暗号","公開鍵(非対称)暗号","ハッシュ関数","圧縮方式"],a:1,exp:"RSAは公開鍵暗号の代表で、公開鍵と秘密鍵の対を使う。鍵配送や署名に強いが処理は重い。｜AES(共通鍵)と対で覚える。｜POINT: 実務では鍵交換・署名はRSA/楕円曲線、本文はAES、という使い分け(ハイブリッド)が基本。"},
+{id:"sc43",lv:"sc",cat:"暗号・認証",diff:"applied",q:"ハイブリッド暗号方式の一般的な流れはどれか。",choices:["本文も鍵もすべて共通鍵で送る","公開鍵暗号で共通鍵を安全に渡し、本文は共通鍵で暗号化する","すべて公開鍵暗号で暗号化する","暗号化せず署名だけ付ける"],a:1,exp:"処理の速い共通鍵で本文を暗号化し、その共通鍵を相手の公開鍵で暗号化して安全に渡すのがハイブリッド方式。｜公開鍵暗号だけでは遅く、共通鍵だけでは鍵配送が課題、という双方の弱点を補う。｜POINT: TLSやS/MIME、PGPがこの方式。“速さ”と“安全な鍵共有”の両立がねらい。"},
+{id:"sc44",lv:"sc",cat:"暗号・認証",diff:"applied",q:"メッセージ認証符号(MAC/HMAC)の目的はどれか。",choices:["本文を秘匿する","共有鍵を使ってメッセージの改ざん検知と送信元の正当性を確認する","圧縮する","速度を上げる"],a:1,exp:"HMACは共有鍵とハッシュを組み合わせ、改ざん検知＋相手が鍵を知る正当な送信者であることを確認する。｜単なるハッシュと違い鍵を使うため、第三者は正しいMACを作れない。秘匿(暗号化)は別。｜POINT: 完全性＋真正性を軽量に担保。APIの署名検証などで多用される。"},
+{id:"sc45",lv:"sc",cat:"暗号・認証",diff:"applied",q:"現在、安全性の観点から新規利用が推奨されないハッシュはどれか。",choices:["SHA-256","SHA-384","MD5 / SHA-1","SHA-512"],a:2,exp:"MD5やSHA-1は衝突(異なる入力が同じ値になる)が現実的に作れるため、署名や証明書には使ってはいけない。｜SHA-2系(256/384/512)が現行推奨。｜POINT: 古いシステムでMD5が残っていないか棚卸しする視点が実務で重要。"},
+{id:"sc46",lv:"sc",cat:"暗号・認証",diff:"applied",q:"サーバ証明書の信頼は、何によって確認されるか。",choices:["サーバの処理速度","ルートCAから中間CAを経てサーバ証明書に至る信頼の連鎖(チェーン)","証明書のファイルサイズ","サーバのIPアドレス"],a:1,exp:"ブラウザは信頼済みルートCA→中間CA→サーバ証明書という署名の連鎖を検証して信頼する。｜どれか一つでも検証できないと警告になる。速度やサイズは無関係。｜POINT: 中間証明書の設定漏れは実運用でよくあるトラブル。失効確認(CRL/OCSP)も併せて行われる。"},
+{id:"sc47",lv:"sc",cat:"暗号・認証",diff:"applied",q:"TLSでサーバ証明書を検証する際に確認されない項目はどれか。",choices:["アクセス先ドメインと証明書の名前が一致するか","有効期限内か","信頼されたCAが発行したか","サーバのCPU使用率"],a:3,exp:"確認するのはドメイン(CN/SAN)の一致・有効期限・信頼されたCAの署名・失効状況など。｜CPU使用率は証明書検証と無関係。｜POINT: 警告を無視して接続する運用は中間者攻撃の入口。利用者教育と合わせて押さえる。"},
+{id:"sc48",lv:"sc",cat:"暗号・認証",diff:"applied",q:"ワンタイムパスワード(TOTP)の特徴はどれか。",choices:["一度決めたら変わらない","時刻に基づき一定間隔で変化し、一度使うと無効になる","管理者が手入力する","通信を暗号化する"],a:1,exp:"TOTPは時刻を基に30秒程度ごとに変わる使い捨てパスワード。盗聴・リプレイに強く、多要素認証の“所持”要素として使う。｜固定パスワードとは逆の発想。｜POINT: 認証アプリやトークンで生成。端末時刻のズレで失敗することがある点も実務知識。"},
+{id:"sc49",lv:"sc",cat:"暗号・認証",diff:"applied",q:"FIDO2／パスキー(パスワードレス認証)の利点はどれか。",choices:["パスワードを長くできる","公開鍵暗号を用い、フィッシングで盗まれにくい認証を実現する","通信を圧縮する","サーバ負荷を下げる"],a:1,exp:"FIDO2は端末内の秘密鍵と生体/PINで署名する方式で、サーバには公開鍵しか置かない。パスワード自体が存在せず、偽サイトに入力させる手口(フィッシング)に強い。｜圧縮や負荷は目的でない。｜POINT: パスワード漏えい・使い回しの根本対策として普及が進む。"},
+{id:"sc50",lv:"sc",cat:"暗号・認証",diff:"applied",q:"シングルサインオン(SSO)の説明として適切なものはどれか。",choices:["1回の認証で複数のサービスを利用できる仕組み","パスワードを廃止する技術","通信を暗号化する装置","バックアップ方式"],a:0,exp:"SSOは一度の認証で複数サービスへログインできる仕組み(SAMLやOpenID Connectで実現)。利便性と、認証の一元管理による統制強化が利点。｜ただしSSOのアカウントが破られると影響範囲が広い。｜POINT: 多要素認証との併用が前提。IDの集中管理はゼロトラストの構成要素でもある。"},
+{id:"sc51",lv:"sc",cat:"暗号・認証",diff:"applied",q:"OAuth と OpenID Connect の役割分担として正しいものはどれか。",choices:["OAuthは認可、OpenID Connectは認証","どちらも暗号化方式","OAuthは認証、OpenID Connectは暗号化","両者は同じもの"],a:0,exp:"OAuth2.0は“権限の委譲(認可)”、OpenID ConnectはOAuthの上に“本人確認(認証)”を乗せた仕組み。｜『認可=できること』『認証=誰か』の区別が核心。｜POINT: 外部サービス連携(ソーシャルログイン等)の設計で頻出。トークンの扱いがセキュリティの要。"},
+{id:"sc52",lv:"sc",cat:"暗号・認証",diff:"applied",q:"生体認証の精度指標で、他人を誤って受け入れてしまう割合はどれか。",choices:["本人拒否率(FRR)","他人受入率(FAR)","CPU使用率","応答時間"],a:1,exp:"FAR(他人受入率)は他人を本人と誤認する割合で、低いほど安全。FRR(本人拒否率)は本人を弾く割合で、低いほど快適。｜両者はトレードオフで、しきい値調整で均衡させる。｜POINT: セキュリティ重視ならFARを下げる設定にする、という判断軸を押さえる。"},
+{id:"sc53",lv:"sc",cat:"暗号・認証",diff:"applied",q:"パスワード保存でストレッチング(bcrypt/PBKDF2等)を行う狙いはどれか。",choices:["ハッシュ計算をあえて重くし総当たり攻撃を遅らせる","通信を速くする","鍵を共有する","容量を減らす"],a:0,exp:"ハッシュを何千回も繰り返すなどして1件あたりの計算コストを上げ、総当たり・辞書攻撃の効率を落とす技術。｜ソルトと併用するのが定石。速度向上とは逆の発想。｜POINT: 単純な1回ハッシュでの保存は非推奨。bcrypt/scrypt/Argon2などが推奨される。"},
+
+/* ===== ネットワークセキュリティ sc ===== */
+{id:"sc54",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"リバースプロキシの役割はどれか。",choices:["社内から外部への通信を代理する","外部からの要求を受けて内部サーバへ中継し、負荷分散やTLS終端を担う","ファイルを圧縮する","電源を管理する"],a:1,exp:"リバースプロキシは“サーバ側”に立ち、外部要求を受けて内部サーバへ振り分ける。負荷分散・TLS終端・WAF連携・サーバ隠蔽に役立つ。｜社内→外部を代理するのはフォワードプロキシ。｜POINT: 公開サービスの前段に置き、攻撃面を集約して守る構成が一般的。"},
+{id:"sc55",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"フォワードプロキシの主な用途はどれか。",choices:["内部端末の外部アクセスを仲介し、制御・ログ取得・フィルタリングを行う","外部要求を内部サーバへ振り分ける","データベースを高速化する","暗号鍵を生成する"],a:0,exp:"フォワードプロキシは“クライアント側”に立ち、社内端末の外向き通信を代理してURLフィルタやログ取得、アクセス制御を行う。｜サーバ側で振り分けるのはリバースプロキシ。向きが逆。｜POINT: 不正サイトへの接続遮断やマルウェア通信の可視化に有効。"},
+{id:"sc56",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"サンドボックスの役割はどれか。",choices:["隔離環境で疑わしいファイルを実行し挙動を観察する","通信を暗号化する","バックアップを取る","画面を共有する"],a:0,exp:"サンドボックスは隔離された環境で検体を実際に動かし、不正な挙動(外部通信・ファイル改変等)を観察して判定する。｜未知・ゼロデイ検知に有効。暗号化やバックアップとは別。｜POINT: 標的型メールの添付確認などで使われる。解析回避する高度なマルウェアもある点は留意。"},
+{id:"sc57",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"ハニーポットの目的はどれか。",choices:["本番サービスを高速化する","わざと囮のシステムを置き、攻撃手法の観測やおとり誘導を行う","通信を暗号化する","バックアップを兼ねる"],a:1,exp:"ハニーポットは攻撃者をおびき寄せる囮システムで、攻撃手口の収集や本番からの引き離しに使う。｜高速化やバックアップとは無関係。｜POINT: 得た情報を防御(IOC化)に活かす。運用には隔離と監視が前提で、踏み台化しないよう注意。"},
+{id:"sc58",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"ARPスプーフィングの説明はどれか。",choices:["偽のARP応答でMACとIPの対応を偽り、通信を横取りする","DNS応答を偽る","大量通信で停止させる","パスワードを総当たりする"],a:0,exp:"同一LAN内で偽のARP情報を流し、通信を攻撃者経由に誘導して盗聴・改ざん(中間者攻撃)する手口。｜DNSを偽るのはキャッシュポイズニングで別。｜POINT: スイッチのDAI(動的ARP検査)や静的ARP、通信のTLS化で緩和する。院内LANの内部脅威として想定。"},
+{id:"sc59",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"DNSキャッシュポイズニングの説明はどれか。",choices:["DNSに偽の名前解決情報を注入し、利用者を偽サイトへ誘導する","メールを暗号化する","証明書を発行する","ログを集約する"],a:0,exp:"キャッシュDNSに偽の応答を覚え込ませ、正しいドメインでも偽IP(偽サイト)へ誘導する攻撃。｜利用者は気づきにくい。｜POINT: 対策はDNSSEC(応答の署名検証)やキャッシュ強化。名前解決の信頼が崩れる怖さを理解する。"},
+{id:"sc60",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"DNSSEC が提供するものはどれか。",choices:["DNS応答にデジタル署名を付け、改ざん(偽装)を検知できるようにする","DNSを暗号化して秘匿する","DNSを高速化する","DNSを不要にする"],a:0,exp:"DNSSECは応答に署名を付け、キャッシュポイズニング等の偽装を検知する仕組み。｜“秘匿(暗号化)”はDNSSECの目的でなく、それはDoH/DoTが担う。混同注意。｜POINT: 完全性・真正性の確保であって機密性ではない、という切り分けが問われやすい。"},
+{id:"sc61",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"SYN Flood 攻撃の説明はどれか。",choices:["接続要求(SYN)を大量に送り半開き接続で資源を枯渇させるDoS","パスワードを盗む","証明書を偽造する","ファイルを暗号化する"],a:0,exp:"TCPの3ウェイハンドシェイクを悪用し、SYNだけ送って応答を返さず半開き接続を溜めてサーバ資源を枯渇させる。｜情報窃取や暗号化が目的ではなく可用性を狙う。｜POINT: SYN Cookieや上流での流量制御で緩和。DoS/DDoSの代表的手口として押さえる。"},
+{id:"sc62",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"ラテラルムーブメント(横展開)の説明はどれか。",choices:["侵入後、内部の別の端末やサーバへ侵害を広げていく動き","外部から最初に侵入する行為","通信を暗号化する行為","バックアップを取る行為"],a:0,exp:"最初に侵入した1台を踏み台に、認証情報の窃取などで内部を次々と制圧していく動き。ランサム被害拡大の典型。｜“最初の侵入”とは別の、侵入後の段階。｜POINT: ネットワーク分離・最小権限・多要素認証・EDRで横展開を止めるのが封じ込めの要。"},
+{id:"sc63",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"C2(コマンド&コントロール)サーバの役割はどれか。",choices:["感染端末に指令を送り、情報を受け取る攻撃者側のサーバ","社内のファイルサーバ","証明書を発行するサーバ","バックアップサーバ"],a:0,exp:"C2は、マルウェアに感染した端末へ外部から指令を出し、盗んだ情報を回収する攻撃者の司令塔。｜正規の社内サーバとは無関係。｜POINT: C2への不審な外向き通信の検知・遮断(出口対策・プロキシ監視)が侵害の発見と封じ込めに有効。"},
+{id:"sc64",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"EDR の主な役割はどれか。",choices:["端末の挙動を監視し、不審な動きを検知・調査・対応する","通信を暗号化する","電源を管理する","ファイルを圧縮する"],a:0,exp:"EDR(Endpoint Detection and Response)はPC/サーバの挙動を記録・監視し、侵害の検知と調査・封じ込めを支援する。｜従来のアンチウイルスが“既知を止める”のに対し、EDRは“侵入後の発見と対応”に強い。｜POINT: 多層防御の一枚。ログの可視化で横展開の早期発見に役立つ。"},
+{id:"sc65",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"ファイアウォールの設定方針として安全性が高いのはどれか。",choices:["原則すべて許可し、危険なものだけ拒否する","原則すべて拒否し、必要な通信だけ許可する(デフォルト拒否)","設定しない","内部通信は全許可する"],a:1,exp:"デフォルト拒否(ホワイトリスト型)は、必要な通信だけを明示的に許可するため、想定外の通信を自動的に遮断できて安全。｜“原則許可”は抜けが生じやすい。｜POINT: 最小化の原則の応用。内部でも全許可にせず、セグメント間を絞るのがゼロトラスト的発想。"},
+
+/* ===== Webセキュリティ sc ===== */
+{id:"sc66",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"セッション固定(Session Fixation)攻撃への対策はどれか。",choices:["ログイン成功後にセッションIDを再発行する","画像を減らす","HTTPに戻す","Cookieを長持ちさせる"],a:0,exp:"攻撃者が用意したセッションIDを被害者に使わせ、ログイン後に乗っ取る攻撃。ログイン直後にIDを再発行すれば無効化できる。｜HTTP化やCookie長命化は逆効果。｜POINT: セッション管理は“推測困難化・HTTPS・再発行・適切な破棄”をセットで。"},
+{id:"sc67",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"SSRF(サーバサイドリクエストフォージェリ)の説明はどれか。",choices:["サーバをだまして内部ネットワークやクラウドメタデータへ不正アクセスさせる","利用者のブラウザでスクリプトを実行させる","メールを偽装する","通信を暗号化する"],a:0,exp:"SSRFは、外部から渡したURLをサーバに取得させ、本来外部からは届かない内部資源(社内API・クラウドのメタデータ等)へアクセスさせる攻撃。｜ブラウザ側で動くXSSとは視点が逆(サーバ側)。｜POINT: 取得先URLの許可リスト制限、内部アドレスへのアクセス禁止が対策。クラウド環境で特に重要。"},
+{id:"sc68",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"IDやパラメータを書き換えると他人のデータが見えてしまう脆弱性(アクセス制御不備/IDOR)の対策はどれか。",choices:["サーバ側で“その利用者が本当にアクセス権を持つか”を必ず検証する","画面を暗くする","ポートを閉じる","CPUを増やす"],a:0,exp:"URLやIDを変えるだけで他人の情報を見られるのは認可(アクセス制御)の不備。画面を隠すだけでなく、サーバ側で毎回権限を確認するのが正解。｜“推測されにくいIDにする”だけでは不十分。｜POINT: 認証(誰か)と認可(できること)の区別が核心。医療データでは特に致命的な脆弱性。"},
+{id:"sc69",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"オープンリダイレクトの危険性はどれか。",choices:["正規サイト経由で任意の外部サイトへ転送でき、フィッシングに悪用される","通信が速くなりすぎる","CPUが過熱する","ログが増える"],a:0,exp:"遷移先URLを外部から自由に指定できると、正規ドメインのリンクなのに偽サイトへ飛ばされ、利用者をだませる。｜速度や過熱とは無関係。｜POINT: 転送先を許可リストで固定する、外部URLへの直接転送を禁止するのが対策。"},
+{id:"sc70",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"CORS(オリジン間リソース共有)の目的はどれか。",choices:["異なるオリジンからのアクセスをサーバが明示的に許可/制限する仕組み","通信を暗号化する","データベースを正規化する","画像を圧縮する"],a:0,exp:"ブラウザは原則として別オリジンへのスクリプトからのアクセスを制限する(同一オリジンポリシー)。CORSはサーバが例外的に許可する相手を指定する仕組み。｜暗号化や正規化とは別。｜POINT: 許可を広げ過ぎる(ワイルドカード乱用)と情報漏えいの穴になる点が実務の注意点。"},
+{id:"sc71",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"Cookie の SameSite 属性の主な効果はどれか。",choices:["別サイト起点のリクエストにCookieを送らない/制限し、CSRFを緩和する","Cookieを暗号化する","Cookieを永久保存する","通信を高速化する"],a:0,exp:"SameSite属性(Lax/Strict)は、他サイト起点のリクエストでCookieを自動送信しないよう制限し、CSRFを緩和する。｜暗号化や保存期間の話ではない。｜POINT: Secure(暗号化通信のみ)・HttpOnly(JSから不可)・SameSite の3属性を役割ごとに整理して覚える。"},
+{id:"sc72",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"CSP(コンテンツセキュリティポリシー)の役割はどれか。",choices:["読み込み可能なスクリプトの出所を制限し、XSSの影響を抑える","通信を暗号化する","DBをバックアップする","証明書を発行する"],a:0,exp:"CSPは、スクリプトや画像の読み込み元をホワイトリストで制限し、XSSで注入されたスクリプトの実行を防ぎやすくする多層防御策。｜暗号化や証明書とは別。｜POINT: 根本対策は出力エスケープ。CSPはそれを補う“もう一枚の壁”という位置づけ。"},
+{id:"sc73",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"ファイルアップロード機能の脆弱性対策として適切でないものはどれか。",choices:["拡張子やMIME・内容を検証する","公開ディレクトリで即実行可能な場所に保存する","ファイル名を安全な値に付け替える","サイズや種類を制限する"],a:1,exp:"アップロードファイルを実行可能な公開領域にそのまま置くと、不正スクリプトを実行されうる悪手。｜種類・サイズ検証、安全なファイル名、実行権のない保存先が正攻法。｜POINT: Webシェル設置の典型経路。保存場所と実行権限の設計が肝。"},
+{id:"sc74",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"ログイン試行への総当たり(ブルートフォース)対策として有効なものはどれか。",choices:["試行回数制限・アカウントロック・レート制限や多要素認証","入力欄を増やす","HTTPに戻す","Cookieを無効化する"],a:0,exp:"一定回数失敗でロックやレート制限をかけ、多要素認証を併用すると総当たりが成立しにくくなる。｜入力欄やHTTP化は無関係。｜POINT: ロックの悪用(嫌がらせロック)を避ける設計や、CAPTCHA併用も実務の検討点。"},
+{id:"sc75",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"JWT(JSON Web Token)を認証に使う際の注意点はどれか。",choices:["署名を必ず検証し、algなし(none)や弱い鍵を許容しない","本文は常に暗号化されているので何を入れてもよい","有効期限は不要","誰でも書き換えられてよい"],a:0,exp:"JWTは署名で改ざんを検知するが、ペイロードは通常“暗号化ではなく符号化”なので秘密情報を平置きしない。また署名検証を怠る/none許容は致命的。｜有効期限や失効の設計も必要。｜POINT: 『署名検証の徹底』と『機密はトークンに入れない』が二大ポイント。"},
+
+/* ===== マルウェア・攻撃手法 sc ===== */
+{id:"sc76",lv:"sc",cat:"マルウェア・攻撃手法",diff:"basic",q:"トロイの木馬の特徴はどれか。",choices:["正規・無害を装って侵入し、内部で不正動作する","自己複製してネットワークを這い回る","ファイルを暗号化して身代金を要求する","広告を表示するだけ"],a:0,exp:"トロイの木馬は有用なソフトを装って実行させ、裏で情報窃取やバックドア設置を行う。｜自己複製するのはワーム、暗号化はランサム、と区別する。｜POINT: “だまして実行させる”点が本質。出所不明のソフト導入禁止と実行制御が対策。"},
+{id:"sc77",lv:"sc",cat:"マルウェア・攻撃手法",diff:"basic",q:"ワームの特徴はどれか。",choices:["自己複製してネットワーク経由で自動的に感染を広げる","人が実行して初めて動く","画面をのぞき見る","電源を落とす"],a:0,exp:"ワームは利用者の操作を必要とせず、脆弱性等を突いて自己複製し自動拡散する。｜実行させる必要があるトロイの木馬と対照的。｜POINT: パッチ適用とネットワーク分離が拡散抑止に効く。急速な院内まん延を招くため要注意。"},
+{id:"sc78",lv:"sc",cat:"マルウェア・攻撃手法",diff:"applied",q:"ボットネットの説明はどれか。",choices:["多数の感染端末が攻撃者の指令で一斉に動く集合","バックアップの束","証明書の一覧","暗号鍵の集合"],a:0,exp:"ボットネットは乗っ取られた多数の端末(ボット)の集合で、C2からの指令でDDoSや迷惑メール送信などに使われる。｜自組織の端末が加担者になることもある。｜POINT: C2通信の検知・遮断と感染端末の隔離が対応の要。"},
+{id:"sc79",lv:"sc",cat:"マルウェア・攻撃手法",diff:"applied",q:"ルートキットの特徴はどれか。",choices:["自身や他のマルウェアの存在を隠蔽し発見を妨げる","画面を明るくする","通信を高速化する","バックアップを作る"],a:0,exp:"ルートキットはOSの深部に潜み、プロセスやファイルを隠して検知・駆除を困難にする。｜高速化やバックアップとは無関係。｜POINT: 通常の手段では発見しにくいため、EDRやオフラインでの精査、場合によっては再構築が必要になる。"},
+{id:"sc80",lv:"sc",cat:"マルウェア・攻撃手法",diff:"applied",q:"ファイルレスマルウェアの特徴はどれか。",choices:["ディスクにファイルを残さず、メモリ上や正規ツールを悪用して動く","必ず実行ファイルを置く","ハードを物理破壊する","画面に広告を出す"],a:0,exp:"ファイルレス型はPowerShell等の正規ツールを悪用し、ディスクに痕跡を残しにくいため従来のパターン検知をすり抜けやすい。｜“必ずファイルを置く”は誤り。｜POINT: 挙動ベースのEDRやスクリプト実行の監視・制限が対策の中心になる。"},
+{id:"sc81",lv:"sc",cat:"マルウェア・攻撃手法",diff:"applied",q:"サプライチェーン攻撃の説明はどれか。",choices:["取引先や導入ソフト・保守業者など弱い所を経由して本来の標的に侵入する","自社だけを直接狙う","通信を暗号化する","バックアップを兼ねる"],a:0,exp:"直接狙うのが難しい組織に対し、セキュリティの弱い取引先・委託先・ソフト更新経路などを踏み台にして侵入する。｜医療機関はベンダや関連施設経由が狙われやすい。｜POINT: 委託先管理・更新経路の検証・最小権限の連携が対策。自組織だけ固めても足りない視点。"},
+{id:"sc82",lv:"sc",cat:"マルウェア・攻撃手法",diff:"applied",q:"水飲み場型攻撃の説明はどれか。",choices:["標的がよく訪れるWebサイトを改ざんし、訪問者を感染させる","水道設備を攻撃する","メールを大量送信する","パスワードを総当たりする"],a:0,exp:"標的がよく使うサイト(業界団体のサイト等)を改ざんして罠を仕込み、訪問してきた標的を感染させる待ち伏せ型。｜直接メールを送る標的型とは手口が違う。｜POINT: ブラウザ・プラグインの更新、スクリプト制御、EDRで入口を固める。"},
+{id:"sc83",lv:"sc",cat:"マルウェア・攻撃手法",diff:"applied",q:"ドライブバイダウンロードの説明はどれか。",choices:["脆弱性のある端末でWebサイトを閲覧しただけでマルウェアがダウンロード・実行される","ファイルを手動で保存する操作","車載システムへの攻撃","バックアップの自動取得"],a:0,exp:"利用者が明示的に操作しなくても、サイト閲覧だけでブラウザ等の脆弱性を突いて感染させる手口。｜手動保存とは異なり“知らぬ間に”が特徴。｜POINT: OS・ブラウザの更新が最大の防御。水飲み場型や不正広告と組み合わされることが多い。"},
+{id:"sc84",lv:"sc",cat:"マルウェア・攻撃手法",diff:"basic",q:"SMS を使ったフィッシング(スミッシング)への基本対策はどれか。",choices:["本文中のリンクを安易に開かず、公式アプリ/公式サイトから確認する","SMSを暗号化する","CPUを増やす","Cookieを消す"],a:0,exp:"スミッシングは宅配不在通知や金融機関を装うSMSで偽サイトへ誘導する。リンクを踏まず、公式経路で確認するのが基本。｜技術より“確認の習慣”が効く。｜POINT: 電話を使うビッシングも同系統。職員・患者双方への注意喚起が有効。"},
+{id:"sc85",lv:"sc",cat:"マルウェア・攻撃手法",diff:"applied",q:"スピアフィッシングの特徴はどれか。",choices:["特定個人・組織を狙い、業務や人間関係を調べて信じ込ませる","不特定多数にばらまく","自己複製で広がる","ディスクを暗号化する"],a:0,exp:"スピアフィッシングは標的を絞り、肩書き・取引関係などを下調べして“本物らしさ”を高めたなりすまし攻撃。｜ばらまき型フィッシングより成功率が高い。｜POINT: 送金・権限変更は別経路で確認する業務ルールと、訓練の継続が有効。"},
+
+/* ===== 開発・運用 sc ===== */
+{id:"sc86",lv:"sc",cat:"開発・運用",diff:"applied",q:"DAST(動的アプリケーションセキュリティテスト)の説明はどれか。",choices:["稼働中のアプリに外部から疑似攻撃を行い脆弱性を検出する","ソースコードを読んで静的に解析する","人が社内へ侵入を試みる","ログを集約する"],a:0,exp:"DASTは動いているアプリへ外部から入力・疑似攻撃を行い、実際に現れる脆弱性を検出する。｜コードを読む静的解析はSAST。両者は補完関係。｜POINT: 実行時の挙動を見られる反面、コードの網羅性はSASTに劣る。組み合わせて使うのが定石。"},
+{id:"sc87",lv:"sc",cat:"開発・運用",diff:"applied",q:"ペネトレーションテストの目的はどれか。",choices:["実際に侵入を試み、攻撃者視点で防御の実効性を検証する","バックアップを取る","通信を暗号化する","ログを削除する"],a:0,exp:"ペネトレーションテストは許可の下で実際に侵入を試み、脆弱性が“本当に悪用できるか”と被害範囲を検証する。｜単なるスキャン(脆弱性診断)より踏み込む。｜POINT: 事前の範囲合意と緊急時手順が必須。医療では稼働系への影響に細心の注意が要る。"},
+{id:"sc88",lv:"sc",cat:"開発・運用",diff:"applied",q:"ハードニング(要塞化)の例として適切なものはどれか。",choices:["不要なサービス・ポート・アカウントを停止/削除し攻撃面を減らす","全サービスを起動したままにする","初期パスワードを使い続ける","権限を全員に付与する"],a:0,exp:"ハードニングは不要な機能・既定アカウント・開放ポートを閉じ、設定を安全側に寄せて攻撃面を最小化すること。｜全起動や初期パス放置は逆。｜POINT: CISベンチマーク等の基準を参照し、サーバ・機器の初期設定を見直すのが実務。"},
+{id:"sc89",lv:"sc",cat:"開発・運用",diff:"basic",q:"多層防御(縦深防御)の考え方はどれか。",choices:["単一の対策に頼らず、複数の防御層を重ねて守る","最強の対策を1つだけ置く","対策をしない","利用者任せにする"],a:0,exp:"どの単一対策も破られ得る前提で、入口・内部・出口・端末・運用など複数層で守り、1枚破られても次で止める考え方。｜1点豪華主義は破られたら終わり。｜POINT: FW＋EDR＋教育＋バックアップのように役割の異なる層を重ねる。医療の現実解。"},
+{id:"sc90",lv:"sc",cat:"開発・運用",diff:"applied",q:"CASB の役割はどれか。",choices:["クラウド利用を可視化・制御し、ポリシー適用やシャドーITを管理する","電源を管理する","証明書を発行する","ディスクを増設する"],a:0,exp:"CASB(Cloud Access Security Broker)は、組織のクラウド利用を見える化し、アクセス制御・データ保護・無許可利用(シャドーIT)の検出を行う。｜電源や証明書とは別。｜POINT: クラウド活用が進む医療・介護でも、どのサービスに何が上がっているかの統制に役立つ。"},
+{id:"sc91",lv:"sc",cat:"開発・運用",diff:"applied",q:"CVE とは何か。",choices:["個々の公開脆弱性に付与される共通の識別番号","暗号方式の名称","通信プロトコル","認証方式"],a:0,exp:"CVEは公表された脆弱性に一意のID(例: CVE-西暦-番号)を付け、情報共有を容易にする仕組み。深刻度はCVSSで評価。｜暗号やプロトコルの名前ではない。｜POINT: 自組織の機器・ソフトに該当CVEがないかを突き合わせる脆弱性管理の起点になる。"},
+{id:"sc92",lv:"sc",cat:"開発・運用",diff:"applied",q:"パッチ適用が難しい医療機器への現実的な対応として適切なものはどれか。",choices:["ネットワーク分離・通信制限・監視で隔離的に運用する","インターネットに直結する","対策せず放置する","管理者権限で全開放する"],a:0,exp:"更新できない機器は、分離・必要通信のみ許可・監視で“触られにくく・波及しにくく”するのが現実解。｜直結や放置は侵入・横展開を招く。｜POINT: 医療機器(IoMT)は更新が難しいことが多く、補完的統制(隔離・監視)で守る発想が重要。"},
+
+/* ===== インシデント対応 sc ===== */
+{id:"sc93",lv:"sc",cat:"インシデント対応",diff:"applied",q:"一般的なインシデント対応のフェーズとして適切な流れはどれか。",choices:["準備→検知/分析→封じ込め→根絶→復旧→教訓(事後対応)","復旧→準備→検知→教訓","封じ込め→準備→削除のみ","検知→即公表のみ"],a:0,exp:"準備(体制整備)→検知・分析→封じ込め→根絶→復旧→教訓(再発防止)が標準的な流れ(NIST等)。｜準備と教訓を含む“循環”である点がポイント。｜POINT: 平時の準備と、事後の振り返り(ポストモーテム)まで含めてこそ有効。BCPと連動させる。"},
+{id:"sc94",lv:"sc",cat:"インシデント対応",diff:"applied",q:"IOC(Indicator of Compromise/侵害指標)の例はどれか。",choices:["不正通信先のIPやマルウェアのハッシュ値など侵害の痕跡","従業員の勤怠","売上高","会議の議事録"],a:0,exp:"IOCは侵害を示す具体的痕跡(不審なIP/ドメイン、ファイルハッシュ、レジストリ変更等)で、検知や横展開調査に使う。｜勤怠や売上とは無関係。｜POINT: 脅威情報として共有・取り込みし、SIEMやEDRの検知に活かすのが実務。"},
+{id:"sc95",lv:"sc",cat:"インシデント対応",diff:"applied",q:"脅威インテリジェンスの活用目的はどれか。",choices:["最新の攻撃手法や指標を取り入れ、予防と検知を先回りで強化する","通信を暗号化する","バックアップを取る","画面を共有する"],a:0,exp:"脅威インテリジェンスは、攻撃者の手口・インフラ・標的傾向などの情報を収集・活用し、対策を先回りで強化する取り組み。｜暗号化やバックアップとは別の“情報”の活用。｜POINT: 自組織に関係する業界の情報(医療分野の注意喚起等)を優先的に取り込むと効率的。"},
+{id:"sc96",lv:"sc",cat:"インシデント対応",diff:"basic",q:"インシデント対応力を高める平時の取り組みとして適切なものはどれか。",choices:["机上演習や実地訓練を定期的に行い手順を検証する","訓練は一切しない","手順書を作って読まない","担当を決めない"],a:0,exp:"手順は作るだけでなく、机上演習や実地訓練で“実際に動けるか”を検証し改善することが重要。｜未訓練の手順は有事に機能しない。｜POINT: 連絡体制・判断者・代替運用(紙)まで通しで試す。医療のBCP訓練と一体で実施すると効果的。"},
+{id:"sc97",lv:"sc",cat:"インシデント対応",diff:"applied",q:"MITRE ATT&CK の説明として適切なものはどれか。",choices:["攻撃者の戦術・技術を体系化したナレッジベース","暗号化アルゴリズム","バックアップ製品","通信プロトコル"],a:0,exp:"ATT&CKは実際の攻撃で観測された戦術(目的)と技術(手口)を体系化した知識基盤で、防御の抜け漏れ点検や検知設計に使う。｜暗号や製品名ではない。｜POINT: 自組織の検知・対応が、どの攻撃段階をカバーできているか点検する“地図”として活用する。"},
+
+/* ===== 医療セキュリティ sc ===== */
+{id:"sc98",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"診療情報を扱うノートPCを持ち出す際の対策として最も適切なものはどれか。",choices:["全ディスク暗号化＋認証を施し、紛失時も内容を読めなくする","暗号化せず持ち出す","付箋にパスワードを貼る","誰でも使える共有設定にする"],a:0,exp:"紛失・盗難は常に起こり得る前提で、全ディスク暗号化と強固な認証を施せば、端末を失っても要配慮情報が読まれにくい。｜無暗号やパスワード付箋は論外。｜POINT: 医療データは要配慮個人情報。持ち出しは原則制限し、必要時は暗号化・遠隔消去・利用記録を併用する。"},
+{id:"sc99",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"ネットワーク接続された医療機器(IoMT)のセキュリティ上の注意点はどれか。",choices:["更新が難しく脆弱性が残りやすいため、分離と監視で守る","最新OSに常に自由更新できる","セキュリティ対策は不要","インターネットに直結すべき"],a:0,exp:"医療機器は認証や保守契約の制約で更新が難しく、既知脆弱性が残りやすい。だからこそネットワーク分離・通信制限・監視で補う。｜自由更新や直結は現実的でなく危険。｜POINT: 機器台帳で接続状況を把握し、更新可否に応じた補完的統制を設計するのが実務。"},
+{id:"sc100",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"医療機関のサイバーセキュリティ対策を実効性あるものにするために重要なことはどれか。",choices:["経営層が関与し、体制・予算・方針を組織として位置づける","IT担当者だけに任せる","対策を文書化しない","事故が起きてから考える"],a:0,exp:"セキュリティは経営課題であり、体制・予算・責任の明確化には経営層の関与が不可欠。｜担当者任せでは予算も権限も不足し、全体最適が進まない。｜POINT: 3省2ガイドラインや医療機関向けチェックリストも、経営層の責任と組織的取組みを前提にしている。"},
+{id:"sc101",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"医療情報を外部(クラウド等)に保存する場合に必要な考え方はどれか。",choices:["医療機関と事業者の責任分界を明確にし、安全管理と法令遵守を担保する","どこに置いても責任は事業者だけが負う","契約で何も定めない","暗号化は任意でよい"],a:0,exp:"外部保存では、誰が何を守るか(責任分界)を契約と運用で明確にし、安全管理措置と関連法令・ガイドライン遵守を確認する必要がある。｜“事業者任せ”にはできない。｜POINT: 3省2ガイドラインが整理する論点。選定時のデューデリジェンスと継続的な委託先監督が重要。"},
+{id:"sc102",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"医療機関でサイバーインシデントが発生した際の初期対応として適切でないものはどれか。",choices:["被害拡大防止(封じ込め)と記録を行う","診療継続の代替手段を検討する","関係各所への報告・連絡体制を動かす","証拠保全より先に端末を初期化する"],a:3,exp:"安易な初期化は証拠(ログ・メモリ)を失い原因究明や報告を妨げる不適切対応。｜封じ込め・記録・代替運用・報告が正しい初動。｜POINT: 医療は“診療を止めない”要請が強い。封じ込めと診療継続(紙運用)を両立させる手順を平時に用意しておく。"},
+{id:"sc103",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"要配慮個人情報の漏えいが疑われる場合に検討すべき報告・通知先として適切でないものはどれか。",choices:["個人情報保護委員会","本人(患者)","所管・関係機関(必要に応じ警察等)","攻撃者"],a:3,exp:"攻撃者に報告するのは論外。個人情報保護委員会への報告、本人への通知、必要に応じ警察や所管への連絡が検討対象。｜要配慮情報を含む医療は報告義務に該当しやすい。｜POINT: 報告・通知の判断基準と連絡先を、平時にインシデント対応計画へ明記しておく。"},
+{id:"sc104",lv:"sc",cat:"医療セキュリティ",diff:"basic",q:"標的型攻撃メール訓練を定期的に行う主な狙いはどれか。",choices:["職員の“気づき”と報告行動を高め、実被害を減らす","職員を罰する","メール量を減らす","通信を速くする",],a:0,exp:"訓練の目的は、不審メールに気づき“開かない・報告する”行動を根づかせること。罰することではない。｜人を責める運用は報告をためらわせ逆効果。｜POINT: 報告しやすい文化づくりと、ひっかかった人を責めない姿勢が、インシデントの早期把握につながる。"},
+{id:"sc105",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"リモート診療やリモートアクセスを安全に行うための基本はどれか。",choices:["多要素認証・通信の暗号化・端末の管理・アクセスログ取得を組み合わせる","IDとパスワードだけで接続する","誰でも接続できるようにする","ログは取らない"],a:0,exp:"外部接続は侵入経路になりやすいため、多要素認証・暗号化(VPN/TLS)・端末の健全性確認・ログ取得を重ねる(ゼロトラスト的発想)。｜ID/パスワードのみや無制限接続は危険。｜POINT: 利便性と安全性の両立が課題。最小権限と監視をセットで設計する。"},
+
+/* ===== 追加 情報セキュリティマネジメント sg ===== */
+{id:"sg33",lv:"sg",cat:"セキュリティ全般",diff:"applied",q:"「否認防止」の説明として適切なものはどれか。",choices:["後から“やっていない”と否定できないようにする","情報を暗号化する","いつでも使えるようにする","バックアップを取る"],a:0,exp:"否認防止は、ある行為(送信・承認・取引)を後で否定されないよう証拠を残す性質。デジタル署名やログがこれを支える。｜暗号化や可用性とは別概念。｜POINT: 真正性・責任追跡性と関連づけて、CIAを補う性質としてまとめて覚える。"},
+{id:"sg34",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"可用性を高める対策として適切なものはどれか。",choices:["機器やサーバの冗長化・バックアップ・UPS","通信の暗号化だけ","アクセス権の縮小だけ","ログの取得だけ"],a:0,exp:"可用性(いつでも使える)は冗長化・バックアップ・電源対策(UPS)などで高める。｜暗号化は機密性、権限縮小は機密性、ログは責任追跡性に主に効く。｜POINT: CIAのどの性質にどの対策が効くかを対応づけると、対策選択の問題に強くなる。"},
+{id:"sg35",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"ソーシャルエンジニアリングの説明はどれか。",choices:["技術でなく人の心理や油断につけ込んで情報を得る手口","通信を暗号化する技術","サーバを冗長化する手法","データベースの正規化"],a:0,exp:"なりすまし電話・のぞき見・ゴミ箱あさりなど、“人”の隙を突いて情報を得る手口の総称。｜技術的攻撃とは別軸で、技術対策だけでは防げない。｜POINT: 本人確認手順の徹底、教育、クリアデスクなど運用面の対策が効く。"},
+{id:"sg36",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"内部不正を抑止する統制として適切なものはどれか。",choices:["職務分掌と相互牽制(一人で完結させない)","一人に全権限を集約する","ログを取らない","権限を無期限にする"],a:0,exp:"重要業務を分担し相互にチェックさせる(職務分掌・相互牽制)ことで、単独での不正を起こしにくくする。｜権限集約やログ無しは不正を助長する。｜POINT: 最小権限・ログ監査・定期的な権限棚卸しと組み合わせるのが内部不正対策の定石。"},
+{id:"sg37",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"物理的セキュリティ対策として適切なものはどれか。",choices:["サーバ室の施錠・入退室管理・監視カメラ","ファイアウォールの設定","パスワードの変更","暗号方式の選定"],a:0,exp:"物理対策は、施錠・入退室記録・監視・持込制限など“物理的な侵入や盗難”を防ぐ取り組み。｜FWやパスワードは論理(技術)対策で層が違う。｜POINT: サーバ室や医事データの保管区画は物理と論理の両面で守る。盲点になりやすい領域。"},
+{id:"sg38",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"情報の分類(機密レベル付け)を行う目的はどれか。",choices:["重要度に応じて取扱い・保護の強さを変えるため","ファイルを圧縮するため","通信を速くするため","バックアップを不要にするため"],a:0,exp:"すべてを同じ強さで守るのは非効率。機密度で分類し、取扱い・保存・廃棄・アクセス権の基準を変えて効率よく守る。｜圧縮や速度とは無関係。｜POINT: 分類に応じたラベリングと取扱いルールが、漏えい対策とコストの最適化につながる。"},
+{id:"sg39",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"業務を外部へ委託する際に委託元に求められることはどれか。",choices:["委託先を適切に選定し、安全管理を監督する","委託したら一切関与しない","契約書を作らない","再委託は自由に任せる"],a:0,exp:"個人データの取扱いを委託しても、委託元には委託先の選定と監督(必要かつ適切な監督)の責任が残る。｜“丸投げ”は認められない。｜POINT: 契約での安全管理義務・再委託の制限・定期確認が実務。医療のシステム保守委託でも重要。"},
+{id:"sg40",lv:"sg",cat:"セキュリティ対策",diff:"applied",q:"私物端末を業務利用する(BYOD)際のリスクとして適切なものはどれか。",choices:["管理が及びにくく、紛失や私用アプリ経由の漏えい・感染が起きやすい","通信が必ず速くなる","コストが必ずゼロになる","セキュリティが自動的に上がる"],a:0,exp:"私物端末は組織の管理が届きにくく、紛失・私用アプリ・家族利用などから情報漏えいや感染のリスクが高まる。｜“自動的に安全”にはならない。｜POINT: MDMによる管理、業務データの分離、暗号化・遠隔消去などの条件整備が前提になる。"},
+{id:"sg41",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"OSやソフトのパッチ管理を行う目的はどれか。",choices:["既知の脆弱性をふさぎ、攻撃に悪用されないようにする","画面を明るくする","容量を増やす","通信を暗号化する"],a:0,exp:"公表済み脆弱性は攻撃に使われやすく、パッチ適用でその穴をふさぐのが基本対策。｜画面や容量とは無関係。｜POINT: 適用計画・検証・適用できない機器の代替策までがパッチ管理。放置が被害の最大要因になりやすい。"},
+{id:"sg42",lv:"sg",cat:"セキュリティ対策",diff:"applied",q:"バックアップ運用で“世代管理”を行う理由はどれか。",choices:["最新だけでなく複数時点を残し、障害や感染前の状態へ戻せるようにする","容量を節約するため","通信を速くするため","暗号化を省くため"],a:0,exp:"最新バックアップが既に破損・暗号化後だと復旧できない。複数世代を保持すれば健全な時点に戻せる。｜容量節約が目的ではない。｜POINT: ランサム対策として、世代＋オフライン/改変不可＋リストア訓練をセットにするのが肝。"},
+{id:"sg43",lv:"sg",cat:"関連法規",diff:"applied",q:"企業の営業秘密を法的に保護する際に関係が深い法律はどれか。",choices:["不正競争防止法","道路交通法","労働基準法","建築基準法"],a:0,exp:"営業秘密(秘密管理性・有用性・非公知性を満たす情報)の不正取得・使用・開示は不正競争防止法で規制される。｜他は対象が異なる。｜POINT: 法的保護を受けるには“秘密として管理”していることが前提。アクセス制限やマル秘表示などの管理実態が問われる。"},
+{id:"sg44",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"アクセスログを取得・保全する主な意義はどれか。",choices:["不正や事故の検知・原因追跡を可能にし、責任追跡性を確保する","通信を暗号化するため","容量を増やすため","画面を明るくするため"],a:0,exp:"ログは、誰がいつ何をしたかを後から追える(責任追跡性)基盤であり、検知・調査・抑止に効く。｜暗号化や容量とは別。｜POINT: 改ざん防止と時刻同期、適切な保存期間があって初めて価値を持つ。医療の閲覧ログ監査はその典型。"},
+
+/* ===== 追加 応用情報 ap ===== */
+{id:"ap17",lv:"ap",cat:"ネットワーク",diff:"applied",q:"OSI参照モデルは何層構成か。",choices:["4層","5層","7層","10層"],a:2,exp:"OSI参照モデルは物理・データリンク・ネットワーク・トランスポート・セッション・プレゼンテーション・アプリケーションの7層。｜TCP/IPモデルは4層で別物。｜POINT: IPsec=3層、TLS=上位層、など“どの層で何が動くか”の整理に使う土台。"},
+{id:"ap18",lv:"ap",cat:"ネットワーク",diff:"basic",q:"DHCP の役割はどれか。",choices:["IPアドレス等を端末へ自動的に割り当てる","名前をIPに変換する","通信を暗号化する","経路を制御する"],a:0,exp:"DHCPはIPアドレス・サブネット・ゲートウェイ・DNS等を自動配布し、手動設定の手間とミスを減らす。｜名前解決はDNS、経路制御はルータの役割。｜POINT: 不正なDHCPサーバ(なりすまし)のリスクもあり、管理外の配布を防ぐ視点も重要。"},
+{id:"ap19",lv:"ap",cat:"ネットワーク",diff:"applied",q:"MACアドレスとIPアドレスの違いとして正しいものはどれか。",choices:["MACは機器固有の物理アドレス、IPはネットワーク上の論理アドレス","両方とも同じもの","MACは暗号鍵である","IPは機器に焼き込まれ変更できない"],a:0,exp:"MACは機器(NIC)に割り当てられた物理アドレス、IPはネットワーク上の位置を示す論理アドレスで付け替え可能。｜ARPが両者を対応づける。｜POINT: MACアドレスフィルタリングは偽装可能で単独の防御には弱い、という応用知識につながる。"},
+{id:"ap20",lv:"ap",cat:"ネットワーク",diff:"applied",q:"ルータとレイヤ2スイッチの主な違いはどれか。",choices:["ルータは異なるネットワーク間をIPで中継、L2スイッチは同一LAN内をMACで転送","両方とも同じ機能","ルータは暗号化専用","スイッチは電源装置"],a:0,exp:"ルータはネットワーク(セグメント)間をIPアドレスで中継し、L2スイッチは同一LAN内をMACアドレスで転送する。｜役割の層が違う(ルータ=L3、スイッチ=L2)。｜POINT: VLAN間通信にはルーティング(L3)が要る、といった設計理解の基礎。"},
+{id:"ap21",lv:"ap",cat:"システム",diff:"applied",q:"サーバ仮想化(ハイパーバイザ)の利点として適切なものはどれか。",choices:["1台の物理機に複数の仮想サーバを集約し、資源を有効活用できる","物理故障が絶対起きなくなる","暗号化が不要になる","ネットワークが不要になる"],a:0,exp:"仮想化は1台の物理サーバ上に複数の仮想マシンを動かし、集約・柔軟な資源配分・迅速な構築を可能にする。｜物理故障がゼロになるわけではなく、集約ゆえ影響が大きい点に注意。｜POINT: 可用性のために物理冗長やライブマイグレーションを併用する。"},
+{id:"ap22",lv:"ap",cat:"システム",diff:"applied",q:"コンテナ技術の特徴として適切なものはどれか。",choices:["OSカーネルを共有し、軽量にアプリ実行環境を分離・配布できる","各コンテナが完全なOSを内包する","仮想化より必ず重い","ネットワークを使えない"],a:0,exp:"コンテナはホストOSのカーネルを共有しつつアプリと依存関係をまとめて隔離・配布する軽量な仕組み。｜完全なOSを持つVMより起動が速く軽い。｜POINT: 可搬性・再現性が高い一方、ホスト共有ゆえの分離の弱さやイメージの脆弱性管理が課題。"},
+{id:"ap23",lv:"ap",cat:"システム",diff:"basic",q:"スナップショットの説明として適切なものはどれか。",choices:["ある時点の状態を保存し、必要時にその時点へ戻せる機能","通信を暗号化する機能","画面を撮る専用機能","パスワードを保存する機能"],a:0,exp:"スナップショットは、ある時点のシステム/ディスク状態を記録し、問題発生時にその時点へ復元できる。｜暗号化やパスワード保存とは別。｜POINT: バックアップの代替にはならない(同一基盤にあると一緒に失う)点が落とし穴。別媒体保全と併用する。"},
+{id:"ap24",lv:"ap",cat:"データベース",diff:"applied",q:"複数トランザクションが互いの資源を待ち合って進めなくなる状態はどれか。",choices:["デッドロック","コミット","ロールバック","インデックス"],a:0,exp:"デッドロックは、互いが相手の保持する資源を待ち合い、どちらも進めなくなる状態。｜コミットは確定、ロールバックは取消で別概念。｜POINT: ロック順序の統一やタイムアウト、検出・強制中断で対処する。排他制御の代表的課題。"},
+{id:"ap25",lv:"ap",cat:"データベース",diff:"applied",q:"データベースのビュー(view)を使う目的として適切なものはどれか。",choices:["必要な列・行だけを見せ、利便性やアクセス制御を高める仮想表","物理的にデータを二重化する","通信を暗号化する","索引を作る"],a:0,exp:"ビューは問合せ結果を仮想表として扱う仕組みで、複雑な結合の簡略化や、見せたくない列を隠すアクセス制御に使える。｜物理二重化や暗号化とは別。｜POINT: 権限管理と組み合わせ、利用者に必要最小限のデータだけ見せる設計に役立つ。"},
+{id:"ap26",lv:"ap",cat:"システム",diff:"applied",q:"MTBF と MTTR の関係として正しいものはどれか。",choices:["MTBFは平均故障間隔、MTTRは平均修復時間で、稼働率=MTBF/(MTBF+MTTR)","両方とも故障回数","MTTRが長いほど稼働率が上がる","MTBFは修復時間のこと"],a:0,exp:"MTBFは故障と故障の平均間隔(長いほど良い)、MTTRは平均修復時間(短いほど良い)。稼働率はMTBF/(MTBF+MTTR)。｜MTTRが長いと稼働率は下がる。｜POINT: 可用性を上げるには“壊れにくく(MTBF↑)・早く直る(MTTR↓)”の両面が必要、という設計指針。"},
+
+/* ===== 追加 医療情報技師 iryo ===== */
+{id:"iryo25",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"臨床検査項目を識別する標準コードはどれか。",choices:["JLAC10","ICD-10","HOTコード","JMDN"],a:0,exp:"JLAC10は臨床検査項目の標準コード。ICD-10は病名、HOTは医薬品、JMDNは医療機器で対象が異なる。｜“検査=JLAC”と対象でひもづけて覚える。｜POINT: 標準コードで持つと施設間・システム間の検査データ突合や二次利用が容易になる。"},
+{id:"iryo26",lv:"iryo",cat:"医学・医療",diff:"basic",q:"医療情報技師に期待される役割として最も適切なものはどれか。",choices:["医療と情報技術の双方を理解し、安全に医療情報を管理・活用する","手術の執刀を行う","薬の処方を決定する","診断を下す"],a:0,exp:"医療情報技師は、医療現場と情報システムの“橋渡し”として、医療情報を安全かつ適切に管理・活用する専門職。｜診療行為そのもの(執刀・処方・診断)は医師等の役割。｜POINT: 医学・情報・システムの3領域の知識が問われる。セキュリティ人材としての土台にもなる。"},
+{id:"iryo27",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"診療データを研究等に二次利用する際に重要なことはどれか。",choices:["匿名化・仮名化や同意など、個人が特定されない/法令に沿う配慮を行う","そのまま自由に使う","氏名付きで公開する","同意は一切不要"],a:0,exp:"二次利用では、匿名加工・仮名化や適切な同意・倫理審査など、個人が特定されない配慮と法令・指針の遵守が必要。｜生データの自由利用や氏名公開は不可。｜POINT: 要配慮個人情報を扱うため、利活用と保護のバランス設計が重要。SS-MIX2等の標準蓄積が基盤になる。"},
+{id:"iryo28",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"電子カルテの“真正性”を確保する仕組みとして適切なものはどれか。",choices:["作成者の識別・認証と、いつ誰が記載/修正したかの記録(監査証跡)","画面を明るくする","文字を大きくする","印刷を速くする"],a:0,exp:"真正性は、記載者が明確で改ざんされていないこと。利用者認証、修正履歴・監査証跡、確定操作などで担保する。｜見やすさや印刷速度は見読性等の別要素。｜POINT: 電子保存三原則(真正性・見読性・保存性)の“真正性”の具体策として問われやすい。"},
+{id:"iryo29",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"代行入力(医師以外が入力する)運用で特に重要なことはどれか。",choices:["入力者と、内容を確認し責任を負う確定者を記録で明確にする","誰が入力したか記録しない","確定操作を省く","全員同じIDで入力する"],a:0,exp:"代行入力では、“誰が入力し・誰が確認(確定)して責任を負うか”を記録で明確にすることが真正性の要。｜記録省略や共有IDは責任の所在を失わせる。｜POINT: 共有ID運用は真正性・責任追跡性を損なう典型例。個人IDと確定操作の運用が重要。"},
+{id:"iryo30",lv:"iryo",cat:"医学・医療",diff:"applied",q:"診療録(カルテ)の法定保存期間として正しいものはどれか。",choices:["1年","3年","5年","保存義務はない"],a:2,exp:"医師法等により診療録は原則5年間の保存義務がある(他の診療記録は法令で別途定めあり)。｜“保存不要”は誤り。｜POINT: 電子保存では、この期間を通じて真正性・見読性・保存性を保つ必要がある。保存媒体やバックアップの計画に直結。"},
+{id:"iryo31",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"院内ネットワークに医療機器を接続する際の基本的な配慮はどれか。",choices:["機器を把握し、必要に応じ分離・通信制限・監視を行う","すべて同一ネットワークに自由接続する","台帳管理は不要","インターネットへ直結する"],a:0,exp:"医療機器は更新が難しく脆弱性が残りやすいため、台帳で把握し、重要度に応じてネットワーク分離・通信制限・監視を行う。｜自由接続や直結は侵害・波及を招く。｜POINT: IoMTのセキュリティは“守りにくい機器をどう囲い込むか”が核心。登録セキスペ範囲とも直結する。"},
+{id:"iryo32",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"医療情報システムで標準規格(HL7/DICOM等)を採用する意義はどれか。",choices:["施設間・システム間の相互運用性が高まり、特定ベンダ依存を避けやすい","通信速度が必ず最速になる","コードが不要になる","セキュリティ対策が不要になる"],a:0,exp:"標準規格を使うと、異なるベンダ・施設のシステム同士でデータをやり取りしやすくなり、乗り換えや連携(相互運用性)が容易になる。｜速度やセキュリティ不要とは無関係。｜POINT: ベンダロックイン回避とデータの長期活用の観点で重要。地域連携やBCPでも効いてくる。"},
+
+/* ===== 医療情報技師 増量：医学・医療系 ===== */
+{id:"iryo33",lv:"iryo",cat:"医学・医療",diff:"basic",q:"医療法上、「病院」と「診療所」を分ける病床数の境はどれか。",choices:["病床20以上が病院、19以下が診療所","病床50以上が病院","病床100以上が病院","区別はない"],a:0,exp:"医療法では病床20以上を病院、0〜19を診療所と定義する。｜“無床診療所”もあり、病床ゼロでも診療所。50や100は誤り。｜POINT: 施設区分は人員・構造設備・各種届出の基準に直結し、システムや届出様式の前提になる。"},
+{id:"iryo34",lv:"iryo",cat:"医学・医療",diff:"basic",q:"医療法の主な目的はどれか。",choices:["医療を受ける者の利益保護と良質・適切な医療の提供体制の確保","医薬品の価格決定","医師国家試験の実施","健康保険料の算定"],a:0,exp:"医療法は医療提供施設の開設・管理・整備などを定め、患者保護と提供体制の確保を目的とする。｜薬価や国家試験、保険料は別の法・制度が担う。｜POINT: 病院開設や広告、安全管理義務なども医療法が根拠。制度の土台として押さえる。"},
+{id:"iryo35",lv:"iryo",cat:"医学・医療",diff:"basic",q:"日本の『国民皆保険制度』の説明として適切なものはどれか。",choices:["原則すべての国民が公的医療保険に加入する","任意加入で入らなくてよい","国民は全額自己負担する","外国でのみ使える"],a:0,exp:"日本は原則全国民がいずれかの公的医療保険に加入する国民皆保険。これにより一定の自己負担で医療を受けられる。｜任意加入や全額自己負担は誤り。｜POINT: 保険者・被保険者・審査支払機関の流れが、レセプト請求システムの背景になる。"},
+{id:"iryo36",lv:"iryo",cat:"医学・医療",diff:"applied",q:"現役世代（義務教育就学後〜70歳未満）の医療費の自己負担割合は原則どれか。",choices:["1割","2割","3割","全額"],a:2,exp:"現役世代は原則3割負担(就学前は2割、高齢者は所得に応じ1〜3割)。｜年齢・所得で割合が変わる点がポイント。｜POINT: 窓口負担は医事会計システムの計算対象。高額療養費など軽減制度と合わせて理解する。"},
+{id:"iryo37",lv:"iryo",cat:"医学・医療",diff:"applied",q:"高額療養費制度の説明として適切なものはどれか。",choices:["1か月の自己負担が上限を超えた分が払い戻される","医療費が無料になる","入院時の食事が無料になる","保険料が免除される"],a:0,exp:"高額療養費は、1か月あたりの自己負担が所得区分ごとの上限額を超えた分を払い戻す(または限度額認定で窓口で抑える)制度。｜無料化や保険料免除ではない。｜POINT: 患者負担計算や相談業務に関わる。限度額適用認定証の運用もシステムに関係する。"},
+{id:"iryo38",lv:"iryo",cat:"医学・医療",diff:"basic",q:"診療報酬の改定は原則どのくらいの頻度で行われるか。",choices:["毎月","毎年必ず","原則2年に1度","10年に1度"],a:2,exp:"診療報酬(本体)の改定は原則2年に1度(偶数年度)行われる。｜薬価は別途見直しがあるが、本体改定は2年周期。｜POINT: 改定のたびに点数マスタや算定ロジックの更新が必要で、医事システム運用の大きなイベントになる。"},
+{id:"iryo39",lv:"iryo",cat:"医学・医療",diff:"applied",q:"『出来高払い』と『包括払い(DPC)』の違いとして正しいものはどれか。",choices:["出来高は行った診療ごとに積み上げ、包括は診断群分類で定額評価する","両者は同じ","包括は使った薬の数だけ加算する","出来高は1日定額である"],a:0,exp:"出来高は実施した診療行為を積み上げて算定、包括(DPC)は診断群分類に基づき1日あたり定額で評価する。｜包括は“積み上げない”点が核心。｜POINT: 病院の収益構造とコーディング精度に直結。DPC対象病院ではコーディング管理が重要業務になる。"},
+{id:"iryo40",lv:"iryo",cat:"医学・医療",diff:"applied",q:"検査の『感度(sensitivity)』の意味はどれか。",choices:["疾患がある人を正しく陽性と判定する割合","疾患がない人を正しく陰性と判定する割合","検査の処理速度","検査費用"],a:0,exp:"感度は“病気の人を見逃さない力”(真陽性率)。高いほど見逃し(偽陰性)が少ない。｜“病気でない人を陰性にする力”は特異度で別物。｜POINT: スクリーニングは感度重視、確定診断は特異度重視など、検査の使い分けの基礎。データ分析でも頻出。"},
+{id:"iryo41",lv:"iryo",cat:"医学・医療",diff:"applied",q:"検査の『特異度(specificity)』の意味はどれか。",choices:["疾患がない人を正しく陰性と判定する割合","疾患がある人を正しく陽性と判定する割合","再検査の回数","検査の待ち時間"],a:0,exp:"特異度は“健康な人を誤って陽性にしない力”(真陰性率)。高いほど偽陽性が少ない。｜感度(見逃さない力)と対で覚える。｜POINT: 感度と特異度はトレードオフになりやすく、カットオフ値で調整する。疫学・精度管理の基礎。"},
+{id:"iryo42",lv:"iryo",cat:"医学・医療",diff:"applied",q:"AST(GOT)・ALT(GPT) が主に反映する臓器・機能はどれか。",choices:["肝機能","腎機能","呼吸機能","骨密度"],a:0,exp:"AST・ALTは肝細胞に多い酵素で、肝機能障害の指標として使われる(ASTは心筋・筋肉にも分布)。｜腎は別の指標。｜POINT: 検査項目の意味を押さえると、検査システムの基準値設定や異常値アラートの理解に役立つ。"},
+{id:"iryo43",lv:"iryo",cat:"医学・医療",diff:"applied",q:"血清クレアチニン(Cr)や尿素窒素(BUN)が主に反映するものはどれか。",choices:["腎機能","肝機能","血糖","炎症"],a:0,exp:"クレアチニンやBUNは腎臓の排泄機能を反映し、上昇は腎機能低下を示唆する。｜血糖はHbA1c/血糖値、炎症はCRPで別。｜POINT: 造影検査前の腎機能確認など、臨床フローと検査オーダの関係理解につながる。"},
+{id:"iryo44",lv:"iryo",cat:"医学・医療",diff:"basic",q:"CRP が主に示すものはどれか。",choices:["炎症の程度","血糖値","視力","骨量"],a:0,exp:"CRP(C反応性たんぱく)は炎症や感染で上昇する代表的な炎症マーカー。｜血糖や視力とは無関係。｜POINT: WBC(白血球)とあわせて感染・炎症の評価に使われる。検査データの意味づけの基礎。"},
+{id:"iryo45",lv:"iryo",cat:"医学・医療",diff:"basic",q:"ヘモグロビン(Hb)の低下が示唆する状態はどれか。",choices:["貧血","高血圧","骨折","近視"],a:0,exp:"Hbは赤血球中で酸素を運ぶたんぱくで、低下は貧血を示唆する。｜血圧や骨とは無関係。｜POINT: 基準値からの逸脱の意味を押さえると、検査システムの異常フラグ設計の理解が深まる。"},
+{id:"iryo46",lv:"iryo",cat:"医学・医療",diff:"applied",q:"後発医薬品(ジェネリック)の説明として適切なものはどれか。",choices:["先発品と同一の有効成分で、特許満了後に製造される安価な医薬品","全く別の成分の新薬","効果が法的に劣るとされる薬","医師しか使えない薬"],a:0,exp:"後発品は先発品と同じ有効成分・効能で、開発費が抑えられるため安価。特許満了後に製造される。｜“別成分”や“効果が劣る”は誤り。｜POINT: 医薬品マスタでは先発/後発の対応や一般名処方の扱いが重要になる。"},
+{id:"iryo47",lv:"iryo",cat:"医学・医療",diff:"applied",q:"処方箋の使用期間(薬局へ持参できる期間)は特別の記載がなければ原則どれか。",choices:["交付日を含めて4日以内","30日以内","当日のみ","期限なし"],a:0,exp:"処方箋は原則、交付日を含めて4日以内に薬局へ持参する必要がある(特別な事情で変更可)。｜30日や無期限は誤り。｜POINT: 電子処方箋でも有効期間の管理は必要。運用ルールとして押さえる。"},
+{id:"iryo48",lv:"iryo",cat:"医学・医療",diff:"applied",q:"重大事故の背後に多数の軽微な異常やヒヤリハットがあるとする考え方はどれか。",choices:["ハインリッヒの法則","ムーアの法則","パレートの法則","オームの法則"],a:0,exp:"ハインリッヒの法則は、1件の重大事故の背後に多数の軽微事故・ヒヤリハットが存在するという経験則。｜医療安全ではヒヤリハット報告の収集・分析が重視される。｜POINT: インシデントレポート収集システムの意義の背景。報告しやすい文化づくりが鍵。"},
+{id:"iryo49",lv:"iryo",cat:"医学・医療",diff:"applied",q:"与薬時の確認『6R』に含まれないものはどれか。",choices:["正しい患者","正しい薬剤","正しい用量","正しい天気"],a:3,exp:"6Rは正しい患者・薬剤・目的・用量・用法(経路)・時間の確認。｜“天気”は当然含まれないひっかけ。｜POINT: バーコードによる患者・薬剤照合(誤認防止)は、この確認をシステムで支援する仕組み。"},
+{id:"iryo50",lv:"iryo",cat:"医学・医療",diff:"basic",q:"チーム医療の説明として適切なものはどれか。",choices:["多職種が連携し専門性を活かして患者を支える","医師だけで完結する","事務職は関与しない","職種間で情報共有しない"],a:0,exp:"チーム医療は医師・看護師・薬剤師・技師・事務など多職種が連携し、情報を共有して患者を支える考え方。｜単独完結や情報非共有はその逆。｜POINT: 電子カルテやオーダリングは職種横断の情報共有基盤。だからこそ職種別の権限設計が重要になる。"},
+{id:"iryo51",lv:"iryo",cat:"医学・医療",diff:"applied",q:"医療従事者の守秘義務の説明として適切なものはどれか。",choices:["業務上知り得た患者の秘密を正当な理由なく漏らしてはならない","家族には自由に話してよい","退職後は義務がなくなる","口頭ならよい"],a:0,exp:"医療従事者は業務上知り得た患者の秘密を正当な理由なく漏らしてはならず、違反は法的責任を問われうる(刑法・各資格法)。｜家族への無断開示や退職後の免除、口頭なら可は誤り。｜POINT: 情報システムの閲覧制限・ログ監査は守秘義務を技術的に支える仕組み。"},
+{id:"iryo52",lv:"iryo",cat:"医学・医療",diff:"applied",q:"高度医療の提供等を担い厚生労働大臣の承認を受ける病院はどれか。",choices:["特定機能病院","診療所","助産所","薬局"],a:0,exp:"特定機能病院は高度医療の提供・開発・研修を担い、一定の病床数等の要件で厚労大臣が承認する。地域のかかりつけ医を支援するのは地域医療支援病院(知事承認)。｜診療所や薬局とは役割が違う。｜POINT: 施設の役割区分は、連携や紹介のワークフロー設計の前提になる。"},
+{id:"iryo53",lv:"iryo",cat:"医学・医療",diff:"applied",q:"疾病分類の国際標準で、ICD-10 の後継となる版はどれか。",choices:["ICD-11","ICD-5","DSM-1","JIS-X"],a:0,exp:"ICD-11はWHOが定めたICD-10の後継で、電子環境での利用を前提に再設計されている。｜ICD-5は過去、DSMは精神疾患の別体系。｜POINT: 国際分類は更新される。標準コードの版の違いは、マスタ移行やデータ継続性の実務論点になる。"},
+
+/* ===== 医療情報技師 増量：医療情報システム系 ===== */
+{id:"iryo54",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"LIS(検査部門システム)の主な役割はどれか。",choices:["臨床検査の受付・測定機器連携・結果管理を行う","放射線画像を保存する","給与を計算する","病床を管理する"],a:0,exp:"LISは検体検査のオーダ受付、分析装置との連携、結果の管理・報告を担う部門システム。｜画像はPACS/RIS、会計は医事システムで役割が違う。｜POINT: オーダリング→LIS→結果返却という流れと、結果のコード(JLAC10)標準化が理解の要。"},
+{id:"iryo55",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"RIS(放射線部門システム)の役割はどれか。",choices:["放射線検査の予約・受付・照射録・読影レポート管理を行う","薬剤を調剤する","電気を供給する","食事を手配する"],a:0,exp:"RISは放射線検査の予約・受付・実施記録・レポート管理を担い、画像本体はPACS、撮影装置がモダリティ。｜調剤や給食とは無関係。｜POINT: RIS・モダリティ・PACSの連携(オーダ→撮影→保存→読影)が放射線部門の基本構成。"},
+{id:"iryo56",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"プロブレム指向型診療録(POMR)の特徴はどれか。",choices:["患者の問題(プロブレム)ごとに整理して記録する","時系列のみで記録する","医師以外は記録しない","会計情報を中心に記録する"],a:0,exp:"POMRは患者の問題点(プロブレムリスト)を立て、各問題についてSOAPで記録する方式。｜単なる時系列や会計中心ではない。｜POINT: 電子カルテのプロブレムリスト機能やテンプレート設計の考え方の基礎になる。"},
+{id:"iryo57",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"患者誤認防止のために、リストバンドと薬剤等をバーコードで照合する仕組みの狙いはどれか。",choices:["正しい患者に正しい医療行為が行われるようシステムで確認する","会計を速くする","通信を暗号化する","在庫を増やす"],a:0,exp:"患者リストバンドと薬剤・検体などのバーコードを突き合わせ、取り違えを機械的に防ぐ(2点認証等)。｜会計高速化や暗号化が目的ではない。｜POINT: 6Rの確認をシステムで支援する代表例。医療安全とIT活用が交わる重要テーマ。"},
+{id:"iryo58",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"IHE の説明として適切なものはどれか。",choices:["HL7やDICOM等の既存標準の“使い方”を統合プロファイルとして規定する枠組み","新しい暗号方式","病院の会計基準","医師の資格制度"],a:0,exp:"IHEは既存標準を現場でどう組み合わせて使うかを『統合プロファイル』として示し、相互運用性を高める取り組み。｜新規の暗号や会計基準ではない。｜POINT: 規格があっても“運用の約束事”がないと繋がらない。IHEはその橋渡し、という位置づけで覚える。"},
+{id:"iryo59",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"HL7 CDA が標準化している対象はどれか。",choices:["臨床文書(退院サマリ等)の構造","医用画像の保存形式","ネットワーク配線","CPUの命令セット"],a:0,exp:"CDA(Clinical Document Architecture)は退院サマリや診療情報提供書などの臨床文書の構造をXMLで標準化する。｜画像はDICOM、配線やCPUは無関係。｜POINT: 文書交換(診療情報提供)の相互運用性を支える。FHIRと並ぶHL7の重要規格。"},
+{id:"iryo60",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"診療報酬点数表で手術を表すコードはどれか。",choices:["Kコード","ICD-10","JLAC10","HOTコード"],a:0,exp:"手術は診療報酬点数表でKコード(K+番号)で表される。｜ICD-10は病名、JLAC10は検査、HOTは医薬品で対象が異なる。｜POINT: 手術件数集計や算定で使う。コード体系を対象ごとに整理しておくと実務に強い。"},
+{id:"iryo61",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"オンライン資格確認の説明として適切なものはどれか。",choices:["マイナンバーカード等で保険資格をオンラインで確認する仕組み","院内放送システム","手術支援ロボット","勤怠管理"],a:0,exp:"オンライン資格確認は、マイナンバーカードや保険証情報を用いて受付時に保険資格を即時確認する仕組みで、専用ネットワークで運用される。｜放送や勤怠とは無関係。｜POINT: 専用回線・端末のセキュリティ、個人情報の取扱いが運用上の重要論点になる。"},
+{id:"iryo62",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"電子処方箋の利点として適切なものはどれか。",choices:["処方情報を電子的に共有し、重複投薬や相互作用チェックに活かせる","紙を増やせる","薬価を自由に変えられる","医師免許が不要になる"],a:0,exp:"電子処方箋は処方情報を電子化・共有し、複数医療機関にまたがる重複投薬や併用禁忌のチェックに役立つ。｜薬価変更や免許不要とは無関係。｜POINT: 情報連携による安全性向上の一方、本人確認・同意・セキュリティの設計が前提になる。"},
+{id:"iryo63",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"医療情報システムにおけるマスタ管理の重要性として適切なものはどれか。",choices:["薬剤・病名・診療行為等のマスタ整備が、算定や連携の正確さを左右する","マスタは一度作れば更新不要","マスタは個人が自由に書き換えてよい","マスタは会計と無関係"],a:0,exp:"診療報酬改定や新薬追加に合わせてマスタを正しく更新・管理することが、算定ミス防止やデータ連携の正確さの土台になる。｜“更新不要”“自由に書換え”は誤り。｜POINT: マスタの変更管理(権限・履歴・検証)はシステム運用の中核業務。"},
+{id:"iryo64",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"医事会計システムの主な役割はどれか。",choices:["診療行為から診療報酬を計算しレセプトを作成する","画像を読影する","看護計画を立てる","ネットワークを監視する"],a:0,exp:"医事会計システムは診療行為を点数化して患者負担や保険請求額を計算し、レセプトを作成する。｜読影や看護計画とは別領域。｜POINT: オーダや病名の情報が正確に流れないと算定漏れ・査定につながる。連携の整合が重要。"},
+{id:"iryo65",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"看護支援システムの温度板(熱型表)が可視化するものはどれか。",choices:["体温・脈拍・血圧などバイタルの経過","院内の気温","電気使用量","在庫数"],a:0,exp:"温度板(熱型表)はバイタルサインの経時変化をグラフで示し、患者状態の把握を助ける。｜室温や在庫とは無関係。｜POINT: モニタや検査データとの連携、記録の正確さ(真正性)が臨床判断の質に関わる。"},
+{id:"iryo66",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"クラウド型電子カルテを採用する際に特に確認すべき点はどれか。",choices:["3省2ガイドライン遵守・責任分界・通信や保存の安全管理","画面の色だけ","アイコンの形だけ","フォントの種類だけ"],a:0,exp:"外部(クラウド)に診療情報を預けるため、ガイドライン遵守、医療機関と事業者の責任分界、通信・保存の安全管理、可用性(回線障害時の運用)の確認が要。｜見た目は本質でない。｜POINT: 外部保存の論点そのもの。委託先管理とBCP(回線断時)を合わせて検討する。"},
+{id:"iryo67",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"オーダリングで扱うオーダの種類として適切でないものはどれか。",choices:["処方オーダ","検査オーダ","画像(放射線)オーダ","気象オーダ"],a:3,exp:"処方・注射・検査・画像・食事・処置などがオーダの代表。｜“気象オーダ”は存在しないひっかけ。｜POINT: 各オーダが対応部門システムへ流れる。オーダ種別ごとの連携先を整理すると全体像がつかめる。"},
+{id:"iryo68",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"診療情報管理士の主な役割はどれか。",choices:["診療記録の管理や精度向上、コーディング(DPC等)を担う","手術を執刀する","ネットワーク機器を設置する","薬を調剤する"],a:0,exp:"診療情報管理士は診療記録の質管理やコーディング(ICD・DPC)を担い、データの正確性・二次利用の基盤を支える。｜執刀や調剤とは別の専門職。｜POINT: 医療情報技師と連携し、データ品質を高める役割。コーディング精度は収益・統計の両面に効く。"},
+{id:"iryo69",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"PHR(パーソナルヘルスレコード)の説明として適切なものはどれか。",choices:["個人が自分の健康・医療情報を管理・活用する仕組み","病院だけが使う会計システム","医療機器の制御装置","院内の在庫管理"],a:0,exp:"PHRは個人が健診結果や服薬・バイタル等を自分で管理・活用する仕組み。｜医療機関が管理するEHRとは視点(主体)が異なる。｜POINT: FHIR等の標準を介した連携や、本人同意・セキュリティが活用の前提になる。"},
+{id:"iryo70",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"医薬品や輸血製剤の『トレーサビリティ』確保の目的はどれか。",choices:["ロット単位で使用先を追跡し、回収や安全管理に役立てる","在庫を増やす","会計を速くする","画質を上げる"],a:0,exp:"トレーサビリティは、どの製剤(ロット)を誰にいつ使ったかを追跡できるようにし、回収や副作用対応、安全管理に活かす。｜在庫増や会計高速化が目的ではない。｜POINT: バーコード/RFIDと記録システムの連携で実現。医療安全とシステムの接点。"},
+{id:"iryo71",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"モダリティとPACSの関係として正しいものはどれか。",choices:["モダリティ(CT/MRI等)で撮影した画像をDICOMでPACSへ保存する","PACSが画像を撮影する","モダリティが会計を計算する","両者は無関係"],a:0,exp:"CT・MRI・CRなどの撮影装置(モダリティ)が画像を生成し、DICOM形式でPACSへ送って保存・閲覧する。｜PACS自体は撮影しない。｜POINT: モダリティ→(RISで管理)→PACS→ビューアの流れが放射線領域の基本。相互運用はDICOMが支える。"},
+
+/* ===== 医療情報技師 増量：情報処理技術系 ===== */
+{id:"iryo72",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"バックアップ方式で『増分バックアップ』の説明はどれか。",choices:["前回のバックアップ以降に変更された分だけを保存する","毎回すべてを保存する","前回フル以降の全変更を毎回保存する","何も保存しない"],a:0,exp:"増分は“前回のバックアップ(フルor増分)以降の変更分”のみ保存し、容量と時間を節約する。｜毎回全保存はフル、前回フル以降の全変更は差分。復元手順が異なる。｜POINT: 増分は復元にフル＋複数増分が必要。方式ごとの復旧手順を理解しておく。"},
+{id:"iryo73",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"『認証』と『認可』の違いとして正しいものはどれか。",choices:["認証は本人確認、認可は権限(できること)の付与・判定","両方とも同じ意味","認証は暗号化のこと","認可はパスワードのこと"],a:0,exp:"認証(Authentication)は“誰か”を確かめ、認可(Authorization)は“何をしてよいか”を決める。｜混同しやすいが別概念。｜POINT: ログインは認証、職種別に見られる範囲は認可。アクセス制御設計の基本語彙。"},
+{id:"iryo74",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"ファイアウォールの基本的な役割はどれか。",choices:["通信を制御し、許可された通信だけを通す","データを圧縮する","画像を加工する","電源を供給する"],a:0,exp:"ファイアウォールはネットワーク境界で通信を制御し、ルールに基づき許可/遮断する。｜圧縮や画像加工とは無関係。｜POINT: 原則拒否(必要な通信だけ許可)が安全。医療では機器ネットと事務ネットの境界制御に使う。"},
+{id:"iryo75",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"外部から院内システムへアクセスする際に推奨される認証はどれか。",choices:["多要素認証","短いパスワード1つ","共有ID","認証なし"],a:0,exp:"外部アクセスは侵入経路になりやすく、多要素認証でパスワード漏えい時の乗っ取りを防ぐのが推奨。｜短いパスワードや共有ID、認証なしは危険。｜POINT: VPNやリモート保守と合わせ、最小権限・ログ取得も併用する。"},
+{id:"iryo76",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"医療情報システムで文字コードに関して起こりやすい問題はどれか。",choices:["外字・機種依存文字が別システムで正しく表示されない","CPUが過熱する","画像が消える","電源が落ちる"],a:0,exp:"患者氏名の外字や機種依存文字は、システム間でコードが一致せず文字化け・誤表示を招くことがある。｜CPUや電源とは無関係。｜POINT: UTF-8等への統一や外字の管理が連携の実務課題。氏名の正確性は医療安全にも関わる。"},
+{id:"iryo77",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"個人情報保護法が求める基本の一つはどれか。",choices:["利用目的をできる限り特定し、目的外利用を制限する","取得した情報を自由に使う","目的は決めなくてよい","第三者へ自由提供してよい"],a:0,exp:"個情法では利用目的の特定・通知公表と、目的外利用の制限が基本。｜“自由利用”や“目的不要”は誤り。｜POINT: 医療では要配慮個人情報を扱うため、同意・利用目的・安全管理措置の徹底が特に重要。"},
+{id:"iryo78",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"電子記録の『タイムスタンプ』が示すものはどれか。",choices:["ある時刻にその電子データが存在し、以後改ざんされていないこと","ファイルのサイズ","画面の明るさ","通信速度"],a:0,exp:"タイムスタンプは、ある時刻にデータが存在したこと(存在証明)と、その後改ざんされていないことを示す。｜サイズや速度とは無関係。｜POINT: 電子署名と組み合わせ、真正性の確保に用いる。電子保存の信頼性を支える仕組み。"},
+{id:"iryo79",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"職種や役割に応じて権限を与えるアクセス制御方式はどれか。",choices:["ロールベースアクセス制御(RBAC)","全員管理者方式","権限なし方式","ランダム付与方式"],a:0,exp:"RBACは役割(ロール)ごとに権限をまとめて付与し、人の異動にも対応しやすい。｜全員管理者は最小権限に反し危険。｜POINT: 医師・看護師・事務など職種別に閲覧・操作範囲を分けるのは、最小権限とRBACの実践。"},
+{id:"iryo80",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"基幹システムの可用性を高める『クラスタ構成』の狙いはどれか。",choices:["複数サーバで冗長化し、1台故障時も処理を引き継いで稼働を続ける","処理をあえて1台に集中させる","バックアップを不要にする","通信を暗号化する"],a:0,exp:"クラスタは複数サーバを束ね、障害時に他ノードが処理を引き継ぎ(フェイルオーバ)可用性を高める。｜1台集中は単一障害点。バックアップの代替にもならない。｜POINT: 可用性(A)の代表的対策。電子カルテなど停止できない基幹系で重要。"},
+{id:"iryo81",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"マルウェア対策ソフトを有効に保つために欠かせないことはどれか。",choices:["定義ファイルを最新に保ち、定期的にスキャンする","一度入れたら放置する","画面を暗くする","音量を上げる"],a:0,exp:"既知のマルウェア検知には定義の最新化が不可欠で、近年は挙動検知(EDR)も併用する。｜放置や無関係設定は誤り。｜POINT: 未更新端末の把握(集中管理)が実務の勘所。医療では医療機器端末の扱いにも注意。"},
+{id:"iryo82",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"電子カルテの閲覧ログを監査する主な目的はどれか。",choices:["不正閲覧の抑止・検知と、誰が見たかの追跡(責任追跡性)","画面を速くする","容量を節約する","色を変える"],a:0,exp:"閲覧ログの監査は、必要のない患者情報へのアクセス(のぞき見)を抑止・検知し、責任追跡性を確保する。｜速度や容量とは別。｜POINT: 守秘義務を技術的に支える仕組み。ログは改ざん防止と適切な保存期間があって有効。"},
+{id:"iryo83",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"記憶容量の単位を小さい順に並べたものはどれか。",choices:["KB → MB → GB → TB","TB → GB → MB → KB","MB → KB → GB → TB","GB → MB → TB → KB"],a:0,exp:"容量はKB<MB<GB<TBの順に大きくなる(約1000倍ずつ)。｜順序の取り違えに注意。｜POINT: 画像(PACS)や電子カルテは大容量になりやすく、保存設計・バックアップ容量の見積りに単位感覚が要る。"},
+
+/* ===== 情報セキュリティマネジメント 増量 ===== */
+{id:"sg45",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"『ワーム』と『トロイの木馬』の違いとして正しいものはどれか。",choices:["ワームは自己複製で自動拡散、トロイは正規を装い実行させる","両者は同じ","ワームは必ず無害","トロイは自己複製する"],a:0,exp:"ワームは自己増殖してネットワークを自動で広がり、トロイは有用に見せかけて実行させて内部で不正動作する。｜拡散の仕方が本質的に違う。｜POINT: マルウェア分類(ウイルス/ワーム/トロイ/ランサム等)は出題頻出。感染経路と拡散方法で整理する。"},
+{id:"sg46",lv:"sg",cat:"セキュリティ全般",diff:"basic",q:"偽のウイルス警告でサポート窓口へ電話させ金銭を得る手口はどれか。",choices:["サポート詐欺(偽警告/スケアウェア)","バックアップ","冗長化","正規化"],a:0,exp:"画面に偽の感染警告を出して不安をあおり、偽のサポートへ電話・送金・遠隔操作させる手口。｜技術より心理を突く。｜POINT: 『警告のリンクや番号に触れず画面を閉じる・相談する』を周知。患者・職員双方への注意喚起が有効。"},
+{id:"sg47",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"リスクアセスメントにおける『リスク受容基準』の役割はどれか。",choices:["どの程度のリスクなら受け入れるかの判断基準を事前に定める","すべてのリスクをゼロにする","リスクを無視する","対策を禁止する"],a:0,exp:"受容基準は“ここまでは許容する”線引きで、評価や対応の優先順位付けの物差しになる。｜リスクゼロは非現実的。｜POINT: 基準は経営層が承認する。残留リスクの受容判断の根拠にもなる。"},
+{id:"sg48",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"ISMSの『適用範囲(スコープ)』を定める意義はどれか。",choices:["対象とする組織・資産・業務の境界を明確にし、管理を漏れなく行う","範囲を曖昧にする","全世界を対象にする","対象を決めない"],a:0,exp:"スコープを明確にすることで、守る対象と責任範囲が定まり、管理策の抜け漏れを防げる。｜曖昧や未定義では運用できない。｜POINT: 認証取得でもスコープ定義は出発点。範囲外との境界(連携点)の管理も重要。"},
+{id:"sg49",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"情報セキュリティにおける経営層の責任として適切なものはどれか。",choices:["方針を示し、体制・予算・資源を確保して組織的に推進する","現場に丸投げする","予算をつけない","関与しない"],a:0,exp:"セキュリティは経営課題であり、方針表明・体制整備・資源配分は経営層の責任。｜丸投げや不関与では実効性が出ない。｜POINT: 医療機関向けの指針も経営層関与を前提にする。トップのコミットが文化を左右する。"},
+{id:"sg50",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"セキュリティ教育・訓練を継続的に行う理由はどれか。",choices:["脅威や手口が変化し、人の油断が最大の弱点になりやすいから","一度で十分だから","形式だけでよいから","効果がないから"],a:0,exp:"攻撃手口は変化し、人は忘れる・慣れるため、繰り返しの教育・訓練で“気づき”と対応力を維持する必要がある。｜一度きりでは効果が薄れる。｜POINT: 標的型メール訓練などは、責めずに報告を促す運用とセットで効果が出る。"},
+{id:"sg51",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"内部監査(ISMS監査)の主な目的はどれか。",choices:["自組織でルールが守られ有効に機能しているかを点検し改善につなげる","従業員を罰する","売上を上げる","広告を出す"],a:0,exp:"内部監査は規程の遵守状況と有効性を客観的に点検し、是正・改善(PDCAのC→A)につなげる。｜処罰や営業目的ではない。｜POINT: 独立性・客観性が重要。指摘は改善のための材料という姿勢が運用を根づかせる。"},
+{id:"sg52",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"事業影響度分析(BIA)で明らかにするものはどれか。",choices:["重要業務と、その停止が許容できる時間(目標復旧時間等)","従業員の満足度","広告効果","株価"],a:0,exp:"BIAは、止まると影響の大きい業務を特定し、許容停止時間(RTO)や必要資源を見極める。BCP策定の土台。｜満足度や株価とは別。｜POINT: 医療では診療継続への影響度で優先順位を決め、復旧目標やバックアップ頻度を逆算する。"},
+{id:"sg53",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"WAF(Webアプリケーションファイアウォール)の役割はどれか。",choices:["Webアプリ特有の攻撃(SQLi/XSS等)を検知・遮断する","電源を管理する","画像を圧縮する","名前解決を行う"],a:0,exp:"WAFはHTTPの中身を見てアプリ層の攻撃を検知・遮断する。通常のFW(ポート/IP中心)では防げない領域を補う。｜電源や名前解決とは別。｜POINT: 根本対策はセキュアコーディング。WAFは多層防御の一枚という位置づけ。"},
+{id:"sg54",lv:"sg",cat:"セキュリティ対策",diff:"applied",q:"検疫ネットワークの役割はどれか。",choices:["社内接続前に端末の安全性(パッチ・定義等)を検査し、問題があれば隔離する","通信を暗号化する","バックアップを取る","画面をロックする"],a:0,exp:"検疫ネットワークは、接続時に端末の状態を検査し、基準を満たさない端末を本番網から隔離して是正させる。｜暗号化やバックアップとは別。｜POINT: 持込端末やテレワーク端末の衛生管理に有効。ゼロトラスト的な“接続のたびに検証”に通じる。"},
+{id:"sg55",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"離席時の情報漏えいを防ぐ基本対策はどれか。",choices:["画面の自動ロック(クリアスクリーン)","画面を明るくする","音量を上げる","壁紙を変える"],a:0,exp:"離席時に画面を自動ロックすれば、のぞき見や不正操作を防げる(クリアスクリーン)。｜明るさや壁紙は無関係。｜POINT: 書類をしまうクリアデスクとセット。人の出入りが多い医療現場で効果が大きい。"},
+{id:"sg56",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"メール誤送信による情報漏えいを防ぐ対策として適切なものはどれか。",choices:["宛先の確認徹底・複数宛先はBCC・送信前チェック","常に全員へCC","確認せず送る","添付は必ず暗号化しない"],a:0,exp:"宛先の再確認、複数名への一斉送信はBCC、送信前の内容・添付チェックが基本。｜全員CCは他者のアドレス漏えいになる。｜POINT: ヒューマンエラー対策。送信保留(一定時間後送信)や上長確認などの仕組みも有効。"},
+{id:"sg57",lv:"sg",cat:"セキュリティ対策",diff:"applied",q:"不要になったPCやHDDを廃棄する際の適切な対応はどれか。",choices:["データを確実に消去または物理的に破壊する","そのまま捨てる","初期化せず売却する","引き出しに放置する"],a:0,exp:"廃棄・譲渡時は、専用ソフトでの確実な消去や物理破壊でデータ復元を防ぐ。｜そのまま廃棄や未消去での売却は漏えいの典型。｜POINT: 医療データは要配慮情報。委託廃棄する場合も消去証明や委託先管理が必要。"},
+{id:"sg58",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"USBメモリ等の可搬媒体で情報を持ち運ぶ際の基本対策はどれか。",choices:["保存データを暗号化する","暗号化しない","誰でも使えるようにする","紛失対策をしない"],a:0,exp:"可搬媒体は紛失・盗難が起きやすいため、暗号化して万一でも読まれないようにする。｜無暗号や無対策は危険。｜POINT: 利用の許可制・台帳管理・私物制限と合わせる。医療データの持ち出しは原則制限する。"},
+{id:"sg59",lv:"sg",cat:"関連法規",diff:"applied",q:"サイバーセキュリティ基本法の位置づけとして適切なものはどれか。",choices:["国のサイバーセキュリティ施策の基本理念・責務等を定める法律","個人を処罰する刑法","医療機器の承認基準","労働時間の規制"],a:0,exp:"同法は国・自治体・事業者等の責務や基本方針を定める“基本法”で、具体的な処罰規定とは性質が異なる。｜刑法や機器承認、労働法とは別。｜POINT: 重要インフラ(医療含む)の保護強化の流れの背景として押さえる。"},
+{id:"sg60",lv:"sg",cat:"関連法規",diff:"applied",q:"電子署名法の効果として適切なものはどれか。",choices:["一定の要件を満たす電子署名に、手書き署名や押印と同等の法的効力を認める","電子署名を禁止する","紙の契約を無効にする","暗号を違法化する"],a:0,exp:"電子署名法は、本人性等の要件を満たす電子署名に押印等と同等の効力を認め、電子契約の基盤となる。｜禁止や無効化ではない。｜POINT: 医療文書の電子化でも、真正性確保の法的裏付けとして関係する。"},
+{id:"sg61",lv:"sg",cat:"関連法規",diff:"applied",q:"いわゆる『ウイルス罪』(不正指令電磁的記録に関する罪)が対象とするものはどれか。",choices:["正当な理由なくマルウェア等を作成・提供・取得・保管する行為","自作ソフトの公開全般","ウイルス対策ソフトの使用","OSの更新"],a:0,exp:"刑法の不正指令電磁的記録に関する罪は、正当な理由のないマルウェアの作成・提供・取得・保管等を処罰する。｜正当なソフト公開や対策ソフト利用は対象外。｜POINT: セキュリティ研究でも“正当な理由”と適法範囲の理解が重要になる。"},
+{id:"sg62",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"リスクの大きさに影響する要素の関係として一般的なものはどれか。",choices:["資産価値・脅威・脆弱性が大きいほどリスクも大きくなる","資産が多いほどリスクは小さい","脆弱性は無関係","脅威は無関係"],a:0,exp:"一般にリスクは資産価値×脅威×脆弱性のイメージで捉え、どれが大きくてもリスクが高まる。｜脅威や脆弱性が無関係というのは誤り。｜POINT: 対策は脆弱性を下げる(パッチ等)、脅威を避ける、資産の重要度に応じ保護を強める、という方向で考える。"},
+{id:"sg63",lv:"sg",cat:"セキュリティ対策",diff:"basic",q:"ログイン時のパスワード総当たりを抑止する基本策はどれか。",choices:["一定回数失敗でロックやレート制限をかける","試行回数を無制限にする","パスワードを短くする","認証を省く"],a:0,exp:"回数制限・アカウントロック・レート制限で総当たりの効率を落とす。多要素認証の併用でさらに強固。｜無制限や短縮、省略は逆効果。｜POINT: ロックの悪用(嫌がらせ)対策や、正規利用者への影響も考慮して設計する。"},
+{id:"sg64",lv:"sg",cat:"セキュリティ対策",diff:"applied",q:"パスワード付きzipを送った直後に同じ経路でパスワードを送る運用(いわゆるPPAP)の問題点はどれか。",choices:["同一経路のため盗聴に弱く、マルウェア検査も回避してしまう","圧縮率が高すぎる","宛先が増える","速度が上がる"],a:0,exp:"同じメール経路でパスワードを別送しても、盗聴者には両方届き、暗号化zipはゲートウェイのマルウェア検査をすり抜ける弊害がある。｜圧縮率や速度の問題ではない。｜POINT: 代替として、安全なファイル共有サービスや別経路でのパスワード連絡が推奨される。"},
+{id:"sg65",lv:"sg",cat:"情報セキュリティ管理",diff:"basic",q:"不審な事象(インシデントの疑い)に気づいた職員が取るべき行動はどれか。",choices:["速やかに定められた窓口へ報告する","自分だけで対処し黙っておく","様子を見て放置する","SNSに書き込む"],a:0,exp:"早期報告が被害最小化の鍵。定められた連絡先へ速やかに報告し、組織として対応につなげる。｜黙認・放置・SNS投稿は被害拡大や二次被害を招く。｜POINT: 報告しやすい体制と“責めない文化”が、インシデントの早期把握を可能にする。"},
+{id:"sg66",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"シャドーITの説明はどれか。",choices:["組織の管理外で、従業員が無許可のIT(クラウド等)を業務利用すること","夜間のIT運用","影のサーバ室","バックアップの一種"],a:0,exp:"シャドーITは、情報システム部門の把握外で使われる私物端末や無許可クラウド等で、管理不能な漏えい・感染リスクを生む。｜夜間運用やバックアップとは無関係。｜POINT: 見える化(CASB等)と、使いやすい正規手段の提供が抑制に効く。"},
+{id:"sg67",lv:"sg",cat:"セキュリティ対策",diff:"applied",q:"テレワークを安全に行うための対策として適切でないものはどれか。",choices:["VPNや多要素認証、端末管理を行う","通信を暗号化する","私物端末を無管理で使う","のぞき見防止に配慮する"],a:2,exp:"私物端末を無管理で使うのは漏えい・感染リスクが高く不適切。｜VPN・多要素認証・端末管理・暗号化・のぞき見防止が正攻法。｜POINT: 自宅や外出先は環境が多様。最小権限とログ取得も合わせ、ゼロトラスト的に設計する。"},
+{id:"sg68",lv:"sg",cat:"情報セキュリティ管理",diff:"applied",q:"委託先(保守業者等)経由の侵害リスクへの対策として適切なものはどれか。",choices:["委託先の選定・監督、最小権限の付与、アクセス記録の取得を行う","委託先に全権限を与える","契約で何も定めない","監督しない"],a:0,exp:"サプライチェーン攻撃に備え、委託先の安全管理を契約・監督で担保し、与える権限とアクセスを最小限・記録付きにする。｜全権限付与や無監督は危険。｜POINT: 自組織だけ固めても委託先が穴になる。医療のシステム保守では特に重要。"},
+
+/* ===== 応用情報（橋渡し）増量 ===== */
+{id:"ap27",lv:"ap",cat:"ネットワーク",diff:"applied",q:"メール送信(SMTP)で一般に使われるポート番号はどれか。",choices:["25","53","80","443"],a:0,exp:"SMTP(メール送信)は25番(送信にはサブミッション587等も使う)。53はDNS、80はHTTP、443はHTTPS。｜用途とポートの対応を押さえる。｜POINT: ファイアウォール設計で必要な通信だけ許可する際の基礎知識。"},
+{id:"ap28",lv:"ap",cat:"ネットワーク",diff:"applied",q:"他ネットワーク宛ての通信をまず送る宛先はどれか。",choices:["デフォルトゲートウェイ","DNSサーバ","プリンタ","自分自身"],a:0,exp:"同一ネットワーク外への通信は、デフォルトゲートウェイ(通常はルータ)へ送られて中継される。｜DNSは名前解決で役割が違う。｜POINT: 経路設定の基本。ゲートウェイ未設定だと外部に出られない、というトラブルの理解につながる。"},
+{id:"ap29",lv:"ap",cat:"ネットワーク",diff:"applied",q:"DNSレコードで、ドメインに対応するメールサーバを示すものはどれか。",choices:["MXレコード","Aレコード","CNAMEレコード","PTRレコード"],a:0,exp:"MXレコードはメールの宛先サーバを示す。AはIPv4アドレス、CNAMEは別名、PTRは逆引き。｜用途ごとに整理する。｜POINT: メール配送やなりすまし対策(SPF/DKIM/DMARC)の理解の前提になる。"},
+{id:"ap30",lv:"ap",cat:"ネットワーク",diff:"applied",q:"TCPの接続確立で行われる手順はどれか。",choices:["SYN → SYN/ACK → ACK の3ウェイハンドシェイク","1回のパケットで即確立","暗号鍵の交換のみ","何もしない"],a:0,exp:"TCPはSYN→SYN/ACK→ACKの3段階で接続を確立し、信頼性のある通信を準備する。｜この仕組みを悪用するのがSYN Flood。｜POINT: 接続指向のTCPと非接続のUDPの違いを、手順レベルで理解しておく。"},
+{id:"ap31",lv:"ap",cat:"データベース",diff:"applied",q:"第2正規形(2NF)にするために除去するものはどれか。",choices:["部分関数従属","推移的関数従属","すべての重複行","インデックス"],a:0,exp:"2NFは(複合キーに対する)部分関数従属を除去した状態。推移的従属の除去は3NF。｜正規化の段階を取り違えないこと。｜POINT: 1NF→2NF→3NFの各段で何を除くかをセットで覚えると関係設計に強くなる。"},
+{id:"ap32",lv:"ap",cat:"データベース",diff:"applied",q:"SQLのJOIN(結合)の役割はどれか。",choices:["複数の表を関連する列で結びつけて1つの結果にする","表を削除する","索引を作る","データを暗号化する"],a:0,exp:"JOINは複数表を共通の列(キー)で結合し、関連データをまとめて取得する。｜削除や暗号化とは別。｜POINT: 内部結合/外部結合の違いや、結合条件の設計がパフォーマンスと正しさに影響する。"},
+{id:"ap33",lv:"ap",cat:"データベース",diff:"applied",q:"複数処理が同じデータを同時更新して矛盾が起きないようにする仕組みはどれか。",choices:["排他制御(ロック)","インデックス","ビュー","バックアップ"],a:0,exp:"排他制御(ロック)は、同時アクセス時にデータの整合性を保つ仕組み(共有/専有ロック)。｜インデックスは検索高速化で別。｜POINT: ロックの衝突はデッドロックの原因にもなる。トランザクション(ACID)と合わせて理解する。"},
+{id:"ap34",lv:"ap",cat:"システム",diff:"applied",q:"主記憶より大きなプログラムを、補助記憶を使って動かせるようにする仕組みはどれか。",choices:["仮想記憶(ページング)","キャッシュ","RAID","DNS"],a:0,exp:"仮想記憶は、必要な部分だけを主記憶に置き、残りを補助記憶に退避(ページング)して大きな空間を実現する。｜キャッシュは高速化、RAIDは冗長化で別。｜POINT: 過度なスワップは性能低下(スラッシング)を招く、という応用理解につながる。"},
+{id:"ap35",lv:"ap",cat:"システム",diff:"applied",q:"プロセスとスレッドの違いとして正しいものはどれか。",choices:["スレッドは同一プロセス内で資源を共有して並行実行される実行単位","両者は同じ","スレッドはメモリを共有しない","プロセスは実行されない"],a:0,exp:"プロセスは独立した資源を持ち、スレッドはその中で資源(メモリ等)を共有して動く軽量な実行単位。｜共有の有無が違い。｜POINT: 共有ゆえにスレッドは競合(排他制御)に注意が要る、という設計上の論点につながる。"},
+{id:"ap36",lv:"ap",cat:"システム",diff:"applied",q:"稼働率a=0.9の装置を2台直列で使うシステムの稼働率はどれか。",choices:["0.81","0.99","0.90","1.0"],a:0,exp:"直列は両方が動いて初めて稼働するので稼働率は積：0.9×0.9=0.81。｜並列(冗長)なら1-(1-0.9)(1-0.9)=0.99で上がる。｜POINT: 直列=掛け算で下がる、並列=冗長で上がる、という可用性設計の基本計算。"},
+{id:"ap37",lv:"ap",cat:"システム",diff:"applied",q:"RAID6 の特徴はどれか。",choices:["二重パリティにより2台同時故障まで耐えられる","ミラーのみ","冗長性がない","1台故障にも耐えられない"],a:0,exp:"RAID6はパリティを二重に持ち、2台同時故障まで復旧できる(RAID5は1台まで)。｜容量効率は少し下がるが安全性が高い。｜POINT: 大容量・再構成に時間がかかる構成での二重故障リスク対策として選ばれる。"},
+{id:"ap38",lv:"ap",cat:"システム",diff:"applied",q:"スケールアウトの説明として正しいものはどれか。",choices:["サーバの台数を増やして処理能力を高める","1台の性能(CPU/メモリ)を増強する","容量を減らす","通信を暗号化する"],a:0,exp:"スケールアウトは台数を増やして負荷分散する方式。1台を強化するのはスケールアップ。｜両者は拡張の方向が違う。｜POINT: スケールアウトは可用性も上げやすい反面、分散設計が必要。用途で使い分ける。"},
+{id:"ap39",lv:"ap",cat:"システム",diff:"applied",q:"CDN(コンテンツ配信網)の主な目的はどれか。",choices:["コンテンツを地理的に分散配信し、速度と可用性・耐負荷を高める","データベースを正規化する","暗号鍵を生成する","バックアップを兼ねる"],a:0,exp:"CDNは利用者に近いサーバからコンテンツを配信し、応答速度・可用性・DDoS耐性を高める。｜正規化や鍵生成とは別。｜POINT: 公開サービスの性能・可用性対策の定番。WAFや負荷分散と組み合わせて使われる。"},
+{id:"ap40",lv:"ap",cat:"技術要素",diff:"applied",q:"システム性能の指標で『スループット』が表すものはどれか。",choices:["単位時間あたりに処理できる仕事量","1件あたりの応答時間","画面の明るさ","消費電力だけ"],a:0,exp:"スループットは単位時間あたりの処理量、レスポンスタイムは1件の応答時間で、両者は別の指標。｜混同しやすい。｜POINT: 性能評価では両方を見る。負荷試験でボトルネックを特定する際の基礎語彙。"},
+{id:"ap41",lv:"ap",cat:"データベース",diff:"applied",q:"トランザクションの原子性(Atomicity)の説明はどれか。",choices:["処理は全て成功するか、全て取り消される(中途半端にならない)","いつでも使える","他と独立している","永続する"],a:0,exp:"原子性は、トランザクション内の処理が“全か無か”で、途中失敗なら全てロールバックされる性質。｜可用性・独立性・耐久性は別の特性。｜POINT: 会計やオーダなど整合性が命の処理で重要。ACIDの4特性を役割で整理する。"},
+{id:"ap42",lv:"ap",cat:"システム",diff:"applied",q:"フォールトトレラントシステムの考え方はどれか。",choices:["構成要素を冗長化し、故障が起きても機能を落とさず動作を続ける","故障したら必ず停止する","冗長化しない","誤操作を前提にしない"],a:0,exp:"フォールトトレラントは冗長化により、一部が故障しても全体として無停止で動作を続ける設計。｜縮退運転するのはフェールソフトで別概念。｜POINT: 可用性を極めて高めたい基幹系の考え方。コストとのバランスで採否を判断する。"},
+{id:"ap43",lv:"ap",cat:"ネットワーク",diff:"basic",q:"レイヤ2スイッチが1つのままだと広がる『ブロードキャストドメイン』を分割する手段はどれか。",choices:["VLANやルータ(L3)で分割する","ケーブルを太くする","電源を増やす","色分けする"],a:0,exp:"ブロードキャストが届く範囲はL2スイッチ内では1つ。VLANやルータ(L3)で論理/物理的に分割できる。｜配線や電源では分割されない。｜POINT: セグメント分離はセキュリティ(影響範囲限定)にも効く。医療機器ネット分離の基礎。"},
+{id:"ap44",lv:"ap",cat:"システム",diff:"applied",q:"バックアップ設計でRPO(目標復旧時点)が短いほど必要になるものはどれか。",choices:["より頻繁なバックアップ(データ損失許容が小さい)","より長い停止時間","より少ない世代","バックアップ不要"],a:0,exp:"RPOは“どの時点まで戻れるか=許容できるデータ損失量”。短くするほど、頻繁なバックアップやレプリケーションが必要。｜RTO(復旧までの時間)とは別軸。｜POINT: RTO/RPOを業務の重要度から決め、方式(頻度・世代・遠隔複製)を逆算するのが設計の勘所。"},
+
+/* ===== 登録セキスペ 増量 ===== */
+{id:"sc106",lv:"sc",cat:"開発・運用",diff:"applied",q:"OWASP Top 10 とは何か。",choices:["Webアプリで特に重大な脆弱性カテゴリをまとめた指針","暗号方式の一覧","通信プロトコルの規格","医療機器の分類"],a:0,exp:"OWASP Top 10は、Webアプリの代表的で影響の大きい脆弱性(アクセス制御不備、インジェクション等)を整理した国際的な指針。｜暗号やプロトコルの規格ではない。｜POINT: 設計・レビュー・診断のチェック観点として活用される。開発標準に取り込むと効果的。"},
+{id:"sc107",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"ブラインドSQLインジェクションの特徴はどれか。",choices:["結果が画面に出なくても、真偽や応答時間の差から情報を推測される","必ずエラーメッセージが表示される","画面にデータが全部出る","暗号化すれば必ず防げる"],a:0,exp:"ブラインド型は抽出結果が直接表示されなくても、条件の真偽や応答時間の違いから1ビットずつ情報を推測される。｜“エラーが出る/出ない”に依存しない点が厄介。｜POINT: 対策はやはりパラメータ化クエリ。エラー非表示だけでは防げないことを理解する。"},
+{id:"sc108",lv:"sc",cat:"Webセキュリティ",diff:"applied",q:"XXE(XML外部実体参照)攻撃で起こりうる被害はどれか。",choices:["サーバ内ファイルの読み出しや内部への不正アクセス(SSRF)","画面の色変更","CPUの冷却","通信の高速化"],a:0,exp:"XXEは、XMLの外部実体参照を悪用してサーバ内ファイルを読み出したり、内部資源へアクセス(SSRF)させる攻撃。｜見た目や速度とは無関係。｜POINT: XMLパーサで外部実体の解釈を無効化するのが基本対策。入力検証と合わせて防ぐ。"},
+{id:"sc109",lv:"sc",cat:"開発・運用",diff:"applied",q:"安全でないデシリアライゼーションの危険性はどれか。",choices:["信頼できないデータの復元時に、任意コード実行や改ざんを招くおそれがある","通信が速くなりすぎる","画像が荒くなる","ログが増える"],a:0,exp:"外部から受け取ったシリアライズデータをそのまま復元(デシリアライズ)すると、細工により任意コード実行や権限昇格を招くことがある。｜速度や画質の話ではない。｜POINT: 信頼できない入力は復元しない・形式や署名を検証する・安全な形式を使う、が対策。"},
+{id:"sc110",lv:"sc",cat:"インシデント対応",diff:"applied",q:"『ログと監視の不備』が招く問題はどれか。",choices:["侵害の検知・調査・対応が遅れ、被害が拡大する","通信が速くなる","容量が増える","画面が明るくなる"],a:0,exp:"適切なログ取得と監視がないと、侵入に気づけず被害が長期化・拡大する。OWASPでも重大リスクに挙げられる。｜速度や容量の話ではない。｜POINT: 取得(何を)・保全(改ざん防止)・監視(相関分析)・対応(手順)まで通して設計する。SIEM/EDRが支える。"},
+{id:"sc111",lv:"sc",cat:"開発・運用",diff:"applied",q:"セキュリティ・バイ・デザインの考え方はどれか。",choices:["企画・設計の段階からセキュリティを組み込む","完成後に後付けで対処する","運用でだけ考える","利用者任せにする"],a:0,exp:"セキュリティ・バイ・デザインは、後付けでなく企画・設計の初期からセキュリティ要件を組み込む考え方。｜後付けは手戻りが大きく穴も残りやすい。｜POINT: 医療機器や新システム導入でも要件定義段階からの作り込みが重要。"},
+{id:"sc112",lv:"sc",cat:"開発・運用",diff:"applied",q:"開発における『シフトレフト』の意味はどれか。",choices:["テストやセキュリティ対策を開発工程のより早い段階へ前倒しする","リリース後に初めて検査する","左のサーバだけ守る","夜間だけ対応する"],a:0,exp:"シフトレフトは、工程の“左(前半)”で欠陥を早期に見つけ・直す考え方。手戻りコストを抑え品質を高める。｜後工程での対処(シフトライト的)より効率的。｜POINT: SAST/コードレビューの早期導入が具体策。セキュア開発の基本姿勢。"},
+{id:"sc113",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"WAFを導入していても根本対策が必要な理由はどれか。",choices:["WAFは回避されうるため、セキュアコーディング等の根本対策が別途必要","WAFがあれば脆弱性は消える","WAFは暗号化装置だから","WAFは不要だから"],a:0,exp:"WAFは有効な多層防御の一枚だが、エンコードや新手法でバイパスされ得るため、アプリ自体の脆弱性を直す根本対策が欠かせない。｜“WAFで脆弱性が消える”は誤解。｜POINT: 防御は多層で考える。WAFは時間稼ぎ・補助、根本はコード品質。"},
+{id:"sc114",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"マイクロセグメンテーションの狙いはどれか。",choices:["ネットワークを細かく分割し、侵入後の横展開を抑え込む","通信を速くする","配線を減らす","暗号を不要にする"],a:0,exp:"マイクロセグメンテーションは通信を細かい単位で制御・分割し、万一侵入されても横展開(ラテラルムーブメント)を封じ込める。｜速度や配線の話ではない。｜POINT: ゼロトラストの構成要素。医療では機器・部門単位の細分化が被害局所化に有効。"},
+{id:"sc115",lv:"sc",cat:"医療セキュリティ",diff:"applied",q:"医療機関のセキュリティ対策で、近年のガイドライン改定が特に重視している観点はどれか。",choices:["経営層の関与、ネットワーク境界(VPN等)の管理、ランサム対策とBCP","画面デザインの統一","フォントの選定","院内BGM"],a:0,exp:"近年の指針は、経営層の責任、境界機器(VPN等)の脆弱性管理、ランサム対策(オフラインBK等)とBCP(診療継続)を重視する方向にある。｜見た目やBGMは無関係。｜POINT: 実被害の教訓を反映した観点。自院の体制・機器・バックアップ・訓練を点検する起点にする。"},
+
+/* ===== 医療情報技師 さらに増量：医学・医療系 ===== */
+{id:"iryo84",lv:"iryo",cat:"医学・医療",diff:"applied",q:"災害・救急で多数傷病者の治療優先度を決める『トリアージ』の説明として適切なものはどれか。",choices:["緊急度・重症度に応じて治療や搬送の優先順位を色などで区分する","到着順に治療する","軽症から順に治療する","全員同時に治療する"],a:0,exp:"トリアージは限られた資源の中で、緊急度・重症度に応じ優先順位を付ける(赤=最優先、黄、緑、黒など)。START法では歩行・呼吸・循環・意識で振り分ける。｜到着順や軽症優先ではない。｜POINT: 災害時の患者情報管理やシステムのBCPとも関わる基礎知識。"},
+{id:"iryo85",lv:"iryo",cat:"医学・医療",diff:"applied",q:"医療計画で重点対策とされる『5疾病』に含まれないものはどれか。",choices:["がん","脳卒中","糖尿病","骨折"],a:3,exp:"5疾病はがん・脳卒中・急性心筋梗塞(心血管疾患)・糖尿病・精神疾患。｜骨折は含まれない。事業としては救急・災害・へき地・周産期・小児＋新興感染症(6事業)が別にある。｜POINT: 医療提供体制の政策枠組み。地域連携や統計の背景として押さえる。"},
+{id:"iryo86",lv:"iryo",cat:"医学・医療",diff:"applied",q:"介護保険制度で、サービス利用の前提となる手続きはどれか。",choices:["市町村による要介護認定を受ける","医師の手術を受ける","健康診断を受ける","確定申告をする"],a:0,exp:"介護保険は市町村が保険者で、利用には要介護(要支援)認定を受け、ケアプランに基づきサービスを使う。｜被保険者は65歳以上(1号)と40〜64歳の医療保険加入者(2号)。｜POINT: 老健など介護施設の情報システム(ケア記録・請求)の制度的前提になる。"},
+{id:"iryo87",lv:"iryo",cat:"医学・医療",diff:"applied",q:"地域包括ケアシステムの考え方として適切なものはどれか。",choices:["住まい・医療・介護・予防・生活支援を地域で一体的に提供する","病院だけで完結させる","介護のみを提供する","都市部だけの制度"],a:0,exp:"高齢者が住み慣れた地域で暮らし続けられるよう、住まい・医療・介護・予防・生活支援を一体的に提供する枠組み。｜単一施設や単一サービスで完結する発想ではない。｜POINT: 多機関連携が前提で、情報共有基盤(地域連携ネットワーク)の意義につながる。"},
+{id:"iryo88",lv:"iryo",cat:"医学・医療",diff:"basic",q:"褥瘡(じょくそう)の主な予防策はどれか。",choices:["定期的な体位変換と除圧・スキンケア","絶対安静で動かさない","水分を制限する","室温を上げる"],a:0,exp:"褥瘡は長時間の圧迫で生じる皮膚・組織の障害。体位変換、除圧(マットレス)、スキンケア、栄養管理で予防する。｜動かさない・水分制限は悪化要因になりうる。｜POINT: 看護記録・褥瘡評価(ブレーデンスケール等)のシステム化と関わる医療安全テーマ。"},
+{id:"iryo89",lv:"iryo",cat:"医学・医療",diff:"applied",q:"院内感染対策で基本となる『手指衛生』の考え方として適切なものはどれか。",choices:["患者接触の前後など決められたタイミングで確実に行う","1日の始めに一度だけ行う","手袋をすれば不要","目に見える汚れがある時だけ"],a:0,exp:"手指衛生は、患者に触れる前後や清潔操作の前、体液曝露の後などの『適切なタイミング』で確実に行うのが基本(WHOの5つのタイミング)。｜手袋着用でも手指衛生は省略できない。｜POINT: 感染対策(ICT)やサーベイランスシステムの基礎。標準予防策と一体で理解する。"},
+{id:"iryo90",lv:"iryo",cat:"医学・医療",diff:"applied",q:"全国がん登録の目的として適切なものはどれか。",choices:["がんの罹患・診療・転帰の情報を全国規模で集約し対策に活かす","個人を特定して公表する","治療費を決める","病院を格付けする"],a:0,exp:"全国がん登録は、法に基づきがんの罹患等の情報を全国で集約し、統計・研究・対策に役立てる仕組み。｜個人特定の公表や格付けが目的ではない。｜POINT: データの二次利用と個人情報保護の両立が論点。標準コード・匿名化の重要性につながる。"},
+{id:"iryo91",lv:"iryo",cat:"医学・医療",diff:"basic",q:"成人の安静時脈拍数のおおよその基準範囲はどれか。",choices:["毎分60〜100回","毎分10〜20回","毎分150〜200回","毎分1〜5回"],a:0,exp:"成人の安静時脈拍はおおむね毎分60〜100回が基準範囲。著しい逸脱は異常を疑う。｜10〜20は呼吸数の範囲に近く、混同しやすい。｜POINT: バイタルの基準値は、生体モニタ連携や異常値アラートの設計の前提になる。"},
+{id:"iryo92",lv:"iryo",cat:"医学・医療",diff:"basic",q:"医療面接(問診)の主な目的はどれか。",choices:["症状や経過、背景を聴き取り診療の手がかりと信頼関係を得る","会計を行う","薬を渡す","検査機器を操作する"],a:0,exp:"医療面接は、主訴・現病歴・既往などを聴き取り、診断の手がかりと患者との信頼関係を築く行為。｜会計や投薬とは別。｜POINT: 問診内容は電子カルテのテンプレートやPOMR(プロブレム)記録の入口になる。"},
+
+/* ===== 医療情報技師 さらに増量：医療情報システム系 ===== */
+{id:"iryo93",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"電子保存の『見読性』を障害時にも確保するための備えとして適切なものはどれか。",choices:["システム停止時でも必要な記録を確認できる代替手段(バックアップ閲覧や帳票)を用意する","紙は一切使わない","停止時は閲覧を諦める","パスワードを廃止する"],a:0,exp:"見読性は『必要なときに読める』こと。システム障害時でも診療に必要な情報を閲覧できる代替手段(別系統の参照、定期出力、紙の併用等)を備えるのが要。｜“諦める”は不可。｜POINT: BCP(紙運用)と直結。ランサム等で電子カルテが止まる前提の備えが重要。"},
+{id:"iryo94",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"診療情報提供書(紹介状)の役割はどれか。",choices:["他の医療機関へ患者の診療情報を引き継ぐための文書","院内の勤務表","医薬品の在庫表","会計の領収書"],a:0,exp:"診療情報提供書は、紹介・転院時に病歴・検査・治療方針などを他機関へ引き継ぐ文書。｜勤務表や領収書とは別。｜POINT: HL7 CDA等で電子化・標準化が進む領域。地域連携ネットワークでの共有対象になる。"},
+{id:"iryo95",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"クリニカルパスにおける『バリアンス』とは何か。",choices:["標準的な計画からの逸脱(予定どおり進まない事象)","患者の氏名","病院の売上","薬の名前"],a:0,exp:"バリアンスは、パスで定めた標準経過から外れた事象。収集・分析してパスや医療の質改善に活かす。｜氏名や売上とは無関係。｜POINT: バリアンスの記録・分析機能は、クリニカルパスシステムの価値の核心。"},
+{id:"iryo96",lv:"iryo",cat:"医療情報システム",diff:"basic",q:"退院サマリの説明として適切なものはどれか。",choices:["入院中の経過・治療・転帰を要約した文書","入院時の同意書","毎日の検温記録のみ","会計明細"],a:0,exp:"退院サマリは入院の経過・診断・治療・転帰を要約し、継続診療や連携、質評価に使う文書。｜同意書や会計とは別。｜POINT: 作成の適時性・標準化が課題。CDA等で電子的に共有・二次利用しやすくなる。"},
+{id:"iryo97",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"DICOMビューアの役割はどれか。",choices:["PACSに保存された医用画像を表示・計測・比較する","処方を入力する","会計を計算する","勤怠を管理する"],a:0,exp:"DICOMビューアはPACSの画像を読影のために表示し、拡大・計測・過去比較などを行う。｜処方入力や会計とは別機能。｜POINT: モダリティ→PACS→ビューア→読影レポート(RIS)という流れの出口にあたる。"},
+{id:"iryo98",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"『看護必要度』が評価するものはどれか。",choices:["入院患者の状態と必要な看護の量・重症度","病院の駐車台数","薬の在庫","職員の通勤時間"],a:0,exp:"看護必要度は患者の重症度・医療看護の必要量を評価する指標で、入院料の算定や人員配置の根拠になる。｜駐車や在庫とは無関係。｜POINT: 評価入力はシステム化され、正確な記録が算定・質評価に直結する。"},
+{id:"iryo99",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"生体情報モニタと看護支援システムを連携させる利点はどれか。",choices:["バイタルを自動取り込みし、転記ミスや手間を減らす","画面を明るくする","通信を暗号化だけする","在庫を増やす"],a:0,exp:"モニタのバイタルを自動で記録に取り込めば、手入力の転記ミスや負担を減らし、記録の正確性(真正性)も高まる。｜明るさや在庫とは別。｜POINT: 機器連携は医療安全と業務効率の両面に効く。接続機器のセキュリティ管理も必要になる。"},
+{id:"iryo100",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"SS-MIX2の『標準化ストレージ』と『拡張ストレージ』の違いとして適切なものはどれか。",choices:["標準化は共通形式で主要データを蓄積、拡張は標準化しにくいデータを柔軟に保管する","両者は同一","拡張は会計専用","標準化は画像専用"],a:0,exp:"SS-MIX2は、処方・検査等をHL7の共通形式で蓄積する標準化ストレージと、文書や標準化しにくいデータを保管する拡張ストレージで構成される。｜会計専用・画像専用ではない。｜POINT: 施設間連携や災害時の可搬・二次利用の基盤。標準化の範囲を理解すると連携設計に強くなる。"},
+{id:"iryo101",lv:"iryo",cat:"医療情報システム",diff:"applied",q:"医療データを分析・二次利用するために統合・整理して蓄積する基盤はどれか。",choices:["データウェアハウス(DWH)","ファイアウォール","UPS","プリンタ"],a:0,exp:"DWHは各システムのデータを統合・整理して蓄積し、分析や経営・研究の二次利用に使う基盤。｜FWやUPSは別の役割。｜POINT: 分析には標準コードと品質管理が前提。個人情報保護(匿名加工等)との両立が重要。"},
+
+/* ===== 医療情報技師 さらに増量：情報処理技術系 ===== */
+{id:"iryo102",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"IPv6 が導入された主な理由はどれか。",choices:["IPv4アドレスの枯渇に対応し、より多くのアドレスを確保するため","通信を暗号化するため","画面を広くするため","電力を節約するため"],a:0,exp:"IPv6はIPv4アドレス枯渇への対応が主目的で、極めて多数のアドレスを扱える。｜暗号化や省電力が主眼ではない(IPsecは別途)。｜POINT: 機器が増える医療・IoT環境でアドレス設計の背景知識として押さえる。"},
+{id:"iryo103",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"医療機器や電子カルテの保守のためのリモート接続回線で注意すべき点はどれか。",choices:["接続元の限定・認証の強化・アクセスログの取得を行う","常時フルオープンにする","認証を省く","ログを残さない"],a:0,exp:"保守回線は侵入経路になりやすい。接続元限定、多要素認証、必要時のみ開通、ログ取得が基本。｜常時開放や認証省略は危険。｜POINT: 近年の医療機関被害の典型的侵入口。ベンダとの責任分界(ガイドライン)も合わせて確認する。"},
+{id:"iryo104",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"端末やサーバに保存した診療データの漏えいに備える対策はどれか。",choices:["保存データを暗号化しておく","暗号化しない","誰でも読める共有にする","バックアップを取らない"],a:0,exp:"保存データ(ディスク・DB)を暗号化しておけば、盗難や不正コピー時も内容を読まれにくい。｜無暗号や全公開は論外。｜POINT: 通信だけでなく保存時の暗号化も重要。持ち出しノートPCは全ディスク暗号化が基本。"},
+{id:"iryo105",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"安全なパスワード運用として適切なものはどれか。",choices:["十分な長さにし、使い回しを避け、多要素認証を併用する","短く覚えやすいものを全サービス共通で使う","付箋に書いて画面に貼る","誕生日をそのまま使う"],a:0,exp:"長く複雑で、サービスごとに異なるパスワード＋多要素認証が基本。使い回しはパスワードリスト攻撃に弱い。｜付箋貼付や誕生日は危険。｜POINT: パスワード管理ツールの活用も有効。職員教育の定番テーマ。"},
+{id:"iryo106",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"業務中に不審なメールの添付やリンクに気づいたとき、まず取るべき行動はどれか。",choices:["開かず、定められた窓口へ速やかに報告する","とりあえず開いて確認する","無視して放置する","転送して同僚に聞く"],a:0,exp:"不審メールは開かず、組織の窓口へ報告するのが最善。早期報告が被害最小化につながる。｜開く・放置・安易な転送は被害拡大の恐れ。｜POINT: 標的型攻撃対策。責めずに報告できる文化と訓練が実効性を高める。"},
+{id:"iryo107",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"院内でランサムウェア感染が疑われた際の初動として適切なものはどれか。",choices:["感染端末をネットワークから隔離し、記録を取り、診療継続の代替(紙運用)に切り替える","そのまま使い続ける","すぐ端末を初期化する","身代金を払う"],a:0,exp:"まず隔離で拡大を止め、事実を記録し、診療を止めないため紙運用等へ切り替える。｜使い続け・安易な初期化(証拠喪失)・身代金支払いは不適切。｜POINT: BCPと封じ込めの両立が核心。平時に手順と連絡体制を用意しておく。"},
+{id:"iryo108",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"3省2ガイドラインが整理する『責任分界』の考え方はどれか。",choices:["医療機関と事業者(クラウド/保守)が、どこまでを誰が守るかを明確にする","すべて事業者任せにする","すべて医療機関が負う","責任は決めない"],a:0,exp:"外部サービス利用では、医療機関と事業者の責任範囲を契約・運用で明確化することが求められる。｜丸投げや無規定は不可。｜POINT: クラウド電子カルテやリモート保守の選定・監督の判断軸。委託先管理と一体で考える。"},
+{id:"iryo109",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"バックアップ運用で『リストア訓練』を行う理由はどれか。",choices:["実際に復元できるかを事前に確認し、いざという時に確実に戻せるようにする","容量を増やすため","通信を速くするため","画面を明るくするため"],a:0,exp:"取っているつもりでも、復元できなければ意味がない。定期的なリストア訓練で復旧の実効性を確認する。｜容量や速度とは別。｜POINT: ランサム対策の要。オフライン/世代管理と合わせ『戻せるバックアップ』にする。"},
+{id:"iryo110",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"『多層防御』の考え方として適切なものはどれか。",choices:["単一の対策に頼らず複数の防御を重ねる","強力な対策を1つだけ置く","対策をしない","利用者任せにする"],a:0,exp:"どの対策も破られ得る前提で、入口・内部・端末・運用など複数層で守り、1枚破られても次で止める。｜1点豪華主義は破られたら終わり。｜POINT: ファイアウォール＋EDR＋教育＋バックアップのように役割の違う層を重ねる。医療の現実解。"},
+{id:"iryo111",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"クラウドサービスに医療情報を預ける際にまず確認すべきことはどれか。",choices:["関連ガイドライン遵守・責任分界・安全管理・可用性(障害時の運用)","見た目の良さ","料金の安さだけ","知名度だけ"],a:0,exp:"外部保存では、ガイドライン遵守、責任分界、通信・保存の安全管理、障害時の運用(可用性)を確認する。｜見た目や価格・知名度だけで判断しない。｜POINT: 委託先管理とBCPの観点。選定時のデューデリジェンスが重要。"},
+{id:"iryo112",lv:"iryo",cat:"情報処理技術",diff:"applied",q:"監査証跡(操作ログ)を証拠として有効に保つために重要なことはどれか。",choices:["改ざんを防ぎ、正確な時刻で記録し、適切な期間保存する","誰でも編集できるようにする","すぐ消す","1か所に平文で置くだけ"],a:0,exp:"ログは改ざん防止・時刻同期・適切な保存期間があって初めて責任追跡の証拠になる。｜編集可や即削除は価値を損なう。｜POINT: 電子カルテの閲覧ログ監査は守秘義務を技術的に支える。真正性確保の一部でもある。"},
+{id:"iryo113",lv:"iryo",cat:"情報処理技術",diff:"basic",q:"USBメモリ等で診療データを持ち運ぶ際の基本対策はどれか。",choices:["暗号化し、利用を許可制・台帳管理にする","暗号化せず持ち出す","私物USBを自由に使う","紛失対策をしない"],a:0,exp:"可搬媒体は紛失・感染の経路になりやすい。暗号化、許可制・台帳管理、私物制限が基本。｜無暗号や私物自由利用は危険。｜POINT: 医療データは要配慮個人情報。原則は持ち出し制限、必要時のみ暗号化して最小限に。"},
+
+/* ===== 登録セキスペ 対策：午後・事例問題 ===== */
+{id:"sc116",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】ある端末でファイルが次々暗号化され身代金を要求する画面が表示された。最初に行うべき対応はどれか。",choices:["その端末をネットワークから隔離し、被害拡大を防ぐ","とりあえず再起動する","身代金を支払う","そのまま業務を続ける"],a:0,exp:"ランサム感染が疑われたら、まず該当端末をネットワークから隔離して横展開・暗号化の拡大を止めるのが初動の最優先。｜再起動は証拠(メモリ等)喪失、支払いは復旧保証なし、継続使用は被害拡大。｜POINT: 隔離→記録→関係者連絡→復旧(健全な世代から)の順。平時の手順整備が効く。"},
+{id:"sc117",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】職員が不審メールの添付ファイルを開いてしまったと申告した。まず取るべき対応はどれか。",choices:["当該端末を隔離し、挙動やログを確認したうえで必要なら認証情報変更等を行う","叱責して終わりにする","何もしない","全社の端末を一斉初期化する"],a:0,exp:"開封端末を隔離し、通信やプロセス・ログを確認して感染有無を判断、必要に応じ認証情報の変更やパスワードリセットを行う。｜叱責や放置、過剰な一斉初期化は不適切。｜POINT: 申告しやすい文化が早期対応の鍵。責めない運用が被害を小さくする。"},
+{id:"sc118",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】公開VPN機器の既知脆弱性が未修正のまま侵入された疑いがある。封じ込めとして適切なものはどれか。",choices:["VPNの該当経路を遮断・無効化し、認証情報を変更して侵入経路を断つ","VPNをそのまま使い続ける","ログだけ消す","何もせず様子を見る"],a:0,exp:"侵入経路になったVPNを遮断・無効化し、漏えいの恐れがある認証情報を変更して足場を断つのが封じ込め。｜使い続け・ログ消去・放置は被害拡大や証拠喪失を招く。｜POINT: 併せてパッチ適用、内部の横展開調査(ラテラルムーブメント)が必要。"},
+{id:"sc119",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】公開Webサーバの改ざんが検知された。適切な初動はどれか。",choices:["影響範囲を確認し、必要に応じ公開停止・隔離して証拠を保全する","気づかないふりをする","すぐ上書き公開して証拠を消す","サーバを物理破壊する"],a:0,exp:"改ざん検知時は影響範囲を確認し、被害拡大防止のため公開停止・隔離しつつ、原因究明のため証拠(ログ・改ざん内容)を保全する。｜上書きや破壊は証拠を失う。｜POINT: 復旧は健全なバックアップから。侵入経路(脆弱性)を塞がないと再発する。"},
+{id:"sc120",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】フィッシングで職員の業務アカウントのID・パスワードが盗まれた可能性が高い。最優先の対応はどれか。",choices:["当該アカウントのパスワードを変更し、多要素認証やセッション無効化で悪用を止める","様子を見る","パスワードはそのままにする","職員の個人情報を公開する"],a:0,exp:"漏えいが疑われたら即パスワード変更、可能なら多要素認証有効化・既存セッションの無効化で乗っ取りを止める。｜放置や据え置きは不正ログインを許す。｜POINT: 併せて不正アクセスの痕跡確認と、他サービスでの使い回しの点検を行う。"},
+{id:"sc121",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】不正アクセスの有無を調べたい。ログ分析で着目すべき観点として適切でないものはどれか。",choices:["深夜など通常と異なる時間帯の認証成功","見慣れない国・IPからのアクセス","短時間の大量認証失敗(総当たりの痕跡)","画面の配色"],a:3,exp:"着目すべきは異常な時間帯の成功ログイン、未知のIP/地域、総当たりを示す大量失敗など“通常との差”。｜画面の配色は無関係。｜POINT: 平時の“正常”を把握しておくと異常検知が容易。SIEMでの相関分析が有効。"},
+{id:"sc122",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】退職予定の職員が大量の患者データをダウンロードしている形跡がある。適切な対応はどれか。",choices:["アクセス権を見直し、記録を保全したうえで必要な範囲で制限・調査する","黙認する","全データを削除する","本人に口頭注意だけで終える"],a:0,exp:"内部不正の疑いでは、証拠(ログ)を保全し、権限の見直し・必要な制限と調査を行う。｜黙認やデータ削除(証拠喪失)、口頭注意のみは不適切。｜POINT: 平時から最小権限・ログ監査・退職時の権限無効化を徹底しておくことが抑止になる。"},
+{id:"sc123",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】クラウドストレージの設定ミスで、本来非公開のデータが誰でも閲覧可能になっていた。まず行うべきことはどれか。",choices:["公開設定を是正して非公開に戻し、アクセス状況を確認する","放置する","さらに公開範囲を広げる","画面の色を変える"],a:0,exp:"設定ミスによる意図しない公開は、まず非公開へ是正し、どこまで・誰にアクセスされたかを確認して影響を評価する。｜放置や公開拡大は被害拡大。｜POINT: 再発防止に設定の点検自動化(CSPM)やレビュー、権限の最小化が有効。"},
+{id:"sc124",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】オンライン資格確認の専用端末を院内ネットワークに置く際の配慮として適切なものはどれか。",choices:["用途に応じてネットワークを分離し、通信を必要最小限に制限する","院内の全端末と自由に通信させる","インターネットへ直結させる","認証を外す"],a:0,exp:"専用用途の端末は、他業務ネットと分離し通信を必要最小限に絞ることで、侵害時の波及を抑える。｜全端末と自由通信や直結、認証なしは危険。｜POINT: セグメント分離とアクセス制御の実践。重要端末ほど“囲い込む”発想が有効。"},
+{id:"sc125",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】保守委託業者の端末が侵害され、そこから院内へ不正アクセスされた。再発防止として適切なものはどれか。",choices:["委託先の接続を必要時のみ・最小権限にし、認証強化とアクセス記録を徹底する","委託先に全権限を与え続ける","特に対策しない","院内の対策だけ強化する"],a:0,exp:"サプライチェーン経由の侵害には、委託先接続の最小権限化・必要時のみ開通・多要素認証・アクセス記録と監督強化が有効。｜全権限維持や無対策、自組織だけの強化では不十分。｜POINT: 自院を固めても委託先が穴になる。契約・監督を含めた管理が重要。"},
+{id:"sc126",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】重大なインシデントが発生した。対応の進め方として適切な順序はどれか。",choices:["封じ込め・記録 → 事実確認 → 必要な報告・連絡 → 根絶・復旧 → 再発防止","公表 → 封じ込め → 記録","復旧 → 記録 → 封じ込め","何もしない"],a:0,exp:"まず封じ込めと記録で被害を止め、事実を確認し、必要な報告・連絡を行い、根絶・復旧、最後に再発防止(教訓)へ進む。｜公表や復旧を先行させると被害や混乱が拡大しうる。｜POINT: 平時の準備と事後の振り返りまで含めてこそ有効。BCPと連動させる。"},
+{id:"sc127",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】ランサム被害からバックアップで復旧する。どの世代から戻すのが適切か。",choices:["感染前で健全性が確認できた世代から戻す","最新(感染後)のバックアップから戻す","どれでもよい","復旧しない"],a:0,exp:"最新バックアップが既に暗号化・汚染されている恐れがあるため、感染前で健全性を確認できた世代から復旧する。｜最新優先は再感染・再暗号化の恐れ。｜POINT: 世代管理とオフライン/改変不可保存、復旧前のマルウェア除去確認が重要。"},
+{id:"sc128",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】封じ込めを急ぎたいが、原因究明のための証拠も残したい。適切な考え方はどれか。",choices:["被害拡大防止を優先しつつ、可能な範囲でメモリやログ等の証拠を保全する","証拠は一切気にせず全消去する","封じ込めより公表を優先する","何も記録しない"],a:0,exp:"封じ込め(被害拡大防止)を優先しながら、再起動前の揮発情報やログなど可能な証拠を保全するバランスが重要。｜全消去や無記録は原因究明・再発防止を妨げる。｜POINT: フォレンジックの保全の連鎖(chain of custody)を意識。判断に迷うなら専門家へ。"},
+{id:"sc129",lv:"sc",cat:"SC午後・事例",diff:"applied",q:"【事例】多要素認証を段階導入する。最優先で適用すべき対象はどれか。",choices:["外部公開のVPNや管理者権限など、侵害時の影響が大きいアカウント","使用頻度の低い社内閲覧のみのアカウント","ゲスト用の一時アカウント","プリンタの共有設定"],a:0,exp:"外部からの入口(VPN・リモート)や管理者権限など、破られた時の影響が大きいアカウントから優先的に多要素認証を導入する。｜影響の小さいものを先にするのは効率が悪い。｜POINT: リスクベースで優先順位を決める。入口と特権の保護が最も費用対効果が高い。"},
+
+/* ===== 登録セキスペ 対策：知識補強 ===== */
+{id:"sc130",lv:"sc",cat:"暗号・認証",diff:"applied",q:"なりすましメール対策として用いられる送信ドメイン認証の組合せはどれか。",choices:["SPF・DKIM・DMARC","RAID・NAT・DHCP","SQL・HTML・CSS","USB・HDD・SSD"],a:0,exp:"SPF(送信元IPの正当性)、DKIM(署名で改ざん・送信元検証)、DMARC(両者の結果に基づく運用方針)でなりすましメールを抑止する。｜他は無関係な用語。｜POINT: BECやフィッシング対策の基盤。受信側だけでなく自ドメインの設定も重要。"},
+{id:"sc131",lv:"sc",cat:"インシデント対応",diff:"applied",q:"SOC と CSIRT の一般的な役割の違いはどれか。",choices:["SOCは監視・検知が中心、CSIRTはインシデント対応・調整が中心","両者は同じ","SOCは経理部門","CSIRTは広告部門"],a:0,exp:"SOCは24時間監視・検知・一次分析を担い、CSIRTは検知後の対応・調整・再発防止を主導する(連携して機能する)。｜経理や広告とは無関係。｜POINT: 小規模組織では役割を兼務・外部委託することも。検知と対応の両輪という理解が重要。"},
+{id:"sc132",lv:"sc",cat:"開発・運用",diff:"applied",q:"脆弱性を見つける手法の説明として正しい組合せはどれか。",choices:["SAST=コードを静的解析、DAST=稼働アプリに疑似攻撃、ペネトレ=実際に侵入検証","すべて同じ手法","SAST=侵入テスト、DAST=コード解析","いずれもバックアップ手法"],a:0,exp:"SASTはコードを実行せず解析、DASTは動くアプリへ外部から疑似攻撃、ペネトレは許可の下で実際に侵入を試す。視点と段階が異なり補完関係。｜混同しやすいので対で整理。｜POINT: セキュア開発では複数を組み合わせ、早期(シフトレフト)から診断する。"},
+{id:"sc133",lv:"sc",cat:"開発・運用",diff:"applied",q:"重要システムへセキュリティパッチを適用する際の適切な進め方はどれか。",choices:["検証環境で影響を確認してから、計画的に本番へ適用する","本番へいきなり適用する","適用しない","深夜に無断で全適用する"],a:0,exp:"医療の基幹系など止められないシステムは、検証環境で副作用を確認し、計画・手順・切り戻しを用意して本番適用する。｜いきなり適用や未適用、無断全適用は危険。｜POINT: 脆弱性放置も危険なので、適用できない機器は隔離・監視で補う。パッチ管理の運用が肝。"},
+{id:"sc134",lv:"sc",cat:"ネットワークセキュリティ",diff:"applied",q:"ゼロトラストを実装する際の中心的な考え方はどれか。",choices:["ネットワークの位置でなくID・デバイス・文脈で都度アクセスを認可する","社内は信頼し検証しない","境界FWだけに頼る","認証は初回のみ"],a:0,exp:"ゼロトラストは“社内だから安全”という前提を捨て、ID・デバイスの状態・アクセス文脈に基づき要求のたびに認可する。IDを起点にした制御(IAP等)が中心。｜境界依存や初回限りの認証は従来型。｜POINT: 多要素認証・デバイス管理・最小権限・マイクロセグメンテーション・ログ監視を組み合わせて実現する。"},
+{id:"sc135",lv:"sc",cat:"マルウェア・攻撃手法",diff:"applied",q:"サンドボックス検査を回避する高度なマルウェアに対して有効な考え方はどれか。",choices:["単一の検知に頼らず、挙動監視(EDR)やログ相関など多層で検知する","サンドボックスだけに頼る","対策を1つに絞る","検知をやめる"],a:0,exp:"解析環境を見破って動作を止めるマルウェアもあるため、入口のサンドボックスだけでなく、端末の挙動監視(EDR)やログ相関(SIEM)など多層で検知する。｜単一依存は見逃しを生む。｜POINT: 多層防御の実践。検知の“層”を増やすほど見逃しにくくなる。"}
+];
+
+/* ===== レベル定義 ===== */
+const LEVELS=[
+ {k:"iryo",n:"医療情報技師",s:"医療情報",c:"#0f8a8d",d:"医療×IT×セキュリティの土台"},
+ {k:"sg",n:"情報セキュリティマネジメント",s:"SG (国家Lv2)",c:"#2a86c8",d:"管理・運用側の入口。合格率高め"},
+ {k:"ap",n:"応用情報技術者(橋渡し)",s:"AP (国家Lv3)",c:"#7a5cc0",d:"技術の底上げ。SCへの近道"},
+ {k:"sc",n:"情報処理安全確保支援士",s:"登録セキスペ (Lv4)",c:"#d4604a",d:"最難関。到達目標"}
+];
+const UNLOCK=0.9;
+
+/* ===== 状態 ===== */
+const KEY="shikaku_quest_v1";
+const today=()=>new Date().toISOString().slice(0,10);
+const now=()=>Date.now();
+const DUE_DAYS={1:0,2:1,3:3,4:7,5:16};
+let S=load();
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.srs)return r;}catch(e){}
+ return {xp:0,streak:0,lastStudy:null,todayDate:today(),todayCount:0,goal:10,badges:{},srs:{},hist:{},extra:[],unlockAll:false};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function allQ(){return BANK.concat(S.extra||[]);}
+function qid(q,i){return q.id||(q.lv+"_"+q.cat+"_"+i);}
+let _bank=allQ().map((q,i)=>({...q,id:qid(q,i)}));
+function refreshBank(){_bank=allQ().map((q,i)=>({...q,id:qid(q,i)}));}
+
+/* ===== 共通UI ===== */
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
+ document.getElementById('v-'+v).classList.add('on');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ window.scrollTo(0,0);}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{render();show(b.dataset.v);});
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600);}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const f=document.getElementById('fx');const cs=['#f0a030','#0f8a8d','#2a86c8','#d4604a','#7a5cc0','#1f9d55'];for(let i=0;i<28;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cs[i%cs.length];s.style.animationDelay=(Math.random()*.3)+'s';f.appendChild(s);setTimeout(()=>s.remove(),1500);}}
+
+/* ===== XP / レベル ===== */
+function learnerLv(xp){return Math.floor(Math.sqrt(xp/40))+1;}
+function lvFloor(l){return Math.pow(l-1,2)*40;}
+function checkDay(){const t=today();if(S.todayDate!==t){S.todayDate=t;S.todayCount=0;}}
+function markStudied(){const t=today();if(S.lastStudy===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+ if(S.lastStudy===y)S.streak++;else S.streak=1;S.lastStudy=t;}
+
+/* ===== マスター率 ===== */
+function levelQs(k){return _bank.filter(q=>q.lv===k);}
+function masteredCount(k){return levelQs(k).filter(q=>(S.srs[q.id]?.box||0)>=5).length;}
+function masteryRate(k){const t=levelQs(k).length;return t?masteredCount(k)/t:0;}
+function overallMastery(){const t=_bank.length;const m=_bank.filter(q=>(S.srs[q.id]?.box||0)>=5).length;return t?m/t:0;}
+function unlocked(k){if(S.unlockAll)return true;const idx=LEVELS.findIndex(l=>l.k===k);if(idx<=0)return true;return masteryRate(LEVELS[idx-1].k)>=UNLOCK;}
+
+/* ===== 出題ロジック ===== */
+function dueQuestions(){const n=now();return _bank.filter(q=>unlocked(q.lv)&&S.srs[q.id]&&S.srs[q.id].due<=n&&S.srs[q.id].box<5);}
+function newQuestions(){return _bank.filter(q=>unlocked(q.lv)&&!S.srs[q.id]);}
+function buildToday(){const goal=S.goal;let due=dueQuestions();let nw=newQuestions();
+ nw.sort((a,b)=>LEVELS.findIndex(l=>l.k===a.lv)-LEVELS.findIndex(l=>l.k===b.lv));
+ let list=[...due];for(const q of nw){if(list.length>=goal)break;list.push(q);}
+ if(list.length===0){list=_bank.filter(q=>unlocked(q.lv)).sort((a,b)=>(S.srs[a.id]?.due||0)-(S.srs[b.id]?.due||0)).slice(0,goal);}
+ return shuffle(list).slice(0,goal);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ===== SRS 記録 ===== */
+function recordAnswer(q,correct){const id=q.id;let s=S.srs[id]||{box:0,seen:0,correct:0,wrong:0,due:0};
+ s.seen++;if(correct){s.correct++;s.box=Math.min(5,(s.box||0)+1);}else{s.wrong++;s.box=1;}
+ s.due=now()+DUE_DAYS[s.box]*864e5;S.srs[id]=s;
+ const t=today();S.hist[t]=S.hist[t]||{answered:0,correct:0};S.hist[t].answered++;if(correct)S.hist[t].correct++;}
+
+/* ===== クイズ進行 ===== */
+let Q={list:[],i:0,correct:0,combo:0,mode:"today",answered:false};
+function startQuiz(list,mode){if(!list.length){toast("出題できる問題がありません");return;}
+ Q={list,i:0,correct:0,combo:0,mode,answered:false};show('quiz');renderQ();}
+function renderQ(){const q=Q.list[Q.i];Q.answered=false;
+ const pr=document.getElementById('qprog');pr.innerHTML=Q.list.map((_,i)=>`<i class="${i<Q.i?'done':''}"></i>`).join('');
+ document.getElementById('combo').textContent=Q.combo>=2?("🔥 "+Q.combo+" コンボ！"):"";
+ const lv=LEVELS.find(l=>l.k===q.lv);
+ document.getElementById('qTags').innerHTML=`<span class="tag" style="background:${lv.c}22;color:${lv.c}">${lv.s}</span><span class="tag">${q.cat}</span><span class="tag ${q.diff}">${q.diff==='basic'?'基礎(対策)':'応用'}</span>`;
+ document.getElementById('qText').textContent=q.q;
+ const cc=document.getElementById('qChoices');cc.innerHTML='';
+ const order=shuffle(q.choices.map((c,i)=>({c,i})));
+ order.forEach(o=>{const b=document.createElement('button');b.className='choice';b.textContent=o.c;b.onclick=()=>answer(o.i,b,q);cc.appendChild(b);});
+ document.getElementById('qExp').innerHTML='';document.getElementById('qNext').style.display='none';}
+function fmtExp(t){return t.split('｜').map(s=>s.trim()).filter(Boolean).map((s,i)=>i===0?s:`<span class="pt">${s}</span>`).join('');}
+function answer(idx,btn,q){if(Q.answered)return;Q.answered=true;const correct=idx===q.a;
+ const btns=[...document.querySelectorAll('#qChoices .choice')];
+ btns.forEach(b=>{if(b.textContent===q.choices[q.a])b.classList.add('correct');else b.classList.add('dim');});
+ if(!correct){btn.classList.remove('dim');btn.classList.add('wrong');}
+ if(correct){Q.correct++;Q.combo++;}else Q.combo=0;
+ recordAnswer(q,correct);
+ const mastered=(S.srs[q.id].box>=5);
+ document.getElementById('qExp').innerHTML=`<div class="exp"><span class="eh">${correct?'⭕ 正解':'❌ 不正解'}</span>${mastered?' <span class="tag basic">マスター!</span>':''}<br>${fmtExp(q.exp)}</div>`;
+ document.getElementById('combo').textContent=Q.combo>=2?("🔥 "+Q.combo+" コンボ！"):"";
+ document.getElementById('qNext').style.display='block';
+ save();}
+document.getElementById('qNext').onclick=()=>{Q.i++;if(Q.i>=Q.list.length)finishQuiz();else renderQ();};
+function finishQuiz(){checkDay();
+ if(Q.mode==='today'||Q.mode==='cat'){S.todayCount+=Q.list.length;markStudied();}
+ const gain=Q.correct*10+Math.min(Q.combo,10)*2;const beforeLv=learnerLv(S.xp);S.xp+=gain;const afterLv=learnerLv(S.xp);
+ checkBadges();
+ if(unlocked('sc')&&!S.scReached){S.scReached=true;setTimeout(()=>toast('🎓 登録セキスペ解放！最新版へ更新を推奨'),700);}
+ save();
+ const r=document.getElementById('resBody');
+ r.innerHTML=`<div class="grid2" style="margin:10px 0">
+   <div class="tile"><b>${Q.correct}/${Q.list.length}</b><span>正解</span></div>
+   <div class="tile"><b>+${gain}</b><span>獲得XP</span></div></div>
+   <div class="muted">🔥 連続学習 ${S.streak}日 ／ 全体マスター率 ${Math.round(overallMastery()*100)}%</div>`;
+ document.getElementById('resTitle').textContent= afterLv>beforeLv? `🎊 レベルアップ！ Lv.${afterLv}`:'おつかれさま！';
+ document.getElementById('resIcon').textContent= Q.correct===Q.list.length?'🏆':(Q.correct/Q.list.length>=.6?'🎉':'💪');
+ if(afterLv>beforeLv||Q.correct===Q.list.length)confetti();
+ show('result');}
+document.getElementById('resDone').onclick=()=>{render();show('home');};
+
+/* ===== 模試 ===== */
+function startExam(k){const qs=levelQs(k);if(qs.length<5){toast("この範囲は問題が少なめです");}
+ const n=Math.min(10,qs.length);startQuiz(shuffle(qs).slice(0,n),'exam');}
+function renderExam(){const el=document.getElementById('examList');el.innerHTML='';
+ LEVELS.forEach(l=>{const qs=levelQs(l.k).length;const ok=unlocked(l.k);
+  const row=document.createElement('div');row.className='lvrow'+(ok?'':' lock');
+  row.innerHTML=`<div class="lvbadge" style="background:${l.c}">模試</div>
+    <div style="flex:1"><div class="nm">${l.n}</div><div class="mp">${qs}問から10問出題 ・ 合格ライン60%</div></div>
+    <div class="chev">${ok?'▶':'🔒'}</div>`;
+  if(ok)row.onclick=()=>startExam(l.k);else row.onclick=()=>toast("前の資格を90%マスターで解放");
+  el.appendChild(row);});}
+
+/* ===== 画面描画 ===== */
+function render(){checkDay();refreshBank();
+ document.getElementById('hStreak').textContent='🔥 '+S.streak;
+ document.getElementById('hLv').textContent='Lv.'+learnerLv(S.xp);
+ const om=Math.round(overallMastery()*100);
+ const ring=document.getElementById('homeRing');ring.style.setProperty('--p',om);
+ document.getElementById('homeMastery').textContent=om+'%';
+ document.getElementById('todayCount').textContent=`${Math.min(S.todayCount,S.goal)} / ${S.goal} 問`;
+ document.getElementById('todayBar').style.width=Math.min(100,S.todayCount/S.goal*100)+'%';
+ const due=dueQuestions().length,nw=newQuestions().length;
+ document.getElementById('dueNote').textContent=`復習待ち ${due}問 ・ 新規 ${nw}問 ・ 全${_bank.length}問`;
+ document.getElementById('tStreak').textContent=S.streak;
+ document.getElementById('tXp').textContent=S.xp;
+ let ta=0,tc=0;Object.values(S.srs).forEach(s=>{ta+=s.seen;tc+=s.correct;});
+ document.getElementById('tAns').textContent=ta;
+ document.getElementById('tAcc').textContent=ta?Math.round(tc/ta*100)+'%':'—';
+ const lv=learnerLv(S.xp),f=lvFloor(lv),nx=lvFloor(lv+1);
+ document.getElementById('xpBar').style.width=Math.round((S.xp-f)/(nx-f)*100)+'%';
+ document.getElementById('xpNote').textContent=`Lv.${lv} ／ 次のレベルまで あと ${nx-S.xp} XP`;
+ const ll=document.getElementById('levelList');ll.innerHTML='';
+ LEVELS.forEach(l=>{const tot=levelQs(l.k).length,mas=masteredCount(l.k),rate=Math.round(masteryRate(l.k)*100),ok=unlocked(l.k);
+  const row=document.createElement('div');row.className='lvrow'+(ok?'':' lock');
+  row.innerHTML=`<div class="lvbadge" style="background:${l.c}">${rate}%</div>
+   <div style="flex:1"><div class="nm">${l.n}</div><div class="mp">${l.s} ・ ${mas}/${tot} マスター</div>
+   <div class="pbar" style="margin-top:5px"><i style="width:${rate}%;background:${l.c}"></i></div></div>
+   <div class="chev">${ok?'▶':'🔒'}</div>`;
+  if(ok)row.onclick=()=>startLevelDrill(l.k);else row.onclick=()=>toast("前の資格を90%マスターすると解放");
+  ll.appendChild(row);});
+ const cats={};_bank.forEach(q=>{if(!unlocked(q.lv))return;cats[q.cat]=cats[q.cat]||{t:0,m:0};cats[q.cat].t++;if((S.srs[q.id]?.box||0)>=5)cats[q.cat].m++;});
+ const cl=document.getElementById('catList');cl.innerHTML='';
+ Object.keys(cats).forEach(c=>{const o=cats[c];const row=document.createElement('div');row.className='lvrow';
+  row.innerHTML=`<div style="flex:1"><div class="nm" style="font-size:13px">${c}</div><div class="mp">${o.m}/${o.t} マスター</div></div><div class="chev">▶</div>`;
+  row.onclick=()=>startCatDrill(c);cl.appendChild(row);});
+ renderExam();renderAnalyze();
+ document.getElementById('goalInput').value=S.goal;
+ document.getElementById('unlockAll').checked=!!S.unlockAll;
+ const scN=document.getElementById('scNotice');if(scN)scN.style.display=(unlocked('sc')&&!S.scDismissed)?'block':'none';}
+function startLevelDrill(k){if(k==='sc')toast('登録セキスペは最難関。最新版への更新を推奨');const qs=levelQs(k);startQuiz(shuffle(qs).slice(0,Math.min(S.goal,qs.length)),'cat');}
+function startCatDrill(c){const qs=_bank.filter(q=>q.cat===c&&unlocked(q.lv));startQuiz(shuffle(qs).slice(0,Math.min(S.goal,qs.length)),'cat');}
+
+/* ===== 分析 ===== */
+function renderAnalyze(){const cats={};_bank.forEach(q=>{const s=S.srs[q.id];if(!s||!s.seen)return;cats[q.cat]=cats[q.cat]||{seen:0,correct:0};cats[q.cat].seen+=s.seen;cats[q.cat].correct+=s.correct;});
+ const arr=Object.keys(cats).map(c=>({c,r:cats[c].correct/cats[c].seen,seen:cats[c].seen})).sort((a,b)=>a.r-b.r);
+ const wl=document.getElementById('weakList');
+ if(!arr.length){wl.innerHTML='<div class="muted">まだデータがありません。学習を始めると弱点が見えてきます。</div>';}
+ else{wl.innerHTML=arr.map(o=>{const p=Math.round(o.r*100);return `<div class="catbar"><div class="lab"><span>${o.c}</span><span>${p}% (${o.seen}回)</span></div><div class="pbar"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--accent)':'var(--good)'}"></i></div></div>`;}).join('');}
+ const hb=document.getElementById('histBars');hb.innerHTML='';let max=1;const days=[];
+ for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);const a=S.hist[d]?.answered||0;max=Math.max(max,a);days.push({d,a});}
+ days.forEach(o=>{const bar=document.createElement('div');bar.style.height=(o.a/max*100)+'%';bar.title=o.d+': '+o.a+'問';bar.innerHTML=`<span>${o.d.slice(8)}</span>`;hb.appendChild(bar);});
+ renderBadges();}
+
+/* ===== バッジ ===== */
+const BADGES=[
+ {id:"first",em:"🌱",t:"はじめの一歩",d:"最初の1問に回答",chk:()=>totalSeen()>=1},
+ {id:"d3",em:"🔥",t:"三日坊主突破",d:"連続3日学習",chk:()=>S.streak>=3},
+ {id:"d7",em:"🗓️",t:"一週間継続",d:"連続7日学習",chk:()=>S.streak>=7},
+ {id:"d30",em:"👑",t:"習慣の達人",d:"連続30日学習",chk:()=>S.streak>=30},
+ {id:"q100",em:"💯",t:"百問練磨",d:"のべ100問回答",chk:()=>totalSeen()>=100},
+ {id:"q500",em:"⚔️",t:"五百問の猛者",d:"のべ500問回答",chk:()=>totalSeen()>=500},
+ {id:"mas1",em:"⭐",t:"初マスター",d:"問題を1つマスター",chk:()=>_bank.some(q=>(S.srs[q.id]?.box||0)>=5)},
+ {id:"iryo",em:"🏥",t:"医療情報の基盤",d:"医療情報技師を50%マスター",chk:()=>masteryRate('iryo')>=.5},
+ {id:"sg",em:"🛡️",t:"管理者の目",d:"SGを50%マスター",chk:()=>masteryRate('sg')>=.5},
+ {id:"sc",em:"🔐",t:"セキスペへの道",d:"登録セキスペを30%マスター",chk:()=>masteryRate('sc')>=.3},
+ {id:"all",em:"🏆",t:"全範囲制覇",d:"全体マスター率100%",chk:()=>overallMastery()>=1}
+];
+function totalSeen(){let n=0;Object.values(S.srs).forEach(s=>n+=s.seen);return n;}
+function checkBadges(){BADGES.forEach(b=>{if(!S.badges[b.id]&&b.chk()){S.badges[b.id]=true;setTimeout(()=>toast('🏅 バッジ獲得: '+b.t),300);}});}
+function renderBadges(){const el=document.getElementById('badgeList');el.innerHTML=BADGES.map(b=>{const on=S.badges[b.id];return `<div class="badge ${on?'':'off'}"><div class="em">${b.em}</div><div><div class="bt">${b.t}</div><div class="bd">${b.d}</div></div></div>`;}).join('');}
+
+/* ===== 復習・苦手特訓 ===== */
+function reviewQuestions(){return _bank.filter(q=>unlocked(q.lv)&&S.srs[q.id]&&S.srs[q.id].box<5)
+ .sort((a,b)=>{const sa=S.srs[a.id],sb=S.srs[b.id];return (sa.box-sb.box)||(sa.due-sb.due);}).slice(0,S.goal);}
+function startWeak(){const cats={};_bank.forEach(q=>{if(!unlocked(q.lv))return;const s=S.srs[q.id];if(!s||!s.seen)return;cats[q.cat]=cats[q.cat]||{seen:0,correct:0};cats[q.cat].seen+=s.seen;cats[q.cat].correct+=s.correct;});
+ const arr=Object.keys(cats).map(c=>({c,r:cats[c].correct/cats[c].seen}));
+ if(!arr.length){toast('データが貯まると苦手特訓が使えます');return;}
+ arr.sort((a,b)=>a.r-b.r);toast('苦手分野: '+arr[0].c);startCatDrill(arr[0].c);}
+
+/* ===== ボタン ===== */
+document.getElementById('startToday').onclick=()=>startQuiz(buildToday(),'today');
+document.getElementById('startReview').onclick=()=>{const l=reviewQuestions();if(!l.length){toast('復習対象なし。まず学習を進めましょう');return;}startQuiz(l,'cat');};
+document.getElementById('startWeak').onclick=startWeak;
+document.getElementById('scNoticeClose').onclick=()=>{S.scDismissed=true;save();render();};
+document.getElementById('goalSave').onclick=()=>{let v=parseInt(document.getElementById('goalInput').value)||10;v=Math.max(3,Math.min(100,v));S.goal=v;save();toast('目標を保存しました');render();};
+document.getElementById('unlockAll').onchange=e=>{S.unlockAll=e.target.checked;save();render();};
+document.getElementById('importBtn').onclick=()=>{try{const arr=JSON.parse(document.getElementById('importBox').value);if(!Array.isArray(arr))throw 0;
+ let ok=0;arr.forEach(q=>{if(q.q&&Array.isArray(q.choices)&&typeof q.a==='number'){S.extra.push({lv:q.lv||'sc',cat:q.cat||'追加',diff:q.diff||'applied',q:q.q,choices:q.choices,a:q.a,exp:q.exp||''});ok++;}});
+ save();refreshBank();document.getElementById('importMsg').textContent=ok+'問を追加しました。';document.getElementById('importBox').value='';render();}
+ catch(e){document.getElementById('importMsg').textContent='形式が正しくありません。JSON配列を確認してください。';}};
+document.getElementById('exportBtn').onclick=()=>{const data=JSON.stringify(_bank.map(({id,...r})=>r));document.getElementById('importBox').value=data;document.getElementById('importMsg').textContent='現在の全問題を書き出しました(コピーして保存できます)。';};
+document.getElementById('backupBtn').onclick=()=>{const b=document.getElementById('backupBox');b.style.display='block';b.value=JSON.stringify(S);toast('コピーして保存してください');};
+document.getElementById('restoreBtn').onclick=()=>{const b=document.getElementById('backupBox');b.style.display='block';if(!b.value){toast('復元データを貼り付けてください');return;}try{const r=JSON.parse(b.value);if(r.srs){S=r;save();refreshBank();render();toast('復元しました');}}catch(e){toast('データが不正です');}};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('学習データ(進捗・XP・連続記録)を全て消去します。よろしいですか?')){localStorage.removeItem(KEY);S=load();refreshBank();render();show('home');toast('リセットしました');}};
+
+render();
+</script>
+</body>
+</html>
